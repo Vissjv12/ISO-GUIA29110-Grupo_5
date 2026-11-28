@@ -1,0 +1,17 @@
+# Contrato de API (Fase 0). Dueños: Ricardo y Andrés. Completar esquemas antes de programar.
+openapi: 3.0.3
+info:
+  title: ISO-Guía 29110 API
+  version: 0.1.0
+paths:
+  /familias: {get: {summary: Listar familias (Ricardo)}}
+  /familias/{id}/normas: {get: {summary: Normas de una familia (Ricardo)}}
+  /normas/{codigo}: {get: {summary: Ficha de una norma (Ricardo -> M2/M3 Julio)}}
+  /organizaciones: {get: {summary: Listar (Andrés)}, post: {summary: Registrar (Andrés)}}
+  /evaluaciones: {post: {summary: Crear evaluación (Andrés)}}
+  /evaluaciones/{id}/respuestas/{item}: {put: {summary: Responder ítem (Andrés)}}
+  /respuestas/{id}/evidencias: {post: {summary: Adjuntar evidencia (Andrés)}}
+  /evaluaciones/{id}/resumen: {get: {summary: Porcentajes, estado y brechas (Andrés)}}
+  /evaluaciones/{id}/reporte: {get: {summary: Reporte pdf|xlsx (Jordy)}}
+  /auth/login: {post: {summary: Login (Ricardo)}}
+  /admin/familias: {post: {summary: Crear familia (Ricardo)}}
