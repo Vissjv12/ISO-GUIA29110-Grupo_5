@@ -1,0 +1,57 @@
+{
+  "familia": "ISO/IEC 29110",
+  "codigo": "29110-1-1",
+  "titulo": "Visión general",
+  "grupo": "Visión general",
+  "edicion": "2024",
+  "proposito": "Orientar a quien empieza a explorar la serie.",
+  "introduccion": "Esta parte presenta el contexto de las entidades muy pequeñas y ayuda a ubicar los perfiles y documentos de la familia.",
+  "audiencia": [
+    "Entidades muy pequeñas",
+    "Clientes y evaluadores"
+  ],
+  "perfiles_relacionados": [
+    "Básico"
+  ],
+  "contenido_principal": [
+    "Características de una VSE",
+    "Organización de la familia y sus perfiles"
+  ],
+  "normas_vinculadas": [
+    "29110-4-1"
+  ],
+  "enlace_oficial": "https://www.iso.org/standard/85337.html",
+  "tipo_acceso": "gratuito",
+  "fuentes": [
+    "ISO/IEC 29110-1-1:2024. https://www.iso.org/standard/85337.html"
+  ],
+  "apartados": [
+    {
+      "codigo": "PRE",
+      "nombre": "Comprobaciones de ejemplo",
+      "orden": 1,
+      "items": [
+        {
+          "codigo": "PRE-1",
+          "enunciado": "¿Se identificó cuántas personas integran el equipo?"
+        },
+        {
+          "codigo": "PRE-2",
+          "enunciado": "¿Se documentó qué tipo de trabajo realiza la entidad?"
+        },
+        {
+          "codigo": "PRE-3",
+          "enunciado": "¿Se identificó un perfil adecuado para su contexto?"
+        },
+        {
+          "codigo": "PRE-4",
+          "enunciado": "¿Se dejó constancia de por qué se eligió ese perfil?"
+        },
+        {
+          "codigo": "PRE-5",
+          "enunciado": "¿El equipo identificó qué documentos consultar para aplicarlo?"
+        }
+      ]
+    }
+  ]
+}
