@@ -22,10 +22,10 @@
 
 | Requisito | Módulo | Dueño | Diseño (sección) | Código (archivo) | Caso de prueba | Resultado | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| RF-01 | M1 | Julio | | | | | |
-| RF-02 | M2 | Julio (+ autores) | | | | | |
-| RF-03 | M1 | Julio | | | | | |
-| RF-04 | M3 | Julio | | | | | |
+| RF-01 | M1 | Julio | | | CP-M1-01 | Pendiente de implementación | |
+| RF-02 | M2 | Julio (+ autores) | | | CP-M2-01 | Pendiente de implementación | |
+| RF-03 | M1 | Julio | | | CP-M1-02 | Pendiente de implementación | |
+| RF-04 | M3 | Julio | | | CP-M3-01 | Pendiente de implementación | |
 | RF-05 | M4 | Andrés | | | | | |
 | RF-06 | M4 | Andrés | | | | | |
 | RF-07 | M4 | Andrés | | | | | |
@@ -38,10 +38,10 @@
 | RF-14 | M5 | Andrés | | | | | |
 | RF-15 | M7 | Ricardo | | | | | |
 | RF-16 | M1/M7 | Ricardo | | | | | |
-| RNF-01 | — | Julio | | | | | |
+| RNF-01 | M2/M4 | Julio | | | CP-M4-01 | Pendiente de integración | |
 | RNF-02 | — | Ricardo | | | | | |
 | RNF-03 | — | Ricardo | | | | | |
 | RNF-04 | — | Andrés | | | | | |
 | RNF-05 | — | Todos | | | | | |
 | RNF-06 | — | Ricardo / Jordy | | | | | |
-| RNF-07 | — | Julio | | | | | |
+| RNF-07 | M1–M3 | Julio | | | CP-M1-03 | Pendiente de implementación | |
