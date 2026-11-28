@@ -1,0 +1,77 @@
+{
+  "familia": "ISO/IEC 29110",
+  "codigo": "29110-4-1",
+  "titulo": "Especificaciones de perfiles de software del grupo genérico",
+  "grupo": "Perfiles",
+  "edicion": "2018",
+  "proposito": "Especificar el contenido del Perfil Básico para el desarrollo de software.",
+  "introduccion": "La Parte 4-1 describe el Perfil Básico desde la perspectiva de una entidad muy pequeña que desarrolla software en un solo proyecto a la vez. El perfil reúne elementos de gestión del proyecto e implementación de software y los vincula con procesos de ciclo de vida.",
+  "audiencia": [
+    "Entidades muy pequeñas que desarrollan software",
+    "Clientes y responsables de revisar la aplicación del perfil"
+  ],
+  "perfiles_relacionados": [
+    "Básico"
+  ],
+  "contenido_principal": [
+    "Alcance del Perfil Básico aplicado a un proyecto",
+    "Elementos de gestión del proyecto e implementación de software",
+    "Correspondencia con procesos de ISO/IEC/IEEE 12207"
+  ],
+  "normas_vinculadas": [
+    "29110-1-1",
+    "29110-2-1",
+    "29110-5-1-2"
+  ],
+  "tipo_acceso": "pago",
+  "enlace_oficial": "https://www.iso.org/standard/67223.html",
+  "fuentes": [
+    "International Organization for Standardization & International Electrotechnical Commission. (2018). Systems and software engineering — Lifecycle profiles for very small entities (VSEs) — Part 4-1: Software engineering – Profile specifications: Generic profile group (ISO/IEC 29110-4-1:2018). https://www.iso.org/standard/67223.html"
+  ],
+  "apartados": [
+    {
+      "codigo": "GP",
+      "nombre": "Gestión del proyecto",
+      "orden": 1,
+      "items": [
+        {
+          "codigo": "GP.1",
+          "enunciado": "¿El proyecto de software tiene un alcance acordado con el cliente?",
+          "producto_esperado": "Enunciado del trabajo revisado o acuerdo de alcance registrado.",
+          "rol_responsable": "Gestor del proyecto"
+        },
+        {
+          "codigo": "GP.2",
+          "enunciado": "¿El plan identifica las tareas, sus responsables y las entregas previstas?",
+          "producto_esperado": "Plan del proyecto con tareas, responsables y calendario.",
+          "rol_responsable": "Gestor del proyecto"
+        }
+      ]
+    },
+    {
+      "codigo": "IS",
+      "nombre": "Implementación de software",
+      "orden": 2,
+      "items": [
+        {
+          "codigo": "IS.1",
+          "enunciado": "¿Los requisitos del producto tienen constancia de revisión y validación?",
+          "producto_esperado": "Especificación de requisitos y registro de su revisión y validación.",
+          "rol_responsable": "Analista"
+        },
+        {
+          "codigo": "IS.2",
+          "enunciado": "¿Se verificó el software construido frente a los requisitos del proyecto?",
+          "producto_esperado": "Resultados de pruebas vinculados a los requisitos verificados.",
+          "rol_responsable": "Programador y responsable de pruebas"
+        },
+        {
+          "codigo": "IS.3",
+          "enunciado": "¿La entrega identifica la versión del software, sus guías y su aceptación por parte del cliente?",
+          "producto_esperado": "Registro de entrega con versión, documentación y constancia de aceptación.",
+          "rol_responsable": "Líder técnico y cliente"
+        }
+      ]
+    }
+  ]
+}

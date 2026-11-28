@@ -5,6 +5,7 @@ Registro personal para los reportes de avance (E10) y para evidenciar el aporte 
 | Fecha | Tarea / documento | Horas | Commit o PR | Notas |
 | --- | --- | --- | --- | --- |
 | 2026-11-28 | Arranque M1–M3, criterios E05, fuentes y simulación de biblioteca | Por registrar por Julio | `feature/m1-m3-biblioteca` · `feat(biblioteca): prepara datos y requisitos de arranque` | Avance preparado con Codex. Pendientes la aprobación del contrato y las pruebas de interfaz. |
+| 2026-11-28 | Carga de las cuatro fichas de Julio en `contenido/normas/` | Por registrar por Julio | `docs(contenido): completa las cuatro fichas de julio` | Cuatro JSON válidos y 20 ítems con evidencia esperada y rol. Las consultas directas al catálogo devolvieron HTTP 403 en el entorno. Queda pendiente la revisión cruzada. |
 
 **Comprobación del avance.** Los dos ejemplos pasan JSON Schema 2020-12 y
 contienen cinco ítems distintos cada uno. Con Node.js 22 se comprobó el recorrido

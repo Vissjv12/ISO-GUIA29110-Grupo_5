@@ -1,0 +1,79 @@
+{
+  "familia": "ISO/IEC 29110",
+  "codigo": "29110-1-2",
+  "titulo": "Vocabulario",
+  "grupo": "Visión general",
+  "edicion": "2024",
+  "proposito": "Dar a quienes usan la serie una referencia común para interpretar sus términos.",
+  "introduccion": "La Parte 1-2 reúne el vocabulario compartido de la familia. Sirve para acordar el significado de los términos que aparecen en perfiles, guías y evaluaciones y para que el equipo y sus interlocutores los interpreten de la misma manera.",
+  "audiencia": [
+    "Entidades muy pequeñas y sus clientes",
+    "Evaluadores",
+    "Autores de normas, herramientas y metodologías"
+  ],
+  "perfiles_relacionados": [
+    "Entrada",
+    "Básico",
+    "Intermedio",
+    "Avanzado"
+  ],
+  "contenido_principal": [
+    "Términos comunes de la serie",
+    "Definiciones de referencia para leer los demás documentos de la familia"
+  ],
+  "normas_vinculadas": [
+    "29110-1-1",
+    "29110-2-1"
+  ],
+  "tipo_acceso": "gratuito",
+  "enlace_oficial": "https://www.iso.org/standard/85338.html",
+  "fuentes": [
+    "International Organization for Standardization & International Electrotechnical Commission. (2024). Systems and software engineering — Lifecycle profiles for very small entities (VSEs) — Part 1-2: Vocabulary (ISO/IEC 29110-1-2:2024). https://www.iso.org/standard/85338.html"
+  ],
+  "apartados": [
+    {
+      "codigo": "GLO",
+      "nombre": "Glosario del proyecto",
+      "orden": 1,
+      "items": [
+        {
+          "codigo": "GLO.1",
+          "enunciado": "¿El equipo identificó los términos de la familia que usa en su proyecto o evaluación?",
+          "producto_esperado": "Lista de términos con los documentos donde se usan.",
+          "rol_responsable": "Analista"
+        },
+        {
+          "codigo": "GLO.2",
+          "enunciado": "¿El glosario asocia los términos seleccionados con una referencia a la Parte 1-2?",
+          "producto_esperado": "Glosario del proyecto con referencias a la fuente.",
+          "rol_responsable": "Analista"
+        },
+        {
+          "codigo": "GLO.3",
+          "enunciado": "¿Se acordó un significado común para los términos que generan dudas entre el equipo y el cliente?",
+          "producto_esperado": "Acta o comentario con el término, la interpretación acordada y la fecha.",
+          "rol_responsable": "Analista y cliente"
+        }
+      ]
+    },
+    {
+      "codigo": "USO",
+      "nombre": "Uso de los términos",
+      "orden": 2,
+      "items": [
+        {
+          "codigo": "USO.1",
+          "enunciado": "¿Los requisitos y el plan usan los términos de forma consistente con el glosario?",
+          "producto_esperado": "Muestra revisada de requisitos y del plan con observaciones.",
+          "rol_responsable": "Revisor de requisitos"
+        },
+        {
+          "codigo": "USO.2",
+          "enunciado": "¿En la lista de evaluación se entiende cada término que afecta cómo se interpreta un ítem?",
+          "producto_esperado": "Muestra de ítems revisados con una referencia al término correspondiente.",
+          "rol_responsable": "Evaluador"
+        }
+      ]
+    }
+  ]
+}

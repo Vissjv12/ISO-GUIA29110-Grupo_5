@@ -1,0 +1,81 @@
+{
+  "familia": "ISO/IEC 29110",
+  "codigo": "29110-2-1",
+  "titulo": "Marco y taxonomía de perfiles",
+  "grupo": "Perfiles",
+  "edicion": "2015 con enmienda 1:2022",
+  "proposito": "Orientar la definición y revisión de perfiles de ciclo de vida para entidades muy pequeñas.",
+  "introduccion": "La Parte 2-1 explica cómo estructurar un perfil y qué información documentar para describir su uso, su conformidad y su evaluación. Es una referencia para quienes redactan o revisan perfiles de software y sistemas.",
+  "audiencia": [
+    "Autores y revisores de perfiles",
+    "Autores de otras partes de la familia"
+  ],
+  "perfiles_relacionados": [
+    "Entrada",
+    "Básico",
+    "Intermedio",
+    "Avanzado"
+  ],
+  "contenido_principal": [
+    "Criterios para definir y aplicar perfiles",
+    "Estructura común de un perfil",
+    "Conformidad y evaluación"
+  ],
+  "normas_vinculadas": [
+    "29110-1-1",
+    "29110-1-2",
+    "29110-4-1"
+  ],
+  "tipo_acceso": "pago",
+  "enlace_oficial": "https://www.iso.org/standard/62712.html",
+  "fuentes": [
+    "International Organization for Standardization & International Electrotechnical Commission. (2015). Software engineering — Lifecycle profiles for very small entities (VSEs) — Part 2-1: Framework and taxonomy (ISO/IEC 29110-2-1:2015). https://www.iso.org/standard/62712.html",
+    "International Organization for Standardization & International Electrotechnical Commission. (2022). Framework and taxonomy — Amendment 1: Update of references and editorial improvements (ISO/IEC 29110-2-1:2015/Amd 1:2022). https://www.iso.org/standard/82492.html"
+  ],
+  "apartados": [
+    {
+      "codigo": "DEF",
+      "nombre": "Definición del perfil",
+      "orden": 1,
+      "items": [
+        {
+          "codigo": "DEF.1",
+          "enunciado": "¿La documentación explica la necesidad que atiende el perfil y para quién está pensado?",
+          "producto_esperado": "Descripción de la necesidad y de la audiencia del perfil.",
+          "rol_responsable": "Autor del perfil"
+        },
+        {
+          "codigo": "DEF.2",
+          "enunciado": "¿Se delimitó el ámbito de aplicación del perfil para software o sistemas?",
+          "producto_esperado": "Sección de alcance con el contexto y los límites de aplicación.",
+          "rol_responsable": "Autor del perfil"
+        },
+        {
+          "codigo": "DEF.3",
+          "enunciado": "¿El perfil identifica los elementos del ciclo de vida que adopta y sus documentos de referencia?",
+          "producto_esperado": "Inventario de elementos y fuentes con referencias.",
+          "rol_responsable": "Autor del perfil"
+        }
+      ]
+    },
+    {
+      "codigo": "REV",
+      "nombre": "Conformidad y evaluación del perfil",
+      "orden": 2,
+      "items": [
+        {
+          "codigo": "REV.1",
+          "enunciado": "¿La documentación del perfil identifica qué condiciones se comprobarán para determinar conformidad?",
+          "producto_esperado": "Criterios de conformidad identificados en la especificación del perfil.",
+          "rol_responsable": "Revisor del perfil"
+        },
+        {
+          "codigo": "REV.2",
+          "enunciado": "¿Se indicó cómo se evaluarán esas condiciones y qué evidencia se espera?",
+          "producto_esperado": "Criterios de evaluación asociados con sus evidencias.",
+          "rol_responsable": "Revisor del perfil"
+        }
+      ]
+    }
+  ]
+}
