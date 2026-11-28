@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Norma (borrador Fase 0, responsable: Julio)",
+  "type": "object",
+  "required": ["familia", "codigo", "titulo", "grupo", "edicion", "introduccion", "audiencia", "enlace_oficial", "tipo_acceso", "fuentes", "apartados"],
+  "properties": {
+    "familia": {"type": "string"},
+    "codigo": {"type": "string"},
+    "titulo": {"type": "string"},
+    "grupo": {"type": "string"},
+    "edicion": {"type": "string"},
+    "proposito": {"type": "string"},
+    "introduccion": {"type": "string"},
+    "audiencia": {"type": "array", "items": {"type": "string"}},
+    "perfiles_relacionados": {"type": "array", "items": {"type": "string"}},
+    "contenido_principal": {"type": "array", "items": {"type": "string"}},
+    "normas_vinculadas": {"type": "array", "items": {"type": "string"}},
+    "enlace_oficial": {"type": "string", "format": "uri"},
+    "tipo_acceso": {"enum": ["gratuito", "pago", "institucional"]},
+    "fuentes": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "apartados": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["codigo", "nombre", "items"],
+        "properties": {
+          "codigo": {"type": "string"},
+          "nombre": {"type": "string"},
+          "orden": {"type": "integer"},
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["codigo", "enunciado"],
+              "properties": {
+                "codigo": {"type": "string"},
+                "enunciado": {"type": "string"},
+                "producto_esperado": {"type": "string"},
+                "rol_responsable": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
