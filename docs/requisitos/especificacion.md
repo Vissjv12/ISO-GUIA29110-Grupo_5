@@ -49,8 +49,14 @@ Propósito, alcance (ver E01), definiciones (VSE, perfil, ítem, evidencia, brec
 | RF-12 | Listar brechas (NC y P) con su acción de mejora | Media | M5 | Andrés | |
 | RF-13 | Exportar reportes a PDF u hoja de cálculo con fecha y responsable | Media | M6 | Jordy | |
 | RF-14 | Guardar el historial de evaluaciones para comparar en el tiempo | Media | M5 | Andrés | |
-| RF-15 | Administrar familias, normas, apartados, ítems y usuarios por rol | Media | M7 | Ricardo | |
-| RF-16 | Seleccionar y cambiar la familia de normas activa (confirmado por el docente) | Alta | M1/M7 | Ricardo | |
+| RF-15 | Administrar familias, normas, apartados, ítems y usuarios por rol | Media | M7 | Ricardo | Un administrador autenticado crea, consulta, modifica y elimina familias, grupos, normas, apartados, ítems y usuarios; importa contenido JSON/YAML validado contra el esquema acordado. Un archivo inválido no deja una carga parcial y muestra el error. Las relaciones pertenecen a la misma familia; eliminar contenido referenciado por evaluaciones se rechaza para conservar el historial. Un evaluador o consultor recibe 403 al intentar administrar; una petición sin autenticación recibe 401. El control se verifica también por petición directa a la API. |
+| RF-16 | Seleccionar y cambiar la familia de normas activa (confirmado por el docente) | Alta | M1/M7 | Ricardo | Con dos familias registradas, seleccionar una actualiza índice, buscador y mapa para mostrar solo sus normas; al abrir una ficha corresponde a esa familia. Cambiar de familia limpia la ficha y filtros anteriores sin modificar evaluaciones guardadas. Una familia existente sin normas muestra un estado vacío; un ID inexistente muestra un error y no cambia la selección válida. Tras registrar una familia de ejemplo ISO/IEC 25010 desde administración, aparece en el selector sin editar código ni recompilar. |
+
+**Aporte Ricardo, 2026-11-30 (propuesto).** Los criterios RF-15/RF-16 requieren revisión de Julio (AN)
+y verificación de Andrés (QA); no implican validación de E05/E06. RF-16 operacionaliza §4.1 de la guía
+y el acuerdo docente registrado en el README; la Tabla 2 termina en RF-15. Los grupos e importación
+JSON/YAML corresponden al alcance técnico del equipo. Casos y trazabilidad se incorporarán con QA antes
+de la implementación. No se modifican los criterios de otros responsables en este aporte.
 
 ## 4. Requisitos no funcionales
 | ID | Atributo | Criterio de aceptación | Responsable |
