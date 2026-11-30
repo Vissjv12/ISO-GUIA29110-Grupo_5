@@ -7,4 +7,20 @@
 | app/services/cumplimiento.py, app/api/evaluaciones.py | Andrés |
 | app/services/reportes.py | Jordy |
 
+## M6: reportes PDF
+
+La función `app.services.reportes.generar_reporte_pdf` recibe el resumen ya
+calculado por M5 y devuelve los bytes de un PDF. No recalcula el porcentaje ni
+el estado de la evaluación; esto permite probarla antes de montar FastAPI.
+
+Para instalar las dependencias y ejecutar las pruebas desde esta carpeta:
+
+```powershell
+python -m pip install -r requirements.txt
+python -m pytest
+```
+
+La ruta `GET /evaluaciones/{id}/reporte` se conectará cuando el esqueleto del
+backend llegue a `develop`.
+
 El esqueleto de código se genera al conectar el repositorio.
