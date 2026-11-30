@@ -20,3 +20,13 @@ Un archivo JSON por norma que cumpla `../schema/norma.schema.json`. Cada autor e
 | 29110-5-6-2.json | Ricardo |
 
 Mínimo 5 ítems por norma; 29110-5-1-2 con todas las tareas de GP.1–GP.4 e IS.1–IS.6.
+
+## Cómo se crea cada archivo (esquema v1.0, acuerdo 5 del E00)
+
+1. Copia `docs/fuentes/_plantilla-ficha.md` como `docs/fuentes/29110-X-X.md` y llénala. Ejemplos: `29110-5-4.md`
+   (guía: ítems por tareas) y `29110-3-2.md` (certificación: ítems «conoce y prepara»).
+2. Genera el JSON: `python scripts/fichas/ficha_md_a_json.py docs/fuentes/29110-X-X.md`
+3. Valida todas las normas antes del PR: `python scripts/fichas/ficha_md_a_json.py --validar`
+   (requiere `pip install jsonschema`).
+
+El JSON no se edita a mano: si algo cambia, se corrige la ficha `.md` y se vuelve a generar.
