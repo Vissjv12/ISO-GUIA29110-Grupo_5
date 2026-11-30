@@ -8,3 +8,6 @@ dist/
 .coverage
 htmlcov/
 playwright-report/
+
+# Material de referencia local: PDF de normas ISO con licencia personal (no redistribuir) y trabajos de ejemplo
+docs/EJEMPLO/
