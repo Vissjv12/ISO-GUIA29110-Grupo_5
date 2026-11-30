@@ -47,7 +47,7 @@ Propósito, alcance (ver E01), definiciones (VSE, perfil, ítem, evidencia, brec
 | RF-10 | Asignar el estado de aplicación según la Tabla 4 y el ADR 0002 | Alta | M5 | Andrés | |
 | RF-11 | Tablero con indicadores y gráficos de avance | Alta | M5 | Andrés | |
 | RF-12 | Listar brechas (NC y P) con su acción de mejora | Media | M5 | Andrés | |
-| RF-13 | Exportar reportes a PDF u hoja de cálculo con fecha y responsable | Media | M6 | Jordy | |
+| RF-13 | Exportar reportes a PDF u hoja de cálculo con fecha y responsable | Media | M6 | Jordy | Desde el tablero de una evaluación, un usuario autenticado descarga un PDF con: organización, norma, fecha de la evaluación y del reporte, responsable, porcentaje y estado iguales a los que muestra M5, ítems con su respuesta y brechas con su acción de mejora. Una evaluación sin respuestas genera el reporte con 0 % y «No iniciado». Una evaluación inexistente devuelve 404 y sin sesión, 401. La hoja de cálculo no se incluye en esta versión (E02 v0.2; ADR 0003). |
 | RF-14 | Guardar el historial de evaluaciones para comparar en el tiempo | Media | M5 | Andrés | |
 | RF-15 | Administrar familias, normas, apartados, ítems y usuarios por rol | Media | M7 | Ricardo | |
 | RF-16 | Seleccionar y cambiar la familia de normas activa (confirmado por el docente) | Alta | M1/M7 | Ricardo | |
