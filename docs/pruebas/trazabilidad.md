@@ -34,7 +34,7 @@
 | RF-10 | M5 | Andrés | | | | | |
 | RF-11 | M5 | Andrés | | | | | |
 | RF-12 | M5 | Andrés | | | | | |
-| RF-13 | M6 | Jordy | ADR 0003 | `backend/app/services/reportes.py` | CP-M6-01, CP-M6-02, CP-M6-03 | CP-M6-01 y 02 aprobados (Pytest, 2026-11-30); CP-M6-03 pendiente de la ruta | `backend/tests/test_reportes.py` |
+| RF-13 | M6 | Jordy | ADR 0003 | `backend/app/services/reportes.py` | CP-M6-01 a CP-M6-05 | CP-M6-01, 02, 04 y 05 aprobados (Pytest, 13 pruebas, 2026-12-01); CP-M6-03 pendiente de la ruta | `backend/tests/test_reportes.py` |
 | RF-14 | M5 | Andrés | | | | | |
 | RF-15 | M7 | Ricardo | | | | | |
 | RF-16 | M1/M7 | Ricardo | | | | | |

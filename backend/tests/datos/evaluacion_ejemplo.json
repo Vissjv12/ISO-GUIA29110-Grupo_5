@@ -13,7 +13,7 @@
     "codigo": "29110-5-4",
     "titulo_resumido": "Guía de desarrollo ágil"
   },
-  "porcentaje": 75.0,
+  "porcentaje": 62.5,
   "estado": "En progreso",
   "apartados": [
     {
@@ -44,7 +44,7 @@
     {
       "codigo": "E2",
       "nombre": "Planificación del proyecto",
-      "porcentaje": 50.0,
+      "porcentaje": 25.0,
       "items": [
         {
           "codigo": "TE.PM.2.1",

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from datetime import date
 from html import escape
 from io import BytesIO
@@ -26,6 +27,20 @@ def _parrafo(valor: Any, estilo: ParagraphStyle, predeterminado: str = "—") ->
     return Paragraph(_texto(valor, predeterminado), estilo)
 
 
+def formatear_porcentaje(valor: float | None) -> str:
+    """Presenta el porcentaje con un decimal, truncado y con coma decimal.
+
+    Se trunca (no se redondea) para que el valor mostrado nunca alcance un umbral de la Tabla 4
+    que el valor real no alcanzó: 39,96 se muestra 39,9 % («En inicio») y 99,96 se muestra 99,9 %
+    («Casi conforme»), nunca 40,0 % ni 100,0 %. Sin porcentaje (todos los ítems No aplica) se muestra
+    «No aplica». El estado no se deduce aquí: lo entrega M5 calculado con el valor sin redondear.
+    """
+    if valor is None:
+        return "No aplica"
+    truncado = math.floor(float(valor) * 10 + 1e-9) / 10
+    return f"{truncado:.1f}".replace(".", ",") + " %"
+
+
 def _tabla_resumen(resumen: Mapping[str, Any], estilo: ParagraphStyle) -> Table:
     evaluacion = resumen.get("evaluacion", {})
     organizacion = resumen.get("organizacion", {})
@@ -36,7 +51,7 @@ def _tabla_resumen(resumen: Mapping[str, Any], estilo: ParagraphStyle) -> Table:
         [_parrafo("Fecha de evaluación", estilo), _parrafo(evaluacion.get("fecha"), estilo)],
         [_parrafo("Fecha de reporte", estilo), _parrafo(date.today().isoformat(), estilo)],
         [_parrafo("Responsable", estilo), _parrafo(evaluacion.get("evaluador"), estilo)],
-        [_parrafo("Cumplimiento", estilo), _parrafo(f"{resumen.get('porcentaje', 0):.1f} %", estilo)],
+        [_parrafo("Cumplimiento", estilo), _parrafo(formatear_porcentaje(resumen.get("porcentaje")), estilo)],
         [_parrafo("Estado", estilo), _parrafo(resumen.get("estado", "No iniciado"), estilo)],
     ]
     tabla = Table(filas, colWidths=[4.2 * cm, 12.3 * cm])
