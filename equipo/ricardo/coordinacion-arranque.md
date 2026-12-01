@@ -2,6 +2,10 @@
 
 Fecha: 2026-11-30. Estado: propuestas para revisión; no es un acta ni una aprobación.
 
+**Actualización 2026-12-01:** este archivo conserva la propuesta inicial. El estado posterior de las
+dependencias y la revisión de los aportes del GP están en [revision-equipo-2026-12-01.md](revision-equipo-2026-12-01.md).
+El esquema v1.0 cambia campos y formas de datos; no implementar usando §3 sin revisar esa actualización.
+
 ## 1. Punto de partida verificado
 
 - `origin/develop` y `origin/main`: esqueleto `af27e00` al consultar el remoto.
