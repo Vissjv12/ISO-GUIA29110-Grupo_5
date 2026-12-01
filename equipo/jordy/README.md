@@ -34,8 +34,10 @@ desarrollas M6. Tu trabajo es el que más pesa en el criterio «Evidencias ISO/I
 
 `backend/app/services/reportes.py`, `frontend/src/modules/reportes`. Rama: `feature/m6-reportes`.
 
-- **M6 (RF-13):** exportar el estado de cada norma a PDF y Excel con fecha y responsable.
+- **M6 (RF-13):** exportar el estado de cada norma a PDF con fecha y responsable. La hoja de cálculo queda
+  fuera del plan (E02 v0.2, ADR 0003).
 - Trabaja con las evaluaciones simuladas de Andrés hasta que existan datos reales.
+- Plan para empezar a programar: [coordinacion-integracion.md](coordinacion-integracion.md) §5.
 - Implementas la parte de exportación de SC-01.
 
 ## Normas que investigas y cargas
@@ -45,8 +47,9 @@ lista con ≥ 5 ítems.
 
 ## Primeros pasos
 
-1. [ ] Convocar y redactar el acta de arranque (E00); confirmar la fecha de Moodle.
-2. [ ] Revisar el Enunciado v0 de Ricardo y cerrar la versión [revisada].
-3. [ ] Armar el plan del proyecto y pedir a cada uno sus estimaciones por PR.
+1. [x] Convocar y redactar el acta de arranque (E00). [ ] Confirmar la fecha de Moodle.
+2. [ ] Revisar el Enunciado v0 de Ricardo con la [lista de revisión](lista-revision-enunciado.md) y cerrar la
+   versión [revisada] (D2).
+3. [x] Armar el plan del proyecto (E02 v0.2). [ ] Recibir las correcciones de estimación de cada uno (D3).
 4. [ ] Crear el tablero de GitHub Projects con una issue por tarea.
-5. [ ] Anotar tu trabajo en [bitacora.md](bitacora.md).
+5. [x] Anotar tu trabajo en [bitacora.md](bitacora.md).

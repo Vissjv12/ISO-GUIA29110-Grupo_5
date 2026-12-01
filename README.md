@@ -40,6 +40,10 @@ Decisiones confirmadas por el docente:
 3. **Solo hay cuatro hitos comunes:** contrato aprobado, requisitos validados, M1–M5 integrados y acta de
    aceptación.
 
+> **Calendario de dos semanas (E02 v0.2 §6).** La guía sugiere tres fases (Tabla 8) y el plazo es de dos semanas.
+> Donde este README o las guías de `equipo/` dicen «semana», se lee así: **Sem. 1 = D1–D5** (30-nov a 04-dic),
+> **Sem. 2 = D6–D7** (07 y 08-dic), **Sem. 3 = D8–D10** (09 a 11-dic). Hitos: H1 D2, H2 D4, H3 D7, H4 D10.
+
 ## 3. ¿Qué documento va primero?
 
 **El Enunciado del trabajo.** En el Perfil Básico lo entrega el cliente y el gestor lo revisa (Tabla 7, primer
