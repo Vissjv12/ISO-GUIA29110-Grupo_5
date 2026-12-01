@@ -178,6 +178,14 @@ def convertir(ruta_md: Path) -> dict:
     return norma
 
 
+MARCA_AVISO = ": aviso: "
+
+
+def es_error(mensaje: str) -> bool:
+    """Los avisos (por ejemplo, [PENDIENTE]) no impiden escribir el JSON; los errores sí."""
+    return MARCA_AVISO not in mensaje
+
+
 def validar(norma: dict, nombre: str) -> list[str]:
     import jsonschema
 
@@ -192,7 +200,7 @@ def validar(norma: dict, nombre: str) -> list[str]:
     if repetidos:
         errores.append(f"{nombre}: códigos de ítem repetidos: {sorted(repetidos)}")
     if "PENDIENTE" in json.dumps(norma, ensure_ascii=False):
-        errores.append(f"{nombre}: aviso: contiene [PENDIENTE]")
+        errores.append(f"{nombre}{MARCA_AVISO}contiene [PENDIENTE]")
     return errores
 
 
@@ -214,8 +222,13 @@ def main(argv: list[str]) -> int:
             except (KeyError, ValueError, IndexError) as e:
                 errores.append(f"{ruta_md.name}: no sigue la plantilla (revisa la sección o el campo {e})")
                 continue
-            errores += validar(norma, ruta_md.name)
+            errores_norma = validar(norma, ruta_md.name)
+            errores += errores_norma
             destino = SALIDA / f"{ruta_md.stem}.json"
+            if any(es_error(e) for e in errores_norma):
+                # No se sobrescribe un JSON válido anterior con una ficha que no pasa la validación.
+                print(f"{ruta_md.name}: no se escribió {destino.relative_to(RAIZ)} porque tiene errores de validación")
+                continue
             destino.write_text(json.dumps(norma, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             total = sum(len(a["items"]) for a in norma["apartados"])
             print(f"{ruta_md.name} -> {destino.relative_to(RAIZ)} ({len(norma['apartados'])} apartados, {total} ítems)")
@@ -223,8 +236,8 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 2
     for e in errores:
-        print("ERROR" if "aviso" not in e else "AVISO", e)
-    return 1 if any("aviso" not in e for e in errores) else 0
+        print("ERROR" if es_error(e) else "AVISO", e)
+    return 1 if any(es_error(e) for e in errores) else 0
 
 
 if __name__ == "__main__":

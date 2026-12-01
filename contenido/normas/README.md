@@ -30,3 +30,9 @@ Mínimo 5 ítems por norma; 29110-5-1-2 con todas las tareas de GP.1–GP.4 e IS
    (requiere `pip install jsonschema`).
 
 El JSON no se edita a mano: si algo cambia, se corrige la ficha `.md` y se vuelve a generar.
+
+- Si la ficha tiene **errores** de validación, el conversor no escribe el JSON y conserva el anterior.
+- Los textos `[PENDIENTE: ...]` solo generan un **aviso**: el JSON se escribe igual.
+- Si el catálogo de ISO responde 403 a una consulta automática, se registra la fecha del intento y
+  `Verificó: [PENDIENTE: captura manual]`. Antes de la entrega se abre el enlace en el navegador, se guarda la
+  captura en `docs/fuentes/verificacion/` y se completa el nombre (sección 4.7; tarea T-J08 del E02, D9).
