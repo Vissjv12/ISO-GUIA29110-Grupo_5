@@ -8,7 +8,7 @@ de desarrollo con comprobaciones académicas. El contenido final se carga en
 | Ruta prevista | Función asíncrona | Respuesta simulada |
 | --- | --- | --- |
 | `GET /familias` | `listarFamilias()` | Lista con `id` numérico y `nombre` |
-| `GET /familias/{id}/normas` | `listarNormas(idFamilia)` | Lista con código, título, grupo y edición. Lista vacía para un ID desconocido. |
+| `GET /familias/{id}/normas` | `listarNormas(idFamilia)` | Lista con código, código oficial, título, título resumido, grupo y edición. Lista vacía para un ID desconocido. |
 | `GET /normas/{codigo}` | `obtenerNorma(codigo)` | Ficha completa con apartados e ítems. `null` si el código no existe. |
 
 Desde la raíz del repositorio, con Node.js 22 o posterior:

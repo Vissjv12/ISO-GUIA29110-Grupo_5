@@ -13,9 +13,11 @@ export async function listarNormas(idFamilia) {
     return [];
   }
 
-  return normas.map(({ codigo, titulo, grupo, edicion }) => ({
+  return normas.map(({ codigo, codigo_oficial, titulo, titulo_resumido, grupo, edicion }) => ({
     codigo,
+    codigo_oficial,
     titulo,
+    titulo_resumido,
     grupo,
     edicion,
   }));

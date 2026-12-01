@@ -6,12 +6,9 @@ Registro personal para los reportes de avance (E10) y para evidenciar el aporte 
 | --- | --- | --- | --- | --- |
 | 2026-11-28 | Arranque M1–M3, criterios E05, fuentes y simulación de biblioteca | Por registrar por Julio | `feature/m1-m3-biblioteca` · `feat(biblioteca): prepara datos y requisitos de arranque` | Avance preparado con Codex. Pendientes la aprobación del contrato y las pruebas de interfaz. |
 | 2026-11-28 | Carga de las cuatro fichas de Julio en `contenido/normas/` | Por registrar por Julio | `docs(contenido): completa las cuatro fichas de julio` | Cuatro JSON válidos y 20 ítems con evidencia esperada y rol. Las consultas directas al catálogo devolvieron HTTP 403 en el entorno. Queda pendiente la revisión cruzada. |
+| 2026-11-30 | Migración de las cuatro fichas, ejemplos y mock de Julio al esquema v1.0 (PR #4) | Por registrar por Julio | `feature/m1-m3-biblioteca` · `docs(contenido): migra fichas de julio y mocks al esquema v1.0` | Fuentes `.md` adaptadas a la plantilla v1.0, JSON generados en copia temporal del conversor y validados con `Draft202012Validator` + `FormatChecker` (0 errores, 20 ítems). Nuevas consultas al catálogo ISO devolvieron HTTP 403; verificación visual en navegador y capturas pendientes. |
 
-**Comprobación del avance.** Los dos ejemplos pasan JSON Schema 2020-12 y
-contienen cinco ítems distintos cada uno. Con Node.js 22 se comprobó el recorrido
-familia → índice → ficha, los vínculos, los dos tipos de acceso del ejemplo y las
-consultas con identificadores desconocidos. Los seis requisitos de Julio tienen
-criterio y caso trazado. Los casos de interfaz de E09 siguen pendientes.
+**Comprobación del avance.** Las cuatro fichas (`29110-1-1`, `29110-1-2`, `29110-2-1` y `29110-4-1`) y los dos ejemplos pasan el esquema v1.0 (`Draft202012Validator` con comprobación de formatos, 0 errores; aviso esperado por `[PENDIENTE]` en la verificación manual de enlaces) y suman 20 ítems con evidencia esperada y rol en siglas. Con Node.js 22 se comprobó el recorrido familia → índice (`titulo_resumido`) → ficha, los dos tipos de acceso y las consultas con identificadores desconocidos. Los seis requisitos de Julio tienen criterio y caso trazado. Los casos de interfaz de E09 siguen pendientes.
 
 ## Puntos para coordinar en Fase 0
 
