@@ -5,11 +5,11 @@
 | Campo | Valor |
 | --- | --- |
 | ID | E01 |
-| Versión | 0.3 (corrección de observaciones del GP) |
+| Versión | 1.0 [revisado] |
 | Elabora | Ricardo (CL simulado) emite la v0 |
 | Revisa | Jordy (GP) con el CL |
 | Aprueba | Ricardo (CL simulado), después de la revisión del GP |
-| Estado | Borrador corregido; respuestas del CL propuestas para conformidad del GP y aprobación final |
+| Estado | Revisado y aprobado por el CL (simulado); pendiente de aprobación del PR por el GP |
 | Fecha | 2026-12-01 |
 | Base en la guía | Tabla 7 (GP, primer ítem: Enunciado del trabajo [revisado]); Tablas 8 y 9 |
 
@@ -20,6 +20,7 @@
 | 0.1 | AAAA-MM-DD | | Creación |
 | 0.2 | 2026-11-30 | Ricardo (CL simulado) | Enunciado v0: alcance, entregables, aceptación y pendientes para el GP |
 | 0.3 | 2026-12-01 | Ricardo (CL simulado) | Corrección de O1–O12 del GP y respuestas en §8; incorporación de la planificación E02 v0.2 y del alcance M6 PDF; ajuste de redacción formal |
+| 1.0 | 2026-12-01 | Ricardo (CL simulado) | Aceptación expresa de E01 en el chat de trabajo: «si acepto el E01»; publicación de la versión [revisado] para aprobación del PR por el GP |
 
 ---
 
@@ -145,7 +146,7 @@ antes de la validación del CL en E06. Este documento no afirma que ya se ejecut
 | Calendario, dedicación y estimaciones | Aportados en E00 acuerdo 8 y E02 v0.2; PR #4 fusionado en `develop` (`e157848`) e incorporado a esta rama | Cada integrante revisa sus estimaciones; sigue pendiente la aprobación final del plan |
 | Fecha oficial Moodle | Pendiente; no debe confundirse con el D10 | Jordy registra fecha y ajuste si procede |
 | Organización de ejemplo | Definida en §1 para la demostración | Jordy actualiza E00; Andrés carga la evaluación cuando exista el módulo |
-| Observaciones O1–O12 | Respuestas y correcciones en §8 | GP comprueba las correcciones y CL confirma la versión final antes de publicar [revisado] |
+| Observaciones O1–O12 | Respuestas y correcciones en §8 aceptadas por Ricardo como CL el 2026-12-01; E01 v1.0 [revisado] | GP comprueba las correcciones y aprueba el PR #2 |
 | Esquema v1.0 | PR #4 integrado en `develop`, con aprobación de Julio como dueño del esquema; fichas y ejemplos de Julio migrados en PR #1 | Revisión cruzada e integración de PR #1; capturas/verificación de enlaces pendientes por HTTP 403 |
 | ADR 0001/0002 y API | E00 acuerdos 3, 4 y 6 siguen pendientes | Equipo registra decisiones; Ricardo y Andrés concretan contrato |
 | Canales y ciclo de vida | Canales pendientes en E00; ciclo propuesto en §5 | GP registra el acuerdo del equipo |
@@ -172,12 +173,15 @@ Los pendientes técnicos corresponden al cierre de Fase 0; no sustituyen la revi
 Fuente de observaciones: [comentario del GP en PR #2](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/2#issuecomment-7313919278),
 publicado en GitHub el 2026-12-01; las filas conservan la fecha de revisión 2026-11-30 consignada por el GP.
 Las respuestas documentan la atención a las observaciones del GP desde el rol de CL (simulado).
-Esta versión permanece pendiente de revisión y aprobación final por Ricardo y de conformidad del GP.
+Ricardo aceptó expresamente E01 el 2026-12-01 en el chat de trabajo: «si acepto el E01».
+Con esta evidencia se publica la versión 1.0 [revisado]. Queda pendiente la conformidad del GP mediante
+la aprobación del PR #2. Esta aceptación corresponde al Enunciado; la validación de E05, las decisiones
+de los ADR y la aceptación final del sistema conservan sus procedimientos y evidencias propios.
 El uso de IA se registra en D02. El cierre de H1 se documentará cuando se completen sus criterios.
 
 ## Firmas
 
 | Rol | Nombre | Firma / aprobación (PR o comentario) | Fecha |
 | --- | --- | --- | --- |
-| CL (simulado) | Ricardo | | |
+| CL (simulado) | Ricardo | Aceptación expresa en el chat de trabajo: «si acepto el E01». Evidencia transcrita en esta versión y vinculada al PR #2. | 2026-12-01 |
 | GP | Jordy | | |

@@ -194,3 +194,14 @@ en D02 y no sustituye la revisión humana.
 
 Al cerrar PR #2, Jordy registra en E00/E02 SoftAndes S.A.S., ciclo ágil incremental y fecha Moodle cuando
 la confirme. Ese compromiso está en la observación del GP aportada por Ricardo.
+
+## 9. Aprobación posterior de E01 por Ricardo
+
+El 2026-12-01 Ricardo confirmó en el chat de trabajo: «si acepto el E01».
+Esta confirmación actualiza los pendientes de E01 de las secciones anteriores: se publica v1.0 [revisado],
+se registra la aprobación como CL (simulado) en su tabla de firmas y se actualiza D02 respecto del Enunciado.
+Las horas personales siguen siendo 2 h por día (4 h en total); no se agregan horas por esta actualización.
+
+PR #2 se presenta para revisión formal del GP. La aprobación de Jordy y la fusión quedan pendientes.
+La aceptación de E01 no aprueba automáticamente otros documentos, ADR, requisitos o resultados de pruebas,
+ni declara cerrado H1. El siguiente trabajo propio es E07 y la concreción del contrato API con sus dueños.
