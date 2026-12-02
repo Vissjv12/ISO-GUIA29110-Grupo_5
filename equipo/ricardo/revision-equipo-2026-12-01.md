@@ -3,6 +3,9 @@
 Fecha: 2026-12-01. Revisión asistida por Codex, pendiente de conformidad humana.
 No es una aprobación de PR, acta ni resultado de pruebas de integración del sistema.
 
+**Actualización posterior del mismo día:** las secciones 1–7 conservan la revisión inicial.
+El estado tras integrar PR #4 y revisar la migración de Julio y el cálculo de Andrés está en §8.
+
 ## 1. Evidencia consultada
 
 | Fuente | Estado observado |
@@ -120,3 +123,70 @@ commits finales. No copiar la E01 plantilla que aún existe en la rama del GP so
 Orden propuesto por el GP: PR #4, PR #2 y luego PR #1 migrado. Las revisiones de cada dueño siguen siendo
 necesarias; esta revisión no las reemplaza. La versión v0.3 de E01 remite al plan de la rama del GP mientras
 espera integración, por lo que no deben eliminarse esas referencias solo porque el checkout actual use la plantilla.
+
+## 8. Actualización tras los nuevos aportes del equipo
+
+### 8.1 Base e integración de Ricardo
+
+- PR #4 se fusionó en `develop` el 2026-12-01; commit de integración `e157848`.
+- Julio aprobó el esquema y la corrección del conversor como dueño del archivo en
+  [su revisión del PR #4](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/4#pullrequestreview-6135429366).
+- Ricardo incorporó `origin/develop` a `docs/ricardo-arranque` y resolvió el conflicto de D02 conservando
+  las seis filas existentes en orden de fecha: Equipo, Jordy y Ricardo. No se cambian las revisiones
+  humanas de los compañeros ni se borran sus aportes.
+- E01 §7.1 ya refleja PR #4 integrado y la migración de Julio. La versión v0.3 se conserva mientras
+  falta la confirmación humana de Ricardo; no se registra una firma ni revisión inexistente.
+
+### 8.2 Julio: migración comprobada
+
+Rama revisada `origin/feature/m1-m3-biblioteca`, commit `b8276ca`, que incorpora `develop` y la
+migración `800fded`. [PR #1](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/1) continúa abierto.
+
+- Sus cuatro fichas y los dos ejemplos pasan esquema v1.0 y reglas adicionales del conversor con
+  **0 errores**. Cada uno conserva un aviso por contenido `[PENDIENTE]` relacionado con la verificación
+  manual de acceso/enlace. Las cuatro fichas de Jordy incluidas en esa rama también pasan sin errores.
+- El mock entrega los seis campos acordados de índice: `codigo`, `codigo_oficial`, `titulo`,
+  `titulo_resumido`, `grupo`, `edicion`. Se comprobaron las dos fichas de ejemplo, objetos de fuentes
+  y el comportamiento actual para familia o código desconocidos. La consulta no sustituye pruebas de UI.
+- Julio manifiesta conformidad con `GET /familias/{id}/normas/{codigo}` en el mensaje recibido por
+  Ricardo. Se registra como acuerdo de coordinación aportado por el usuario, no como cambio ya hecho.
+- La ruta canónica aún dice `GET /normas/{codigo}` y el mock conserva `obtenerNorma(codigo)`.
+  Para cerrar el contrato faltan actualizar OpenAPI por Ricardo y adaptar mock/consumidores por Julio
+  para recibir familia y código. Debe quedar definida la diferencia entre lista vacía, familia inexistente
+  y norma inexistente; un acuerdo de ruta no implementa automáticamente estas respuestas.
+- Ya no es necesario pedirle que migre las fichas: ese trabajo está atendido. Sí siguen pendientes las
+  capturas/verificación manual por HTTP 403, la revisión cruzada y la adaptación final del contrato.
+
+### 8.3 Andrés: nueva entrega y comprobación
+
+Se localizaron [PR #5](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/5), ADR 0002 y casos
+CP-CALC-08 a 21 (`d6fb784`), y [PR #6](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/6),
+implementación del cálculo (`ec340da`). Por tanto, el pedido anterior de publicar avance ya está atendido.
+
+- Se ejecutó `backend/tests/test_cumplimiento.py` en copia temporal del PR #6, con Pytest 8.4.2:
+  **22 pruebas pasan**, incluidos los casos parametrizados.
+- Contempla cálculo por ítem, límites exactos, truncado a un decimal, todos NA con `None`, respuestas
+  pendientes y agregación por organización. La propuesta de organización es promedio simple de los
+  porcentajes exactos de las normas, excluyendo No aplica y contando No iniciado como cero.
+- ADR 0002 sigue propuesto y pide decisión del CL sobre agregación y truncado. Pasar las pruebas
+  acredita la implementación de esa propuesta, no su aprobación por el cliente ni la conformidad con
+  evidencias de una evaluación real.
+- Falta concretar con Ricardo el esquema HTTP completo de evaluaciones/resumen y con Julio el
+  recorrido ficha–checklist. Los PR no incorporan todavía M4/M5 completos ni verificación integral de E05.
+- La rama M6 sigue en `0c0952b`: los hallazgos de §4 sobre porcentaje nulo y fixture siguen pendientes.
+  El cálculo de Andrés ya trunca; M6 debe consumirlo y admitir el valor nulo.
+
+### 8.4 Pedidos actuales de Jordy antes de fusionar PR #2
+
+| Pedido | Estado |
+| --- | --- |
+| Actualizar con develop y resolver D02 conservando filas | Hecho en la rama de Ricardo |
+| Cerrar revisión humana de las filas propias de D02 | Requiere que Ricardo confirme que revisó los aportes; no se sustituye por una comprobación del agente |
+| Registrar horas reales | Requiere dato de Ricardo; las estimaciones E02 y el tiempo del agente no acreditan horas humanas |
+| E01 v1.0 [revisado] y aprobación del CL | Se actualizará al recibir confirmación del CL; las correcciones O1–O12 ya están preparadas |
+| Corregir §7.1 sobre integración de PR #4 | Hecho |
+| Pasar PR #2 de Draft a Ready for review | Pendiente de completar el cierre humano solicitado; no se afirma listo para fusión |
+
+La confirmación se solicitó a Ricardo en este chat. No se solicita una aprobación técnica en nombre de
+otro integrante. Al cerrar PR #2, Jordy registra en E00/E02 SoftAndes S.A.S., ciclo ágil incremental y fecha
+Moodle cuando la confirme. Ese compromiso está en la observación del GP aportada por Ricardo.
