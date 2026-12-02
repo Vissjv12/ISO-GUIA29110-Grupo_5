@@ -182,11 +182,15 @@ implementación del cálculo (`ec340da`). Por tanto, el pedido anterior de publi
 | --- | --- |
 | Actualizar con develop y resolver D02 conservando filas | Hecho en la rama de Ricardo |
 | Cerrar revisión humana de las filas propias de D02 | Requiere que Ricardo confirme que revisó los aportes; no se sustituye por una comprobación del agente |
-| Registrar horas reales | Requiere dato de Ricardo; las estimaciones E02 y el tiempo del agente no acreditan horas humanas |
+| Registrar horas reales | Atendido: Ricardo confirmó 2 h el 2026-11-30 y 2 h el 2026-12-01; bitácora consolidada por día, total 4 h |
 | E01 v1.0 [revisado] y aprobación del CL | Se actualizará al recibir confirmación del CL; las correcciones O1–O12 ya están preparadas |
 | Corregir §7.1 sobre integración de PR #4 | Hecho |
 | Pasar PR #2 de Draft a Ready for review | Pendiente de completar el cierre humano solicitado; no se afirma listo para fusión |
 
-La confirmación se solicitó a Ricardo en este chat. No se solicita una aprobación técnica en nombre de
-otro integrante. Al cerrar PR #2, Jordy registra en E00/E02 SoftAndes S.A.S., ciclo ágil incremental y fecha
-Moodle cuando la confirme. Ese compromiso está en la observación del GP aportada por Ricardo.
+Ricardo confirmó las horas en este chat e indicó que aún no ha leído E01; su revisión del contenido y
+aprobación final siguen pendientes. La documentación identifica la autoría y responsabilidad según el rol:
+Ricardo como CL o LT/DIS, y el equipo para las decisiones conjuntas. La asistencia de IA permanece declarada
+en D02 y no sustituye la revisión humana.
+
+Al cerrar PR #2, Jordy registra en E00/E02 SoftAndes S.A.S., ciclo ágil incremental y fecha Moodle cuando
+la confirme. Ese compromiso está en la observación del GP aportada por Ricardo.
