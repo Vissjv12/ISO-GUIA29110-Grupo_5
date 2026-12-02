@@ -18,8 +18,8 @@
 | Versión | Fecha | Autor | Cambio |
 | --- | --- | --- | --- |
 | 0.1 | AAAA-MM-DD | | Creación |
-| 0.2 | 2026-11-30 | Ricardo (CL simulado), con apoyo de Codex | Enunciado v0: alcance, entregables, aceptación y pendientes para el GP |
-| 0.3 | 2026-12-01 | Ricardo (CL simulado), con apoyo de Codex | Corrección de O1–O12 del GP y respuestas en §8; incorporación de la planificación E02 v0.2 y del alcance M6 PDF |
+| 0.2 | 2026-11-30 | Ricardo (CL simulado) | Enunciado v0: alcance, entregables, aceptación y pendientes para el GP |
+| 0.3 | 2026-12-01 | Ricardo (CL simulado) | Corrección de O1–O12 del GP y respuestas en §8; incorporación de la planificación E02 v0.2 y del alcance M6 PDF; ajuste de redacción formal |
 
 ---
 
@@ -171,8 +171,9 @@ Los pendientes técnicos corresponden al cierre de Fase 0; no sustituyen la revi
 
 Fuente de observaciones: [comentario del GP en PR #2](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/2#issuecomment-7313919278),
 publicado en GitHub el 2026-12-01; las filas conservan la fecha de revisión 2026-11-30 consignada por el GP.
-Las respuestas son el borrador del aporte del CL preparado con Codex. Falta conformidad del GP sobre esta
-corrección y aprobación final de Ricardo; no se registran firmas ni se declara cerrado H1.
+Las respuestas documentan la atención a las observaciones del GP desde el rol de CL (simulado).
+Esta versión permanece pendiente de revisión y aprobación final por Ricardo y de conformidad del GP.
+El uso de IA se registra en D02. El cierre de H1 se documentará cuando se completen sus criterios.
 
 ## Firmas
 

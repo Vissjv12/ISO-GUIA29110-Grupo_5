@@ -4,8 +4,10 @@ Registro personal para los reportes de avance (E10) y para evidenciar el aporte 
 
 | Fecha | Tarea / documento | Horas | Commit o PR | Notas |
 | --- | --- | --- | --- | --- |
-| 2026-11-30 | Revisión de guía y avance de Julio; E01 v0, ADR 0001 y criterios RF-15/RF-16; propuestas de coordinación | Por registrar por Ricardo | Rama `docs/ricardo-arranque`; commit `docs(ricardo): prepara enunciado v0 y coordinacion de arranque` | Elaborado con apoyo de Codex; pendiente de revisión humana y cruzada. No se ejecutaron pruebas de producto ni se aprobaron contratos. |
-| 2026-12-01 | Revisión de PR #1, #2 y #4 y ramas del GP; E01 v0.3 y respuestas O1–O12; revisión técnica de esquema, conversor y M6 | Por registrar por Ricardo | PR #2; rama `docs/ricardo-arranque` | Comprobaciones y dependencias en `revision-equipo-2026-12-01.md`. No se integran ramas ajenas ni se firma la aceptación de contratos. |
-| 2026-12-01 | Actualización con develop y resolución D02; revisión de migración de Julio y cálculo de Andrés; estado actualizado de E01 §7.1 | Pendiente de dato real de Ricardo | PR #2; merge `f4640df` | 0 errores en fichas/ejemplos migrados; mock comprobado; 22 pruebas de cálculo pasan. Revisión humana y firma CL pendientes de confirmación. |
+| 2026-11-30 | Análisis de la guía y avance de Julio; elaboración de E01 v0, justificación de ADR 0001, criterios RF-15/RF-16 y propuestas de coordinación | 2 | Rama `docs/ricardo-arranque`; commit `3d422d7` | Total diario confirmado por Ricardo el 2026-12-01. Apoyo de IA registrado en D02; revisión final y cruzada pendientes. |
+| 2026-12-01 | Atención de O1–O12 en E01 v0.3; revisión de avances y dependencias; actualización con develop, resolución de D02 y ajuste de redacción documental | 2 | PR #2; commits `94963b8`, `f4640df` y `d5e7b33` | Total del día confirmado por Ricardo; incluye las actividades de esta fecha y no se duplica por cada revisión. Resultados técnicos en `revision-equipo-2026-12-01.md`. E01 pendiente de lectura y aprobación final por Ricardo. |
+
+**Total registrado: 4 horas.** Las horas reales corresponden a la dedicación personal declarada por Ricardo;
+no sustituyen las estimaciones del plan ni equivalen a horas adicionales por ejecución de herramientas.
 
 Detalle de dependencias y próximos pasos en [coordinacion-arranque.md](coordinacion-arranque.md).
