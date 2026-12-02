@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import re
 from datetime import date
 from html import escape
 from io import BytesIO
@@ -41,18 +42,39 @@ def formatear_porcentaje(valor: float | None) -> str:
     return f"{truncado:.1f}".replace(".", ",") + " %"
 
 
-def _tabla_resumen(resumen: Mapping[str, Any], estilo: ParagraphStyle) -> Table:
-    evaluacion = resumen.get("evaluacion", {})
-    organizacion = resumen.get("organizacion", {})
-    norma = resumen.get("norma", {})
+def nombre_archivo_reporte(
+    resumen: Mapping[str, Any],
+    fecha_reporte: date | None = None,
+) -> str:
+    """Construye el nombre de descarga del PDF según el ADR 0003.
+
+    Formato: ``reporte-<codigo-norma>-<AAAA-MM-DD>.pdf``, sanitizado para la
+    cabecera HTTP ``Content-Disposition``.
+    """
+    norma = resumen.get("norma") or {}
+    codigo_crudo = str(norma.get("codigo") or "sin-norma").strip()
+    codigo_seguro = re.sub(r"[^A-Za-z0-9._-]+", "-", codigo_crudo).strip("-.") or "sin-norma"
+    fecha = (fecha_reporte or date.today()).isoformat()
+    return f"reporte-{codigo_seguro}-{fecha}.pdf"
+
+
+def _tabla_resumen(
+    resumen: Mapping[str, Any],
+    estilo: ParagraphStyle,
+    fecha_reporte: date,
+) -> Table:
+    evaluacion = resumen.get("evaluacion") or {}
+    organizacion = resumen.get("organizacion") or {}
+    norma = resumen.get("norma") or {}
+    estado = resumen.get("estado") or "No iniciado"
     filas = [
         [_parrafo("Organización", estilo), _parrafo(organizacion.get("nombre"), estilo)],
-        [_parrafo("Norma", estilo), _parrafo(f"{norma.get('codigo', '—')} — {norma.get('titulo_resumido', '—')}", estilo)],
+        [_parrafo("Norma", estilo), _parrafo(f"{norma.get('codigo') or '—'} — {norma.get('titulo_resumido') or '—'}", estilo)],
         [_parrafo("Fecha de evaluación", estilo), _parrafo(evaluacion.get("fecha"), estilo)],
-        [_parrafo("Fecha de reporte", estilo), _parrafo(date.today().isoformat(), estilo)],
+        [_parrafo("Fecha de reporte", estilo), _parrafo(fecha_reporte.isoformat(), estilo)],
         [_parrafo("Responsable", estilo), _parrafo(evaluacion.get("evaluador"), estilo)],
         [_parrafo("Cumplimiento", estilo), _parrafo(formatear_porcentaje(resumen.get("porcentaje")), estilo)],
-        [_parrafo("Estado", estilo), _parrafo(resumen.get("estado", "No iniciado"), estilo)],
+        [_parrafo("Estado", estilo), _parrafo(estado, estilo)],
     ]
     tabla = Table(filas, colWidths=[4.2 * cm, 12.3 * cm])
     tabla.setStyle(TableStyle([
@@ -67,12 +89,16 @@ def _tabla_resumen(resumen: Mapping[str, Any], estilo: ParagraphStyle) -> Table:
     return tabla
 
 
-def generar_reporte_pdf(resumen: Mapping[str, Any]) -> bytes:
+def generar_reporte_pdf(
+    resumen: Mapping[str, Any],
+    fecha_reporte: date | None = None,
+) -> bytes:
     """Genera un PDF descargable usando el resumen calculado por M5.
 
     La función solo presenta los valores recibidos; el cálculo de cumplimiento
     y el estado pertenecen al servicio de evaluaciones.
     """
+    fecha_actual = fecha_reporte or date.today()
     salida = BytesIO()
     documento = SimpleDocTemplate(
         salida,
@@ -85,31 +111,28 @@ def generar_reporte_pdf(resumen: Mapping[str, Any]) -> bytes:
         author="Sistema ISO/IEC 29110",
     )
     estilos = getSampleStyleSheet()
-    cuerpo = estilos["BodyText"]
-    cuerpo.fontSize = 8
-    cuerpo.leading = 10
+    cuerpo = ParagraphStyle("CuerpoReporte", parent=estilos["BodyText"], fontSize=8, leading=10)
     encabezado = ParagraphStyle("Encabezado", parent=estilos["Heading1"], alignment=TA_CENTER, fontSize=16, leading=20)
     subtitulo = ParagraphStyle("Subtitulo", parent=estilos["Heading2"], fontSize=11, leading=14, spaceBefore=10, spaceAfter=5)
     elementos: list[Any] = [
         Paragraph("Reporte de evaluación", encabezado),
         Spacer(1, 0.3 * cm),
-        _tabla_resumen(resumen, cuerpo),
+        _tabla_resumen(resumen, cuerpo, fecha_actual),
         Paragraph("Ítems evaluados", subtitulo),
     ]
 
     filas_items = [[_parrafo(campo, cuerpo) for campo in ("Apartado", "Código", "Ítem", "Respuesta", "Responsable", "Fecha")]]
-    for apartado in resumen.get("apartados", []):
-        for item in apartado.get("items", []):
+    for apartado in resumen.get("apartados") or []:
+        for item in apartado.get("items") or []:
             filas_items.append([
-                _parrafo(f"{apartado.get('codigo', '—')} — {apartado.get('nombre', '—')}", cuerpo),
+                _parrafo(f"{apartado.get('codigo') or '—'} — {apartado.get('nombre') or '—'}", cuerpo),
                 _parrafo(item.get("codigo"), cuerpo),
                 _parrafo(item.get("enunciado"), cuerpo),
                 _parrafo(item.get("valor"), cuerpo),
                 _parrafo(item.get("responsable"), cuerpo),
                 _parrafo(item.get("fecha"), cuerpo),
             ])
-    tabla_items = Table(filas_items, repeatRows=1, colWidths=[3.1 * cm, 2.1 * cm, 5.0 * cm, 1.7 * cm, 2.3 * cm, 2.1 * cm])
-    tabla_items.setStyle(TableStyle([
+    estilo_items = [
         ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1f4e78")),
         ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
         ("GRID", (0, 0), (-1, -1), 0.35, colors.HexColor("#9ca3af")),
@@ -119,28 +142,38 @@ def generar_reporte_pdf(resumen: Mapping[str, Any]) -> bytes:
         ("RIGHTPADDING", (0, 0), (-1, -1), 4),
         ("TOPPADDING", (0, 0), (-1, -1), 4),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-    ]))
+    ]
+    if len(filas_items) == 1:
+        filas_items.append([_parrafo("Sin ítems evaluados.", cuerpo), "", "", "", "", ""])
+        estilo_items.append(("SPAN", (0, 1), (-1, 1)))
+    tabla_items = Table(filas_items, repeatRows=1, colWidths=[3.1 * cm, 2.1 * cm, 5.0 * cm, 1.7 * cm, 2.3 * cm, 2.1 * cm])
+    tabla_items.setStyle(TableStyle(estilo_items))
     elementos.append(tabla_items)
 
     elementos.append(Paragraph("Brechas y acciones de mejora", subtitulo))
     filas_brechas = [[_parrafo(campo, cuerpo) for campo in ("Ítem", "Respuesta", "Acción de mejora")]]
-    for brecha in resumen.get("brechas", []):
+    for brecha in resumen.get("brechas") or []:
         filas_brechas.append([
             _parrafo(brecha.get("item"), cuerpo),
             _parrafo(brecha.get("valor"), cuerpo),
             _parrafo(brecha.get("accion_mejora"), cuerpo),
         ])
-    tabla_brechas = Table(filas_brechas, repeatRows=1, colWidths=[4 * cm, 2.5 * cm, 9.8 * cm])
-    tabla_brechas.setStyle(TableStyle([
+    estilo_brechas = [
         ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1f4e78")),
         ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
         ("GRID", (0, 0), (-1, -1), 0.35, colors.HexColor("#9ca3af")),
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("FONTSIZE", (0, 0), (-1, -1), 7),
         ("LEFTPADDING", (0, 0), (-1, -1), 4),
         ("RIGHTPADDING", (0, 0), (-1, -1), 4),
         ("TOPPADDING", (0, 0), (-1, -1), 4),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-    ]))
+    ]
+    if len(filas_brechas) == 1:
+        filas_brechas.append([_parrafo("No se registran brechas pendientes.", cuerpo), "", ""])
+        estilo_brechas.append(("SPAN", (0, 1), (-1, 1)))
+    tabla_brechas = Table(filas_brechas, repeatRows=1, colWidths=[4 * cm, 2.5 * cm, 9.8 * cm])
+    tabla_brechas.setStyle(TableStyle(estilo_brechas))
     elementos.append(tabla_brechas)
     documento.build(elementos)
     return salida.getvalue()
