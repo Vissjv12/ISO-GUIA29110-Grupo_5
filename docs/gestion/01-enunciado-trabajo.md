@@ -142,11 +142,11 @@ antes de la validación del CL en E06. Este documento no afirma que ya se ejecut
 ## 7.1 Estado de las dependencias tras la revisión del GP
 | Tema | Estado al 2026-12-01 | Responsable / siguiente evidencia |
 | --- | --- | --- |
-| Calendario, dedicación y estimaciones | Aportados en E00 acuerdo 8 y E02 v0.2, rama `docs/jordy-arranque` (PR #4); no integrados aún | GP integra; cada integrante revisa sus estimaciones |
+| Calendario, dedicación y estimaciones | Aportados en E00 acuerdo 8 y E02 v0.2; PR #4 fusionado en `develop` (`e157848`) e incorporado a esta rama | Cada integrante revisa sus estimaciones; sigue pendiente la aprobación final del plan |
 | Fecha oficial Moodle | Pendiente; no debe confundirse con el D10 | Jordy registra fecha y ajuste si procede |
 | Organización de ejemplo | Definida en §1 para la demostración | Jordy actualiza E00; Andrés carga la evaluación cuando exista el módulo |
 | Observaciones O1–O12 | Respuestas y correcciones en §8 | GP comprueba las correcciones y CL confirma la versión final antes de publicar [revisado] |
-| Esquema v1.0 | Publicado por el GP con plantilla y conversor (PR #4) | Revisión cruzada, integración y migración de fichas de Julio |
+| Esquema v1.0 | PR #4 integrado en `develop`, con aprobación de Julio como dueño del esquema; fichas y ejemplos de Julio migrados en PR #1 | Revisión cruzada e integración de PR #1; capturas/verificación de enlaces pendientes por HTTP 403 |
 | ADR 0001/0002 y API | E00 acuerdos 3, 4 y 6 siguen pendientes | Equipo registra decisiones; Ricardo y Andrés concretan contrato |
 | Canales y ciclo de vida | Canales pendientes en E00; ciclo propuesto en §5 | GP registra el acuerdo del equipo |
 
