@@ -28,10 +28,10 @@
 | RF-04 | M3 | Julio | | | | | |
 | RF-05 | M4 | Andrés | | | | | |
 | RF-06 | M4 | Andrés | | | | | |
-| RF-07 | M4 | Andrés | | | | | |
+| RF-07 | M4 | Andrés | | | CP-CALC-15 (validación de valores; parcial) | | |
 | RF-08 | M4 | Andrés | | | | | |
-| RF-09 | M5 | Andrés | | | | | |
-| RF-10 | M5 | Andrés | | | | | |
+| RF-09 | M5 | Andrés | ADR 0002 §1 y §4 | `backend/app/services/cumplimiento.py` | CP-CALC-01 a CP-CALC-03, CP-CALC-12, CP-CALC-13, CP-CALC-16 a CP-CALC-20 | Pruebas escritas; implementación pendiente | |
+| RF-10 | M5 | Andrés | ADR 0002 §2, §3, §5 y §6 | `backend/app/services/cumplimiento.py` | CP-CALC-01 a CP-CALC-11, CP-CALC-13, CP-CALC-14, CP-CALC-18, CP-CALC-19, CP-CALC-21 | Pruebas escritas; implementación pendiente | |
 | RF-11 | M5 | Andrés | | | | | |
 | RF-12 | M5 | Andrés | | | | | |
 | RF-13 | M6 | Jordy | ADR 0003 | | CP-M6-01, CP-M6-02, CP-M6-03 | Pendiente de implementación | |
