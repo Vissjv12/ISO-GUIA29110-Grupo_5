@@ -1,4 +1,5 @@
 import copy
+from datetime import date
 import json
 from io import BytesIO
 from pathlib import Path
@@ -6,7 +7,11 @@ from pathlib import Path
 import pytest
 from pypdf import PdfReader
 
-from app.services.reportes import formatear_porcentaje, generar_reporte_pdf
+from app.services.reportes import (
+    formatear_porcentaje,
+    generar_reporte_pdf,
+    nombre_archivo_reporte,
+)
 
 
 DATOS = Path(__file__).parent / "datos" / "evaluacion_ejemplo.json"
@@ -115,3 +120,35 @@ def test_cp_m6_05_reporte_no_muestra_40_cuando_el_estado_es_en_inicio():
     assert "39,9 %" in texto
     assert "40,0 %" not in texto
     assert "En inicio" in texto
+
+
+def test_cp_m6_02_muestra_mensajes_de_tablas_vacias_y_soporta_nulos():
+    resumen = {
+        "evaluacion": None,
+        "organizacion": None,
+        "norma": None,
+        "porcentaje": 0.0,
+        "estado": None,
+        "apartados": None,
+        "brechas": None,
+    }
+
+    contenido = generar_reporte_pdf(resumen, fecha_reporte=date(2026, 12, 1))
+    texto = texto_pdf(contenido)
+
+    assert contenido.startswith(b"%PDF-")
+    assert "2026-12-01" in texto
+    assert "0,0 %" in texto
+    assert "No iniciado" in texto
+    assert "Sin ítems evaluados." in texto
+    assert "No se registran brechas pendientes." in texto
+
+
+def test_nombre_archivo_reporte_cumple_formato_adr_0003():
+    resumen = cargar_evaluacion()
+    assert nombre_archivo_reporte(resumen, fecha_reporte=date(2026, 12, 9)) == "reporte-29110-5-4-2026-12-09.pdf"
+    assert (
+        nombre_archivo_reporte({"norma": {"codigo": "29110-5-6-1 / 5-6-2"}}, fecha_reporte=date(2026, 12, 9))
+        == "reporte-29110-5-6-1-5-6-2-2026-12-09.pdf"
+    )
+    assert nombre_archivo_reporte({}, fecha_reporte=date(2026, 12, 9)) == "reporte-sin-norma-2026-12-09.pdf"

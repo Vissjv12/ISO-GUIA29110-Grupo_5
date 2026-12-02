@@ -10,8 +10,10 @@
 ## M6: reportes PDF
 
 La función `app.services.reportes.generar_reporte_pdf` recibe el resumen ya
-calculado por M5 y devuelve los bytes de un PDF. No recalcula el porcentaje ni
-el estado de la evaluación; esto permite probarla antes de montar FastAPI.
+calculado por M5 y devuelve los bytes de un PDF; `nombre_archivo_reporte`
+genera el nombre de descarga estándar (`reporte-<codigo-norma>-<AAAA-MM-DD>.pdf`)
+según el ADR 0003. El servicio no recalcula el porcentaje ni el estado de la
+evaluación; esto permite probarlo antes de montar FastAPI.
 
 Para instalar las dependencias y ejecutar las pruebas desde esta carpeta:
 

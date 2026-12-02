@@ -1,0 +1,30 @@
+# E14 · Resultado de pruebas unitarias de M6 (Reportes PDF)
+Fecha: 2026-12-01
+Rama: feature/m6-reportes
+Comando: .\.venv\Scripts\python.exe -m pytest -v backend
+
+============================= test session starts =============================
+platform win32 -- Python 3.14.4, pytest-8.4.2, pluggy-1.7.0 -- D:\ESPE\Calidad\ProyectoP2\ISO-GUIA29110-Grupo_5\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\ESPE\Calidad\ProyectoP2\ISO-GUIA29110-Grupo_5
+collecting ... collected 15 items
+
+backend/tests/test_reportes.py::test_datos_de_ejemplo_coherentes_con_la_formula PASSED [  6%]
+backend/tests/test_reportes.py::test_cp_m6_01_genera_reporte_con_resumen_items_y_brechas PASSED [ 13%]
+backend/tests/test_reportes.py::test_cp_m6_02_reporte_sin_respuestas_muestra_cero_y_no_iniciado PASSED [ 20%]
+backend/tests/test_reportes.py::test_cp_m6_04_todos_no_aplica_genera_reporte_sin_porcentaje PASSED [ 26%]
+backend/tests/test_reportes.py::test_cp_m6_05_porcentaje_truncado_no_alcanza_umbrales[39.96-39,9 %] PASSED [ 33%]
+backend/tests/test_reportes.py::test_cp_m6_05_porcentaje_truncado_no_alcanza_umbrales[79.96-79,9 %] PASSED [ 40%]
+backend/tests/test_reportes.py::test_cp_m6_05_porcentaje_truncado_no_alcanza_umbrales[99.96-99,9 %] PASSED [ 46%]
+backend/tests/test_reportes.py::test_cp_m6_05_porcentaje_truncado_no_alcanza_umbrales[100.0-100,0 %] PASSED [ 53%]
+backend/tests/test_reportes.py::test_cp_m6_05_porcentaje_truncado_no_alcanza_umbrales[62.5-62,5 %] PASSED [ 60%]
+backend/tests/test_reportes.py::test_cp_m6_05_porcentaje_truncado_no_alcanza_umbrales[0.0-0,0 %] PASSED [ 66%]
+backend/tests/test_reportes.py::test_cp_m6_05_porcentaje_truncado_no_alcanza_umbrales[28.999999999999996-29,0 %] PASSED [ 73%]
+backend/tests/test_reportes.py::test_cp_m6_05_porcentaje_truncado_no_alcanza_umbrales[None-No aplica] PASSED [ 80%]
+backend/tests/test_reportes.py::test_cp_m6_05_reporte_no_muestra_40_cuando_el_estado_es_en_inicio PASSED [ 86%]
+backend/tests/test_reportes.py::test_cp_m6_02_muestra_mensajes_de_tablas_vacias_y_soporta_nulos PASSED [ 93%]
+backend/tests/test_reportes.py::test_nombre_archivo_reporte_cumple_formato_adr_0003 PASSED [100%]
+
+============================= 15 passed in 1.66s ==============================
+
+Nota: CP-M6-03 (401 sin sesión y 404 para evaluación inexistente) se ejecutará al conectar la ruta GET /evaluaciones/{id}/reporte sobre el esqueleto FastAPI de develop.
