@@ -145,18 +145,43 @@ anotan en la bitácora personal (`equipo/<nombre>/bitacora.md`) y se comparan en
 | T-J07 | Manual de usuario, sección 2 (M1–M3) | 1 | D8 | D9 | E17 | H3 |
 | T-J08 | Verificación de los enlaces de las 14 normas antes de la entrega (4.7) | 0,5 | D9 | D9 | Registro de verificación | Todas las normas |
 
-### 5.3 Andrés · PR + QA (26 h)
+### 5.3 Andrés · PR + QA (43 h)
 
 | ID | Tarea | Estimación (h) | Inicio | Fin | Producto | Depende de |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-A01 | Función de cálculo del porcentaje y del estado (4.5, Tabla 4) con sus pruebas unitarias primero | 2 | D2 | D3 | Código, ADR 0002 | — |
-| T-A02 | Normas 29110-5-1-1 (2 h) y 5-1-2 con todas las tareas de GP.1–GP.4 e IS.1–IS.6 (5 h) | 7 | D2 | D5 | D03, JSON | Esquema v1.0 |
-| T-A03 | Plan de pruebas y casos de prueba | 1 | D3 | D3 | E09 | — |
+| T-A01 | Función de cálculo del porcentaje y del estado (4.5, Tabla 4) con sus pruebas unitarias primero | 3 | D2 | D3 | Código, ADR 0002 | — |
+| T-A02 | Normas 29110-5-1-1 (2 h) y 5-1-2 con todas las tareas de GP.1–GP.4 e IS.1–IS.6 (6 h) | 8 | D2 | D5 | D03, JSON | Esquema v1.0 |
+| T-A03 | Plan de pruebas y casos de prueba | 2 | D3 | D3 | E09 | — |
 | T-A04 | M4: organizaciones (RF-05), lista con C/P/NC/NA, evidencias, responsable y fecha (RF-06 a RF-08) | 6 | D4 | D7 | Código | T-R02 |
-| T-A05 | M5: porcentajes, estado automático, tablero, brechas e historial (RF-09 a RF-12, RF-14) | 6 | D5 | D7 | Código | T-A01 |
-| T-A06 | Pruebas de integración e informe de pruebas | 2 | D8 | D9 | E15 | H3 |
+| T-A05 | M5: porcentajes, estado automático, tablero, brechas, resumen de organización e historial (RF-09 a RF-12, RF-14) | 7 | D5 | D7 | Código | T-A01 |
+| T-A06 | Pruebas de integración, consolidación de resultados (E14) e informe de pruebas | 3 | D8 | D9 | E14, E15 | H3 |
 | T-A07 | Carga de la evaluación de la organización de ejemplo | 1 | D8 | D8 | Datos para E19 | T-A04 |
 | T-A08 | Manual de usuario, secciones 3 y 4 (M4, M5) | 1 | D9 | D9 | E17 | H3 |
+| T-A09 | CI con GitHub Actions: Pytest y linter del backend (el frontend se agrega cuando exista el proyecto) | 1,5 | D4 | D5 | `.github/workflows` | — |
+| T-A10 | Contrato de evaluaciones en `openapi.yaml` y propuesta de datos para el ER (RF-05 a RF-12, RF-14) | 1,5 | D3 | D4 | API, `equipo/andres/contrato-evaluaciones.md` | T-R02 |
+| T-A11 | Verificación de la especificación E05 (lista de la sección 7) y revisión del diseño y del ER (E07) | 1,5 | D4 | D6 | E05 [verificada], comentarios en PR | T-J01, T-R02 |
+| T-A12 | SC-01: evaluación del impacto en M5 e implementación del filtro de brechas por proceso y responsable | 1,5 | D6 | D9 | E12, código | T-G07, T-A05 |
+| T-A13 | Pruebas E2E con Playwright (CP-E2E-01 a CP-E2E-03) | 2 | D8 | D9 | E14 | H3 |
+| T-A14 | Informe técnico, sección de pruebas (`06-pruebas.md`) | 1,5 | D8 | D10 | D01 | T-A06 |
+| T-A15 | Revisión de los PR de los demás (comentarios y aprobación) | 2 | D3 | D9 | Comentarios en PR | PR de cada autor |
+| T-A16 | Acta de reunión como secretario (según la rotación del E00 §4.2; el GP confirma la reunión) | 0,5 | D6 | D6 | E03 | — |
+
+**Cambios de Andrés a sus estimaciones (2026-12-03).** Las filas T-A01 a T-A08 ya existían y T-A09 a T-A16 son nuevas:
+tareas que la matriz del README le asigna y que el plan v0.2 no contaba. Las horas son propuestas del autor.
+
+| Tarea | Antes | Ahora | Motivo |
+| --- | --- | --- | --- |
+| T-A01 | 2 h | 3 h | Además de la función, el ADR 0002 incluye tres reglas nuevas (agregación, truncado y «No aplica») y 21 casos de cálculo |
+| T-A02 | 7 h | 8 h | La 29110-5-1-2 lleva todas las tareas de GP e IS y es de pago; se confirma tras leer la Tabla 7 |
+| T-A03 | 1 h | 2 h | El plan es completo y los casos son 32 nuevos, con trazabilidad |
+| T-A05 | 6 h | 7 h | Se agregan el resumen de organización y el historial, que no estaban en el esqueleto de la API |
+| T-A06 | 2 h | 3 h | Incluye consolidar los resultados de todos (E14), no solo el informe |
+| T-A09 a T-A16 | — | 12 h | CI, contrato y ER, verificación de E05 y E07, SC-01, E2E, sección de pruebas del informe, revisión de PR ajenos y acta como secretario |
+
+**Observación de carga.** Con estas tareas la carga de Andrés es de 43 h, es decir 143 % de las 30 h planificadas por persona
+y 4,3 h por día hábil, por encima del máximo acordado de 4 h por día (40 h). El GP decide cómo cubrirlo con la acción de la
+sección 8 (R6). Orden de recorte propuesto por el autor: dejar los E2E en un solo flujo (T-A13), redactar la sección de
+pruebas del informe a partir del E15 (T-A14) y revisar solo los PR que bloquean a otros (T-A15).
 
 ### 5.4 Jordy · GP (29 h)
 
@@ -190,11 +215,14 @@ M6). Si sobra tiempo después de H3, se agrega con una solicitud de cambio.
 | --- | --- | --- | --- |
 | Ricardo | 24,5 | 82 % | 2,5 |
 | Julio | 23 | 77 % | 2,3 |
-| Andrés | 26 | 87 % | 2,6 |
+| Andrés | 43 | 143 % | 4,3 |
 | Jordy | 29 | 97 % | 2,9 |
 | **Equipo** | **102,5** | **85 %** | — |
 
-La carga del GP es la más alta. Si en el RA-01 (D3) supera lo planificado, se aplica la acción de la sección 8 (R6).
+La carga del GP era la más alta. Con las estimaciones revisadas de Andrés (§5.3) la de Andrés pasa a serlo. La fila del
+equipo y los totales de la base de cálculo (§5) y de los recursos (§7) se recalculan cuando los cuatro cierren sus
+estimaciones; con las cifras de Andrés de este cambio y las demás sin modificar, el equipo sumaría 119,5 h. Si en el RA-01
+(D3) la carga supera lo planificado, se aplica la acción de la sección 8 (R6).
 
 ## 6. Calendario e hitos
 
