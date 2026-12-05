@@ -1,17 +1,1601 @@
-# Contrato de API (Fase 0). Dueños: Ricardo y Andrés. Completar esquemas antes de programar.
 openapi: 3.0.3
 info:
   title: ISO-Guía 29110 API
-  version: 0.1.0
+  version: 0.2.0
+  description: Contrato propuesto por Ricardo LT el 2026-12-05. Biblioteca confirmada; evaluaciones/archivos requieren
+    revisión de Andrés, reporte de Jordy. No implica implementación ni validación de E05.
 paths:
-  /familias: {get: {summary: Listar familias (Ricardo)}}
-  /familias/{id}/normas: {get: {summary: Normas de una familia (Ricardo)}}
-  /normas/{codigo}: {get: {summary: Ficha de una norma (Ricardo -> M2/M3 Julio)}}
-  /organizaciones: {get: {summary: Listar (Andrés)}, post: {summary: Registrar (Andrés)}}
-  /evaluaciones: {post: {summary: Crear evaluación (Andrés)}}
-  /evaluaciones/{id}/respuestas/{item}: {put: {summary: Responder ítem (Andrés)}}
-  /respuestas/{id}/evidencias: {post: {summary: Adjuntar evidencia (Andrés)}}
-  /evaluaciones/{id}/resumen: {get: {summary: Porcentajes, estado y brechas (Andrés)}}
-  /evaluaciones/{id}/reporte: {get: {summary: Reporte pdf|xlsx (Jordy)}}
-  /auth/login: {post: {summary: Login (Ricardo)}}
-  /admin/familias: {post: {summary: Crear familia (Ricardo)}}
+  /familias:
+    get:
+      summary: Listar familias
+      operationId: get_familias
+      description: Pública; [] si no hay familias.
+      security: []
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Familia'
+        '404':
+          description: Recurso inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Entrada inválida; detail normalizado a texto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /familias/{id}/normas:
+    get:
+      summary: Índice de familia
+      operationId: get_familias_id_normas
+      description: 404 si no existe la familia; [] si existe sin normas. Seis campos acordados más id interno.
+      security: []
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/NormaIndice'
+        '404':
+          description: Recurso inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Entrada inválida; detail normalizado a texto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+  /familias/{id}/normas/{codigo}:
+    get:
+      summary: Ficha por familia y código
+      operationId: get_familias_id_normas_codigo_
+      description: Ruta confirmada por Ricardo LT con acuerdo de Julio. 404 si familia o código no existe dentro
+        de ella. Sustituye /normas/{codigo}.
+      security: []
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NormaFicha'
+        '404':
+          description: Recurso inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Entrada inválida; detail normalizado a texto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      - name: codigo
+        in: path
+        required: true
+        schema:
+          type: string
+  /auth/login:
+    post:
+      summary: Iniciar sesión
+      operationId: post_auth_login
+      description: JSON correo/password; nunca devolver el hash.
+      security: []
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Token'
+        '404':
+          description: Recurso inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Entrada inválida; detail normalizado a texto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Credenciales inválidas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+  /organizaciones:
+    get:
+      summary: Listar organizaciones
+      operationId: get_organizaciones
+      description: ''
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Organizacion'
+        '404':
+          description: Recurso inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Entrada inválida; detail normalizado a texto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Sin sesión válida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      x-roles:
+      - admin
+      - evaluador
+      - consultor
+    post:
+      summary: Registrar organización
+      operationId: post_organizaciones
+      description: ''
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Organizacion'
+        '404':
+          description: Recurso inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Entrada inválida; detail normalizado a texto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Sin sesión válida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrganizacionEntrada'
+      x-roles:
+      - admin
+      - evaluador
+  /evaluaciones:
+    post:
+      summary: Crear evaluación
+      operationId: post_evaluaciones
+      description: Fecha UTC y evaluador derivados del servidor/sesión. Fijar norma_version_id vigente; no alterar
+        historial.
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Evaluacion'
+        '404':
+          description: Recurso inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Entrada inválida; detail normalizado a texto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Sin sesión válida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EvaluacionEntrada'
+      x-roles:
+      - admin
+      - evaluador
+    get:
+      summary: Historial de evaluaciones
+      operationId: get_evaluaciones
+      description: Orden fecha DESC e id DESC; filtro inexistente 404, recursos existentes sin evaluaciones [].
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EvaluacionHistorial'
+        '404':
+          description: Recurso inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Entrada inválida; detail normalizado a texto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Sin sesión válida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: organizacion_id
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+      - name: norma_id
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+      x-roles:
+      - admin
+      - evaluador
+      - consultor
+  /evaluaciones/{id}/respuestas/{item}:
+    put:
+      summary: Responder ítem
+      operationId: put_evaluaciones_id_respuestas_item_
+      description: 'item es id interno de la versión evaluada. Upsert conserva id de respuesta; null quita marca.
+        Ítem de otra norma/versión: 422. Campos omitidos conservan el valor anterior; en alta usan texto vacío y
+        fecha del servidor.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Respuesta'
+        '404':
+          description: Recurso inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Entrada inválida; detail normalizado a texto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Sin sesión válida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      - name: item
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RespuestaEntrada'
+      x-roles:
+      - admin
+      - evaluador
+  /respuestas/{id}/evidencias:
+    post:
+      summary: Registrar enlace de evidencia
+      operationId: post_respuestas_id_evidencias
+      description: Validar http/https; no descargar URL automáticamente.
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Evidencia'
+        '404':
+          description: Recurso inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Entrada inválida; detail normalizado a texto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Sin sesión válida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EvidenciaEntrada'
+      x-roles:
+      - admin
+      - evaluador
+    get:
+      summary: Consultar evidencias
+      operationId: get_respuestas_id_evidencias
+      description: ''
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Evidencia'
+        '404':
+          description: Recurso inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Entrada inválida; detail normalizado a texto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Sin sesión válida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      x-roles:
+      - admin
+      - evaluador
+      - consultor
+  /respuestas/{id}/archivos:
+    post:
+      summary: Adjuntar archivo
+      operationId: post_respuestas_id_archivos
+      description: 'Propuesta para Andrés: multipart, máximo 10 MiB; nombre interno generado, sin ejecución ni rutas
+        del disco expuestas.'
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Evidencia'
+        '404':
+          description: Recurso inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Entrada inválida; detail normalizado a texto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Sin sesión válida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '413':
+          description: Archivo excede 10 MiB
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      x-roles:
+      - admin
+      - evaluador
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - archivo
+              properties:
+                archivo:
+                  type: string
+                  format: binary
+                descripcion:
+                  type: string
+  /evaluaciones/{id}/resumen:
+    get:
+      summary: Resumen M5/M6
+      operationId: get_evaluaciones_id_resumen
+      description: Compatible con forma del fixture M6; incluye ítems sin respuesta con valor null. Calcular exacto
+        y entregar truncado. C sin evidencia no modifica fórmula; indicador adicional pendiente de decisión CL.
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResumenEvaluacion'
+        '404':
+          description: Recurso inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Entrada inválida; detail normalizado a texto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Sin sesión válida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      x-roles:
+      - admin
+      - evaluador
+      - consultor
+  /organizaciones/{id}/resumen:
+    get:
+      summary: Resumen de organización
+      operationId: get_organizaciones_id_resumen
+      description: 'Propuesta pendiente CL: última evaluación de cada norma por fecha/id. Promediar exactos, excluir
+        No aplica. familia_id evita mezclar familias. Sin evaluaciones: 0/No iniciado; todas NA: null/No aplica.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResumenOrganizacion'
+        '404':
+          description: Recurso inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Entrada inválida; detail normalizado a texto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Sin sesión válida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      - name: familia_id
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+      x-roles:
+      - admin
+      - evaluador
+      - consultor
+      x-revision: Selección última evaluación pendiente CL (CP-M5-07).
+  /evaluaciones/{id}/reporte:
+    get:
+      summary: Descargar PDF
+      operationId: get_evaluaciones_id_reporte
+      description: Sin XLSX. M6 consume resumen; porcentaje null se muestra —, estado No aplica.
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: PDF en memoria
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+              description: attachment; filename="reporte-<codigo>-<AAAA-MM-DD>.pdf"
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        '404':
+          description: Recurso inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Entrada inválida; detail normalizado a texto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Sin sesión válida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      x-roles:
+      - admin
+      - evaluador
+      - consultor
+  /admin/familias:
+    post:
+      summary: Crear familia
+      operationId: post_admin_familias
+      description: ''
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Familia'
+        '404':
+          description: Recurso inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Entrada inválida; detail normalizado a texto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Sin sesión válida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FamiliaEntrada'
+      x-roles:
+      - admin
+  /admin/familias/{id}/normas/importar:
+    post:
+      summary: Importar ficha v1.0
+      operationId: post_admin_familias_id_normas_importar
+      description: Transacción atómica. Familia del JSON debe coincidir con ruta. Actualización publica nueva versión
+        sin alterar evaluaciones previas. YAML se convierte al mismo objeto antes de validar.
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NormaIndice'
+        '404':
+          description: Recurso inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Entrada inválida; detail normalizado a texto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Sin sesión válida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflicto de identidad
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NormaFicha'
+          application/yaml:
+            schema:
+              type: string
+              description: 'Ficha YAML equivalente a NormaFicha: parseo seguro y validación del mismo objeto antes
+                de persistir.'
+      x-roles:
+      - admin
+components:
+  schemas:
+    Error:
+      type: object
+      additionalProperties: false
+      required:
+      - detail
+      properties:
+        detail:
+          type: string
+    FamiliaEntrada:
+      type: object
+      additionalProperties: false
+      required:
+      - nombre
+      - descripcion
+      properties:
+        nombre:
+          type: string
+          minLength: 1
+        descripcion:
+          type: string
+    Familia:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - nombre
+      - descripcion
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        nombre:
+          type: string
+          minLength: 1
+        descripcion:
+          type: string
+    NormaIndice:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - codigo
+      - codigo_oficial
+      - titulo
+      - titulo_resumido
+      - grupo
+      - edicion
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        codigo:
+          type: string
+        codigo_oficial:
+          type: string
+        titulo:
+          type: string
+        titulo_resumido:
+          type: string
+        grupo:
+          type: string
+        edicion:
+          type: string
+    NormaFicha:
+      type: object
+      additionalProperties: false
+      required:
+      - version_esquema
+      - familia
+      - codigo
+      - codigo_oficial
+      - titulo
+      - titulo_resumido
+      - grupo
+      - edicion
+      - proposito
+      - introduccion
+      - audiencia
+      - perfiles_relacionados
+      - contenido_principal
+      - normas_vinculadas
+      - enlace_oficial
+      - tipo_acceso
+      - verificacion_enlace
+      - fuentes
+      - tipo_lista
+      - apartados
+      - autor
+      properties:
+        version_esquema:
+          enum:
+          - '1.0'
+        familia:
+          description: Familia a la que pertenece la norma (Tabla 5). Permite agregar otras familias sin cambiar
+            el código (4.1).
+          type: string
+          example: ISO/IEC 29110
+        codigo:
+          description: Identificador corto y único dentro de la familia. Coincide con el nombre del archivo y se
+            usa en normas_vinculadas y en el mapa (RF-03).
+          type: string
+          pattern: ^[0-9A-Za-z]+(-[0-9A-Za-z]+)*$
+          example: 29110-5-4
+        codigo_oficial:
+          description: Designación completa con año y, si existe, enmienda.
+          type: string
+          example: ISO/IEC 29110-5-4:2025
+        titulo:
+          description: Título oficial en inglés, tal como figura en el catálogo de ISO.
+          type: string
+        titulo_resumido:
+          description: Título resumido en español (Tabla 6).
+          type: string
+        grupo:
+          description: Tipo de documento para agrupar en M1 (RF-01). Texto libre para que otra familia defina sus
+            propios grupos sin cambiar el código (4.1). En ISO/IEC 29110 se usan los cuatro de RF-01.
+          type: string
+          minLength: 1
+          example: Visión general
+        tipo_documento:
+          description: Norma internacional (IS) o informe técnico (TR).
+          enum:
+          - IS
+          - TR
+        edicion:
+          description: Edición vigente (Tabla 6).
+          type: string
+          example: '2025'
+        proposito:
+          type: string
+          minLength: 20
+        introduccion:
+          description: Redactada por el equipo con paráfrasis propia y citas APA 7 en el texto (RF-02, sección 5).
+            Nunca copia textual.
+          type: string
+          minLength: 200
+        audiencia:
+          type: array
+          minItems: 1
+          items:
+            type: string
+        perfiles_relacionados:
+          type: array
+          minItems: 1
+          items:
+            type: string
+        contenido_principal:
+          type: array
+          minItems: 1
+          items:
+            type: string
+        normas_vinculadas:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - codigo
+            - relacion
+            properties:
+              codigo:
+                description: Si coincide con el codigo de otra norma cargada, M2 muestra un enlace a su ficha.
+                type: string
+              relacion:
+                description: Por qué se vincula, en una frase.
+                type: string
+        enlace_oficial:
+          description: Ficha oficial en el catálogo de ISO u otra fuente autorizada (4.7, RF-04).
+          type: string
+          format: uri
+        tipo_acceso:
+          description: Se muestra junto al botón de M3 (4.7).
+          enum:
+          - gratuito
+          - pago
+          - institucional
+        verificacion_enlace:
+          description: '4.7: el equipo verifica cada enlace antes de la entrega.'
+          type: object
+          additionalProperties: false
+          required:
+          - fecha
+          - verificado_por
+          properties:
+            fecha:
+              type: string
+              format: date
+            verificado_por:
+              type: string
+            nota:
+              type: string
+        fuentes:
+          description: Referencias APA 7 de las fuentes consultadas (RF-02).
+          type: array
+          minItems: 1
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - referencia_apa
+            properties:
+              referencia_apa:
+                type: string
+              url:
+                type: string
+                format: uri
+        tipo_lista:
+          description: 'Sección 6: ''tareas'' para guías de gestión e ingeniería (ítems derivados de las tareas);
+            ''conoce_prepara'' para visión general, vocabulario, perfiles, evaluación y certificación.'
+          enum:
+          - tareas
+          - conoce_prepara
+        nota_lista:
+          description: Aclaración sobre cómo se derivaron los ítems (por ejemplo, si la norma es de pago).
+          type: string
+        apartados:
+          description: Proceso, actividad o evento (Tabla 5, RF-06). La regla de al menos 5 ítems por norma (sección
+            6) la comprueba la prueba de contenido, porque JSON Schema no suma ítems entre apartados.
+          type: array
+          minItems: 1
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - codigo
+            - nombre
+            - orden
+            - items
+            properties:
+              codigo:
+                type: string
+                example: GP.1
+              nombre:
+                type: string
+              orden:
+                type: integer
+                minimum: 1
+              items:
+                type: array
+                minItems: 1
+                items:
+                  type: object
+                  additionalProperties: false
+                  required:
+                  - codigo
+                  - enunciado
+                  - producto_esperado
+                  - rol_responsable
+                  properties:
+                    codigo:
+                      type: string
+                      example: GP.1.1
+                    enunciado:
+                      description: Afirmación verificable en tiempo presente o pasado.
+                      type: string
+                    producto_esperado:
+                      description: Evidencia esperada (Tabla 7).
+                      type: string
+                    rol_responsable:
+                      description: Siglas separadas por coma, según los roles de la norma o del Perfil Básico.
+                      type: string
+        autor:
+          type: string
+        revisor:
+          description: Integrante que hizo la revisión cruzada.
+          type: string
+    OrganizacionEntrada:
+      type: object
+      additionalProperties: false
+      required:
+      - nombre
+      - numero_personas
+      - perfil_objetivo
+      properties:
+        nombre:
+          type: string
+          minLength: 1
+        numero_personas:
+          type: integer
+          minimum: 1
+        perfil_objetivo:
+          type: string
+    Organizacion:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - nombre
+      - numero_personas
+      - perfil_objetivo
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        nombre:
+          type: string
+          minLength: 1
+        numero_personas:
+          type: integer
+          minimum: 1
+        perfil_objetivo:
+          type: string
+    Login:
+      type: object
+      additionalProperties: false
+      required:
+      - correo
+      - password
+      properties:
+        correo:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 1
+    Usuario:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - nombre
+      - correo
+      - rol
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        nombre:
+          type: string
+        correo:
+          type: string
+        rol:
+          type: string
+          enum:
+          - admin
+          - evaluador
+          - consultor
+    Token:
+      type: object
+      additionalProperties: false
+      required:
+      - access_token
+      - token_type
+      - usuario
+      properties:
+        access_token:
+          type: string
+        token_type:
+          type: string
+          enum:
+          - bearer
+        usuario:
+          $ref: '#/components/schemas/Usuario'
+    EvaluacionEntrada:
+      type: object
+      additionalProperties: false
+      required:
+      - organizacion_id
+      - norma_id
+      properties:
+        organizacion_id:
+          type: integer
+          minimum: 1
+        norma_id:
+          type: integer
+          minimum: 1
+    Evaluacion:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - organizacion_id
+      - norma_id
+      - norma_version_id
+      - fecha
+      - evaluador_id
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        organizacion_id:
+          type: integer
+          minimum: 1
+        norma_id:
+          type: integer
+          minimum: 1
+        norma_version_id:
+          type: integer
+          minimum: 1
+        fecha:
+          type: string
+          format: date-time
+        evaluador_id:
+          type: integer
+          minimum: 1
+    RespuestaEntrada:
+      type: object
+      additionalProperties: false
+      required:
+      - valor
+      properties:
+        valor:
+          type: string
+          nullable: true
+          enum:
+          - C
+          - P
+          - NC
+          - NA
+          - null
+        observacion:
+          type: string
+        responsable:
+          type: string
+        fecha:
+          type: string
+          format: date
+        accion_mejora:
+          type: string
+    Respuesta:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - evaluacion_id
+      - item_id
+      - valor
+      - observacion
+      - responsable
+      - fecha
+      - accion_mejora
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        evaluacion_id:
+          type: integer
+          minimum: 1
+        item_id:
+          type: integer
+          minimum: 1
+        valor:
+          type: string
+          nullable: true
+          enum:
+          - C
+          - P
+          - NC
+          - NA
+          - null
+        observacion:
+          type: string
+        responsable:
+          type: string
+        fecha:
+          type: string
+          format: date
+        accion_mejora:
+          type: string
+    EvidenciaEntrada:
+      type: object
+      additionalProperties: false
+      required:
+      - tipo
+      - ruta
+      - descripcion
+      properties:
+        tipo:
+          type: string
+          enum:
+          - enlace
+        ruta:
+          type: string
+          format: uri
+        descripcion:
+          type: string
+    Evidencia:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - respuesta_id
+      - tipo
+      - ruta
+      - descripcion
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        respuesta_id:
+          type: integer
+          minimum: 1
+        tipo:
+          type: string
+          enum:
+          - archivo
+          - enlace
+        ruta:
+          type: string
+        descripcion:
+          type: string
+    Conteos:
+      type: object
+      additionalProperties: false
+      required:
+      - c
+      - p
+      - nc
+      - na
+      - sin_responder
+      properties:
+        c:
+          type: integer
+          minimum: 0
+        p:
+          type: integer
+          minimum: 0
+        nc:
+          type: integer
+          minimum: 0
+        na:
+          type: integer
+          minimum: 0
+        sin_responder:
+          type: integer
+          minimum: 0
+    ItemResumen:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - codigo
+      - enunciado
+      - valor
+      - observacion
+      - responsable
+      - fecha
+      - evidencias
+      - accion_mejora
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        codigo:
+          type: string
+        enunciado:
+          type: string
+        valor:
+          type: string
+          nullable: true
+          enum:
+          - C
+          - P
+          - NC
+          - NA
+          - null
+        observacion:
+          type: string
+        responsable:
+          type: string
+        fecha:
+          type: string
+          format: date
+          nullable: true
+        evidencias:
+          type: integer
+          minimum: 0
+        accion_mejora:
+          type: string
+    ApartadoResumen:
+      type: object
+      additionalProperties: false
+      required:
+      - codigo
+      - nombre
+      - porcentaje
+      - items
+      properties:
+        codigo:
+          type: string
+        nombre:
+          type: string
+        porcentaje:
+          type: number
+          minimum: 0
+          maximum: 100
+          nullable: true
+          description: Truncado a un decimal; null para No aplica.
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ItemResumen'
+    Brecha:
+      type: object
+      additionalProperties: false
+      required:
+      - item
+      - valor
+      - accion_mejora
+      properties:
+        item:
+          type: string
+        valor:
+          type: string
+          enum:
+          - P
+          - NC
+        accion_mejora:
+          type: string
+    ResumenEvaluacion:
+      type: object
+      additionalProperties: false
+      required:
+      - evaluacion
+      - organizacion
+      - norma
+      - porcentaje
+      - estado
+      - conteos
+      - apartados
+      - brechas
+      properties:
+        evaluacion:
+          type: object
+          additionalProperties: false
+          required:
+          - id
+          - fecha
+          - evaluador
+          properties:
+            id:
+              type: integer
+              minimum: 1
+            fecha:
+              type: string
+              format: date
+            evaluador:
+              type: string
+        organizacion:
+          $ref: '#/components/schemas/Organizacion'
+        norma:
+          $ref: '#/components/schemas/NormaIndice'
+        porcentaje:
+          type: number
+          minimum: 0
+          maximum: 100
+          nullable: true
+          description: Truncado a un decimal; null para No aplica.
+        estado:
+          type: string
+          enum:
+          - No iniciado
+          - En inicio
+          - En progreso
+          - Casi conforme
+          - Conforme
+          - No aplica
+        conteos:
+          $ref: '#/components/schemas/Conteos'
+        apartados:
+          type: array
+          items:
+            $ref: '#/components/schemas/ApartadoResumen'
+        brechas:
+          type: array
+          items:
+            $ref: '#/components/schemas/Brecha'
+    EvaluacionHistorial:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - organizacion_id
+      - norma_id
+      - norma_version_id
+      - fecha
+      - evaluador_id
+      - porcentaje
+      - estado
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        organizacion_id:
+          type: integer
+          minimum: 1
+        norma_id:
+          type: integer
+          minimum: 1
+        norma_version_id:
+          type: integer
+          minimum: 1
+        fecha:
+          type: string
+          format: date-time
+        evaluador_id:
+          type: integer
+          minimum: 1
+        porcentaje:
+          type: number
+          minimum: 0
+          maximum: 100
+          nullable: true
+          description: Truncado a un decimal; null para No aplica.
+        estado:
+          type: string
+          enum:
+          - No iniciado
+          - En inicio
+          - En progreso
+          - Casi conforme
+          - Conforme
+          - No aplica
+    ResumenOrganizacion:
+      type: object
+      additionalProperties: false
+      required:
+      - organizacion
+      - porcentaje
+      - estado
+      - conteos
+      - normas
+      properties:
+        organizacion:
+          $ref: '#/components/schemas/Organizacion'
+        porcentaje:
+          type: number
+          minimum: 0
+          maximum: 100
+          nullable: true
+          description: Truncado a un decimal; null para No aplica.
+        estado:
+          type: string
+          enum:
+          - No iniciado
+          - En inicio
+          - En progreso
+          - Casi conforme
+          - Conforme
+          - No aplica
+        conteos:
+          $ref: '#/components/schemas/Conteos'
+        normas:
+          type: array
+          items:
+            $ref: '#/components/schemas/EvaluacionHistorial'
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+x-pendientes:
+- 'CRUD completo M7/usuarios se especificará con su implementación: estas rutas no completan RF-15.'
+- 'Normalizar errores FastAPI: el 422 nativo no tiene detail string.'
+- Revisar con CL última evaluación y tratamiento C sin evidencia.
