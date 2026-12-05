@@ -3,19 +3,20 @@
 | Campo | Valor |
 | --- | --- |
 | ID | E09b |
-| Versión | 0.1 |
+| Versión | 0.2 |
 | Elabora | Andrés (QA) |
 | Revisa | Cada dueño escribe sus casos por PR |
 | Aprueba | — |
 | Estado | Borrador |
-| Fecha | AAAA-MM-DD |
+| Fecha | 2026-12-02 |
 | Base en la guía | Tabla 7 (IS: casos y procedimientos de prueba) |
 
 **Historial de versiones**
 
 | Versión | Fecha | Autor | Cambio |
 | --- | --- | --- | --- |
-| 0.1 | AAAA-MM-DD | | Creación |
+| 0.1 | 2026-11-28 | Equipo | Plantilla inicial del repositorio |
+| 0.2 | 2026-12-02 | Andrés | Casos de evaluaciones (CP-EVAL), resumen y tablero (CP-M5), rendimiento, E2E y contenido |
 
 ---
 
@@ -38,3 +39,35 @@ Convención: `CP-<módulo>-NN`. Cada caso referencia su requisito.
 | CP-M6-03 | RF-13 | Sin sesión; luego con sesión y un ID inexistente | GET /evaluaciones/{id}/reporte | 401; luego 404 con `{"detail": ...}` | Jordy |
 | CP-M6-04 | RF-13 | Todos los ítems NA: porcentaje nulo y estado «No aplica» (propuesta de ADR 0002) | Generar el reporte | PDF generado; muestra «No aplica» en lugar de un porcentaje | Jordy |
 | CP-M6-05 | RF-13 | Porcentajes 39,96; 79,96; 99,96 y 100 | Generar el reporte | Se muestran 39,9 %; 79,9 %; 99,9 % y 100,0 % (truncado, coma decimal). Nunca se muestra un umbral de la Tabla 4 que el valor no alcanzó | Jordy |
+| CP-EVAL-01 | RF-05 | Evaluador autenticado | `POST /organizaciones` con nombre «SoftAndes S.A.S.», 4 personas y perfil «Básico»; luego `GET /organizaciones` | 201 con un `id`; la organización aparece en la lista con los mismos datos | Andrés |
+| CP-EVAL-02 | RF-05 | Evaluador autenticado | `POST /organizaciones` sin nombre; luego con `numero_personas` = 0 | 422 en ambos; no se crea ninguna organización | Andrés |
+| CP-EVAL-03 | RF-06 | Organización registrada y norma 29110-5-4 cargada | `POST /evaluaciones` con la organización y la norma; luego `GET /evaluaciones/{id}/resumen` | 201; el resumen lista los apartados en su orden y todos los ítems de la norma sin respuesta; `conteos.sin_responder` es el total de ítems; 0 %, «No iniciado» | Andrés |
+| CP-EVAL-04 | RF-07 | Evaluación creada | `PUT /evaluaciones/{id}/respuestas/{item_id}` con valor C, luego P, NC, NA y por último `null` sobre el mismo ítem; `GET` del resumen tras cada paso | 200 en cada paso; el resumen muestra el valor enviado; con `null` el ítem vuelve a «sin responder» | Andrés |
+| CP-EVAL-05 | RF-07 | Evaluación creada con un ítem en C | `PUT` con valor «X»; luego con «c» en minúscula | 422 en ambos; el ítem conserva C | Andrés |
+| CP-EVAL-06 | RF-07 | Ítem ya respondido | `PUT` dos veces al mismo ítem con valores distintos | Queda una sola respuesta por ítem (mismo `id`) con el último valor | Andrés |
+| CP-EVAL-07 | RF-08 | Evaluación creada | `PUT` con responsable, fecha y observación; luego otro ítem sin fecha; leer el resumen | El ítem muestra responsable, fecha y observación; sin fecha se usa la del día | Andrés |
+| CP-EVAL-08 | RF-08 | Ítem respondido | `POST /respuestas/{id}/evidencias` con descripción y enlace; luego `GET` de las evidencias | 201; el `GET` la lista; el ítem muestra `evidencias` = 1 | Andrés |
+| CP-EVAL-09 | RF-08 | Evaluador autenticado | `POST` de evidencia a una respuesta inexistente (`id` 999999); luego a una existente sin descripción | 404 y 422; no se crea ninguna evidencia | Andrés |
+| CP-EVAL-10 | RF-06 | Evaluación de la norma A | `PUT` de la respuesta de un ítem que pertenece a la norma B | 404; no se guarda ninguna respuesta | Andrés |
+| CP-EVAL-11 | RNF-03 | Un consultor y una petición sin sesión | `POST /organizaciones`, `POST /evaluaciones`, `PUT` de respuesta y `POST` de evidencia; luego `GET` del resumen | Las escrituras dan 403 al consultor y 401 sin sesión; el `GET` da 200 al consultor y 401 sin sesión | Andrés |
+| CP-EVAL-12 | RNF-02 | Evaluación con 3 respuestas y una evidencia | Cerrar y volver a abrir la aplicación; leer el resumen | Los mismos valores, la misma evidencia y el mismo porcentaje | Andrés |
+| CP-EVAL-13 | RF-06, RF-07 | Evaluación abierta en la interfaz | Marcar un ítem como C desde la lista y recargar la página | El ítem sigue en C tras recargar y el avance sube sin recargar a mano | Andrés |
+| CP-EVAL-14 | RF-06 | Norma 29110-5-1-2 cargada | Abrir su lista de verificación | La lista está organizada por proceso, actividad y tarea, en el orden de los apartados de la ficha | Andrés |
+| CP-M5-01 | RF-09, RF-10 | Evaluación de 10 ítems con C=5, P=2, NC=1, NA=2 (CP-CALC-03) | `GET /evaluaciones/{id}/resumen` | `porcentaje` 75.0, estado «En progreso» y conteos 5, 2, 1, 2 y 0 | Andrés |
+| CP-M5-02 | RF-09 | Apartado A de 2 ítems con C=2; apartado B de 4 ítems con C=1 y NC=3 | `GET` del resumen | A 100.0; B 25.0; global 50.0, «En progreso». El global se calcula sobre todos los ítems: si fuera el promedio de apartados daría 62,5 | Andrés |
+| CP-M5-03 | RF-10 | Evaluación con todos los ítems en NA | `GET` del resumen | `porcentaje` null y estado «No aplica»; respuesta 200, sin error | Andrés |
+| CP-M5-04 | RF-12 | Evaluación con ítems C, P, NC, NA y 2 sin responder | `GET` del resumen | `brechas` trae solo los ítems P y NC, cada uno con enunciado, apartado, responsable y acción de mejora; C, NA y los pendientes no aparecen; `sin_responder` = 2 | Andrés |
+| CP-M5-05 | RF-12 | Evaluación sin ítems P ni NC | `GET` del resumen | `brechas` es una lista vacía, sin error | Andrés |
+| CP-M5-06 | RF-09, RF-11 | Organización con dos normas evaluadas: A al 100 % y B al 50 % (ruta propuesta en el contrato) | `GET /organizaciones/{id}/resumen` | Organización 75.0, «En progreso»; las dos normas con su porcentaje y estado | Andrés |
+| CP-M5-07 | RF-09 | Norma con dos evaluaciones: 2026-12-01 al 40 % y 2026-12-08 al 80 % (regla de «evaluación más reciente», pendiente de aprobación del CL) | `GET /organizaciones/{id}/resumen` | La norma cuenta con 80 %; si dos evaluaciones tienen la misma fecha, cuenta la de mayor `id` | Andrés |
+| CP-M5-08 | RF-09, RF-10 | Organización sin evaluaciones | `GET /organizaciones/{id}/resumen` | 0.0, «No iniciado» y `normas` vacío | Andrés |
+| CP-M5-09 | RF-14 | Misma organización y norma con tres evaluaciones en fechas distintas (ruta propuesta en el contrato) | `GET /evaluaciones?organizacion_id=…&norma_id=…`; crear una cuarta evaluación | Las tres, de la más reciente a la más antigua, cada una con su porcentaje y estado; las respuestas de las anteriores no cambian al crear la nueva | Andrés |
+| CP-M5-10 | RF-14 | Dos organizaciones con evaluaciones | `GET /evaluaciones?organizacion_id=` de la A; luego con un id inexistente | Solo las evaluaciones de A; 404 con el id inexistente | Andrés |
+| CP-M5-11 | RF-11 | Evaluación con respuestas | Abrir el tablero en el navegador | Muestra porcentaje global y por norma, el estado escrito (no solo color), el gráfico de avance y la lista de brechas; coinciden con el resumen de la API | Andrés |
+| CP-M5-12 | RF-10 | Evaluación de 10 ítems sin respuestas | Marcar ítems como C de a uno hasta llegar a 3, 4, 8 y 10 | «En inicio» con 3 (30 %), «En progreso» con 4 (40 %), «Casi conforme» con 8 (80 %) y «Conforme» con 10 (100 %), sin ninguna acción manual | Andrés |
+| CP-M5-13 | RF-09 | Evaluación con 2 ítems C: uno con evidencia y otro sin ella (indicador propuesto, pendiente de decisión del CL) | `GET` del resumen | `c_sin_evidencia` = 1; el porcentaje es el mismo que si ambos tuvieran evidencia | Andrés |
+| CP-RNF-04 | RNF-04 | Equipo de laboratorio; norma 29110-5-1-2 con la evaluación completa | Medir 10 cargas de la ficha, de la lista (resumen) y del tablero con las herramientas del navegador | Cada carga tarda menos de 2 s; se registran la mediana y el máximo de las 10 | Andrés |
+| CP-E2E-01 | RF-05 a RF-12, RF-14 | Evaluador autenticado; norma 29110-5-4 cargada | Registrar SoftAndes S.A.S. (4 personas, perfil Básico); abrir la ficha; crear la evaluación; marcar ítems C, P, NC y NA; adjuntar una evidencia; abrir el tablero y sus brechas; recargar la página | El tablero muestra el porcentaje y el estado según el ADR 0002, el gráfico y las brechas; todo persiste al recargar | Andrés |
+| CP-E2E-02 | RF-16 | Administrador autenticado | Registrar ISO/IEC 25010 con una norma desde la administración (como CP-FAM-01); seleccionarla; crear una organización y una evaluación de esa norma; abrir el tablero | La familia nueva funciona de punta a punta, sin recompilar ni reiniciar | Andrés |
+| CP-E2E-03 | RNF-03 | Consultor autenticado | Abrir biblioteca, checklist y tablero; intentar editar desde la interfaz y por petición directa a la API | Puede consultar todo; los controles de edición no aparecen o están deshabilitados; la API responde 403 | Andrés |
+| CP-CONT-01 | RF-02, RF-06 | Las 14 fichas JSON en `contenido/normas/` | Ejecutar `python scripts/fichas/ficha_md_a_json.py --validar`; luego comprobar a mano la lista de 29110-5-1-2 contra la Tabla 7 de la guía | `--validar` sin errores y con al menos 5 ítems por norma; 29110-5-1-2 incluye todas las tareas de GP.1 a GP.4 e IS.1 a IS.6 | Andrés |
