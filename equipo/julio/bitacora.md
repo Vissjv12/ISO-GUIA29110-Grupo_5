@@ -13,7 +13,7 @@ Registro personal para los reportes de avance (E10) y para evidenciar el aporte 
 
 ## Puntos para coordinar en Fase 0
 
-- **Ricardo (LT):** acordar el identificador de familia, la consulta de detalle por familia y código, y las respuestas de la API para sincronizarlas con el mock.
+- **Ricardo (LT):** confirmó el detalle por familia y código en el PR #35. Mock sincronizado con las tres rutas de lectura. Se verificaron cinco casos con Node.js y la forma de las respuestas contra el OpenAPI.
 - **Andrés (QA):** revisar los criterios y casos de M1–M3, y acordar el paso de la ficha al checklist para probar RNF-01.
 - **Jordy (GP):** registrar la revisión del esquema y del mock en el acta de arranque E00.
 - **Ricardo (CL simulado):** validar E05 después de la verificación y dejar constancia en E06 con Julio.

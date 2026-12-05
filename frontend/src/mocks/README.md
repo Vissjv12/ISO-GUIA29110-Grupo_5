@@ -7,17 +7,18 @@ de desarrollo con comprobaciones académicas. El contenido final se carga en
 
 | Ruta prevista | Función asíncrona | Respuesta simulada |
 | --- | --- | --- |
-| `GET /familias` | `listarFamilias()` | Lista con `id` numérico y `nombre` |
-| `GET /familias/{id}/normas` | `listarNormas(idFamilia)` | Lista con código, código oficial, título, título resumido, grupo y edición. Lista vacía para un ID desconocido. |
-| `GET /normas/{codigo}` | `obtenerNorma(codigo)` | Ficha completa con apartados e ítems. `null` si el código no existe. |
+| `GET /familias` | `listarFamilias()` | Lista con `id` numérico, `nombre` y `descripcion`. |
+| `GET /familias/{id}/normas` | `listarNormas(familiaId)` | Lista con ID interno de la norma, código, código oficial, título, título resumido, grupo y edición. Devuelve `[]` si la familia existe y está vacía, o un error 404 si no existe. |
+| `GET /familias/{id}/normas/{codigo}` | `obtenerNorma(familiaId, codigo)` | Ficha completa con apartados e ítems. Error 404 si la familia no existe o el código no pertenece a ella. |
 
 Desde la raíz del repositorio, con Node.js 22 o posterior:
 
 ```sh
-node --input-type=module -e 'import { listarFamilias, listarNormas, obtenerNorma } from "./frontend/src/mocks/biblioteca.mjs"; const [familia] = await listarFamilias(); const [parte] = await listarNormas(familia.id); console.log(await obtenerNorma(parte.codigo));'
+node --test frontend/src/mocks/biblioteca.test.mjs
 ```
 
-Ricardo debe confirmar los campos de búsqueda del índice, el tipo del ID,
-los nombres de grupos y las respuestas HTTP (incluido el caso sin resultado).
-Andrés y Julio deben acordar cómo abrir la lista M4 desde el código de la
-ficha para verificar RNF-01. El OpenAPI de Fase 0 documentará esos acuerdos.
+El mock sigue el [contrato del PR #35](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/35).
+Las promesas se rechazan con un error que expone `status` y `detail`. Un
+identificador de familia inválido se representa con 422. La familia de ejemplo
+ISO/IEC 25010 permite probar la diferencia entre un índice vacío y un 404.
+Andrés y Julio deben acordar el paso a M4 para verificar RNF-01.
