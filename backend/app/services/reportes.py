@@ -34,10 +34,10 @@ def formatear_porcentaje(valor: float | None) -> str:
     Se trunca (no se redondea) para que el valor mostrado nunca alcance un umbral de la Tabla 4
     que el valor real no alcanzó: 39,96 se muestra 39,9 % («En inicio») y 99,96 se muestra 99,9 %
     («Casi conforme»), nunca 40,0 % ni 100,0 %. Sin porcentaje (todos los ítems No aplica) se muestra
-    «No aplica». El estado no se deduce aquí: lo entrega M5 calculado con el valor sin redondear.
+    «—», y el estado «No aplica» va en su propia fila (decisión del CL, ADR 0002 §6). El estado no se deduce aquí: lo entrega M5 calculado con el valor sin redondear.
     """
     if valor is None:
-        return "No aplica"
+        return "—"
     truncado = math.floor(float(valor) * 10 + 1e-9) / 10
     return f"{truncado:.1f}".replace(".", ",") + " %"
 
@@ -108,7 +108,7 @@ def generar_reporte_pdf(
         topMargin=1.5 * cm,
         bottomMargin=1.5 * cm,
         title="Reporte de evaluación",
-        author="Sistema ISO/IEC 29110",
+        author="Sistema ISO-Guía 29110",
     )
     estilos = getSampleStyleSheet()
     cuerpo = ParagraphStyle("CuerpoReporte", parent=estilos["BodyText"], fontSize=8, leading=10)

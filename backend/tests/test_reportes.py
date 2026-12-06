@@ -91,6 +91,7 @@ def test_cp_m6_04_todos_no_aplica_genera_reporte_sin_porcentaje():
     assert contenido.startswith(b"%PDF-")
     assert "No aplica" in texto
     assert "%" not in texto.split("Cumplimiento", 1)[1].split("Estado", 1)[0]
+    assert "—" in texto.split("Cumplimiento", 1)[1].split("Estado", 1)[0]
 
 
 @pytest.mark.parametrize(
@@ -103,7 +104,7 @@ def test_cp_m6_04_todos_no_aplica_genera_reporte_sin_porcentaje():
         (62.5, "62,5 %"),
         (0.0, "0,0 %"),
         (28.999999999999996, "29,0 %"),  # error de coma flotante de 0,29 × 100
-        (None, "No aplica"),
+        (None, "—"),
     ],
 )
 def test_cp_m6_05_porcentaje_truncado_no_alcanza_umbrales(valor, esperado):

@@ -17,6 +17,7 @@
 | --- | --- | --- | --- |
 | 0.1 | 2026-11-28 | Equipo | Plantilla inicial del repositorio |
 | 0.2 | 2026-12-02 | Andrés | Casos de evaluaciones (CP-EVAL), resumen y tablero (CP-M5), rendimiento, E2E y contenido |
+| 0.3 | 2026-12-06 | Jordy | Casos del backend base (CP-BASE-01 a CP-BASE-19); CP-M6-04 con «—» según la decisión del CL |
 
 ---
 
@@ -57,8 +58,27 @@ Convención: `CP-<módulo>-NN`. Cada caso referencia su requisito.
 | CP-M6-01 | RF-13 | Resumen coherente con la fórmula de 4.5. Datos simulados: C=2, P=1, NC=1 (62,5 %). Con la ruta: CP-CALC-03 (75 %) | Generar el reporte | PDF con organización, norma, fechas, responsable, porcentaje y estado iguales a M5, ítems y brechas (NC y P) | Jordy |
 | CP-M6-02 | RF-13 | Evaluación sin respuestas | Generar el reporte | PDF con 0,0 % y «No iniciado» | Jordy |
 | CP-M6-03 | RF-13 | Sin sesión; luego con sesión y un ID inexistente | GET /evaluaciones/{id}/reporte | 401; luego 404 con `{"detail": ...}` | Jordy |
-| CP-M6-04 | RF-13 | Todos los ítems NA: porcentaje nulo y estado «No aplica» (propuesta de ADR 0002) | Generar el reporte | PDF generado; muestra «No aplica» en lugar de un porcentaje | Jordy |
+| CP-M6-04 | RF-13 | Todos los ítems NA: porcentaje nulo y estado «No aplica» (propuesta de ADR 0002) | Generar el reporte | PDF generado; muestra «—» en lugar del porcentaje y el estado «No aplica» (ADR 0002 §6) | Jordy |
 | CP-M6-05 | RF-13 | Porcentajes 39,96; 79,96; 99,96 y 100 | Generar el reporte | Se muestran 39,9 %; 79,9 %; 99,9 % y 100,0 % (truncado, coma decimal). Nunca se muestra un umbral de la Tabla 4 que el valor no alcanzó | Jordy |
+| CP-BASE-01 | RF-01, RF-02 | Base vacía; fichas en `contenido/normas/` | Iniciar el backend y consultar `GET /salud` | Se publican todas las fichas válidas, sin errores de carga | Jordy |
+| CP-BASE-02 | RF-16 | Contenido cargado | `GET /familias` sin sesión | 200 con id, nombre y descripción de cada familia | Jordy |
+| CP-BASE-03 | RF-01 | Contenido cargado | `GET /familias/{id}/normas` | Una fila por norma con id y los seis campos acordados, agrupadas por tipo de documento | Jordy |
+| CP-BASE-04 | RF-02, RF-04 | Contenido cargado | `GET /familias/{id}/normas/29110-5-4` | La ficha es idéntica al JSON del repositorio, con enlace oficial y tipo de acceso | Jordy |
+| CP-BASE-05 | RF-01, RF-16 | Contenido cargado | Familia inexistente; código inexistente; código de otra familia | 404 con `detail` de texto | Jordy |
+| CP-BASE-06 | RNF-05 | — | `GET /familias/0/normas` | 422 con `detail` de texto (error normalizado) | Jordy |
+| CP-BASE-07 | RF-14 | Contenido cargado | Reiniciar el backend con la misma base | No se crean versiones nuevas: todas las fichas quedan «sin cambios» | Jordy |
+| CP-BASE-08 | RNF-03 | Administrador inicial | `POST /auth/login` con el correo en mayúsculas | 200 con token, tipo bearer y usuario (id, nombre, correo, rol), sin hash | Jordy |
+| CP-BASE-09 | RNF-03 | Usuario deshabilitado | Login con contraseña incorrecta, correo inexistente y usuario deshabilitado | 401 en los tres casos | Jordy |
+| CP-BASE-10 | RNF-03 | Sesión iniciada | `GET /auth/yo` con token, sin token y con token inválido | 200; luego 401 y 401 | Jordy |
+| CP-BASE-11 | RF-15, RNF-03 | Usuarios consultor y evaluador | `POST /admin/familias` sin sesión y con cada rol | 401 sin sesión; 403 para consultor y evaluador (cubre CP-SEG-01) | Jordy |
+| CP-BASE-12 | RF-15, RF-16 | Administrador autenticado | Crear la familia ISO/IEC 25010, repetirla e importar una norma | 201; el nombre repetido da 422; la norma aparece en el índice de la nueva familia sin reiniciar (parte de CP-FAM-01) | Jordy |
+| CP-BASE-13 | RF-15 | Administrador autenticado | Importar una ficha a la que le falta el enunciado de un ítem | 422 que nombra el campo; el índice no cambia (sin carga parcial) | Jordy |
+| CP-BASE-14 | RF-15 | Administrador autenticado | Importar una ficha de otra familia; luego una con menos de 5 ítems | 422 en ambos casos (sección 6 de la guía) | Jordy |
+| CP-BASE-15 | RF-14, RF-15 | Norma 29110-5-3 cargada | Importar la misma ficha; luego una versión editada en YAML | 409 sin cambios; luego 201 con la versión 2 vigente y la versión 1 conservada | Jordy |
+| CP-BASE-16 | RF-09, RF-10, RF-12 | Evaluación de 29110-5-4 con C, P, NC y NA | Construir el resumen | Conteos, porcentaje y estado del motor (ADR 0002), brechas NC antes que P, evidencias por ítem | Jordy |
+| CP-BASE-17 | RF-10 | Evaluación sin respuestas; evaluación con todo NA | Construir el resumen | 0 % y «No iniciado»; luego porcentaje nulo y «No aplica» | Jordy |
+| CP-BASE-18 | RNF-05 | Frontend en `http://localhost:5173` | Petición CORS de verificación a `/familias` | El backend permite el origen del frontend | Jordy |
+| CP-BASE-19 | RF-16 | — | Buscar «29110» en el código de `backend/app` | No aparece fuera del nombre del sistema (guía 4.1) | Jordy |
 | CP-EVAL-01 | RF-05 | Evaluador autenticado | `POST /organizaciones` con nombre «SoftAndes S.A.S.», 4 personas y perfil «Básico»; luego `GET /organizaciones` | 201 con un `id`; la organización aparece en la lista con los mismos datos | Andrés |
 | CP-EVAL-02 | RF-05 | Evaluador autenticado | `POST /organizaciones` sin nombre; luego con `numero_personas` = 0 | 422 en ambos; no se crea ninguna organización | Andrés |
 | CP-EVAL-03 | RF-06 | Organización registrada y norma 29110-5-4 cargada | `POST /evaluaciones` con la organización y la norma; luego `GET /evaluaciones/{id}/resumen` | 201; el resumen lista los apartados en su orden y todos los ítems de la norma sin respuesta; `conteos.sin_responder` es el total de ítems; 0 %, «No iniciado» | Andrés |

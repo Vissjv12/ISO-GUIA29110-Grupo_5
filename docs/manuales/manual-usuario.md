@@ -44,7 +44,7 @@ El módulo **M6 (Reportes)** permite exportar el resultado de una evaluación a 
 
 - El reporte **no recalcula** el cumplimiento ni el estado: presenta los valores entregados por el módulo M5.
 - El porcentaje se muestra truncado a un decimal con coma decimal (por ejemplo, `39,9 %`), evitando que un redondeo alcance un umbral que la evaluación no cumplió.
-- Cuando todos los ítems de la norma son **No aplica (`NA`)**, el campo de cumplimiento se muestra como **No aplica** sin porcentaje.
+- Cuando todos los ítems de la norma son **No aplica (`NA`)**, el campo de cumplimiento se muestra como **—** (sin porcentaje) y el estado como **No aplica**.
 - Si una evaluación no tiene respuestas registradas, se muestra `0,0 %` y estado **No iniciado**.
 
 *Nota de integración:* los pasos de pantalla del botón **Exportar PDF** en el tablero de M5 y las capturas de uso se completarán cuando M5 y la ruta `GET /evaluaciones/{id}/reporte` se integren en `develop`.
