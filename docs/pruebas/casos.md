@@ -48,9 +48,11 @@ Convención: `CP-<módulo>-NN`. Cada caso referencia su requisito.
 | CP-CALC-21 | RF-10 | Dos normas, ninguna con respuestas | Cumplimiento de la organización | 0 %, «No iniciado» | Andrés |
 | CP-FAM-01 | RF-16 | Admin autenticado | Registrar ISO/IEC 25010 con 1 norma, 2 apartados, 5 ítems sin reiniciar | Aparece en selector, biblioteca y tablero | Ricardo |
 | CP-SEG-01 | RNF-03 | Usuario consultor | POST /admin/familias | 403 | Ricardo |
-| CP-M6-01 | RF-13 | Evaluación con C=5, P=2, NC=1, NA=2 (CP-CALC-03) | GET /evaluaciones/{id}/reporte | PDF descargable con organización, norma, fechas, responsable, 75 %, «En progreso», ítems y 3 brechas | Jordy |
-| CP-M6-02 | RF-13 | Evaluación sin respuestas | Generar el reporte | PDF con 0 % y «No iniciado» | Jordy |
+| CP-M6-01 | RF-13 | Resumen coherente con la fórmula de 4.5. Datos simulados: C=2, P=1, NC=1 (62,5 %). Con la ruta: CP-CALC-03 (75 %) | Generar el reporte | PDF con organización, norma, fechas, responsable, porcentaje y estado iguales a M5, ítems y brechas (NC y P) | Jordy |
+| CP-M6-02 | RF-13 | Evaluación sin respuestas | Generar el reporte | PDF con 0,0 % y «No iniciado» | Jordy |
 | CP-M6-03 | RF-13 | Sin sesión; luego con sesión y un ID inexistente | GET /evaluaciones/{id}/reporte | 401; luego 404 con `{"detail": ...}` | Jordy |
+| CP-M6-04 | RF-13 | Todos los ítems NA: porcentaje nulo y estado «No aplica» (propuesta de ADR 0002) | Generar el reporte | PDF generado; muestra «No aplica» en lugar de un porcentaje | Jordy |
+| CP-M6-05 | RF-13 | Porcentajes 39,96; 79,96; 99,96 y 100 | Generar el reporte | Se muestran 39,9 %; 79,9 %; 99,9 % y 100,0 % (truncado, coma decimal). Nunca se muestra un umbral de la Tabla 4 que el valor no alcanzó | Jordy |
 | CP-EVAL-01 | RF-05 | Evaluador autenticado | `POST /organizaciones` con nombre «SoftAndes S.A.S.», 4 personas y perfil «Básico»; luego `GET /organizaciones` | 201 con un `id`; la organización aparece en la lista con los mismos datos | Andrés |
 | CP-EVAL-02 | RF-05 | Evaluador autenticado | `POST /organizaciones` sin nombre; luego con `numero_personas` = 0 | 422 en ambos; no se crea ninguna organización | Andrés |
 | CP-EVAL-03 | RF-06 | Organización registrada y norma 29110-5-4 cargada | `POST /evaluaciones` con la organización y la norma; luego `GET /evaluaciones/{id}/resumen` | 201; el resumen lista los apartados en su orden y todos los ítems de la norma sin respuesta; `conteos.sin_responder` es el total de ítems; 0 %, «No iniciado» | Andrés |
