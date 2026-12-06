@@ -66,6 +66,7 @@ def construir_resumen(db: Session, evaluacion_id: int) -> Optional[dict[str, Any
                     "observacion": respuesta.observacion if respuesta else "",
                     "responsable": respuesta.responsable if respuesta else "",
                     "fecha": respuesta.fecha.isoformat() if respuesta and respuesta.fecha else None,
+                    "respuesta_id": respuesta.id if respuesta else None,
                     "evidencias": evidencias.get(respuesta.id, 0) if respuesta else 0,
                     "accion_mejora": respuesta.accion_mejora if respuesta else "",
                 }

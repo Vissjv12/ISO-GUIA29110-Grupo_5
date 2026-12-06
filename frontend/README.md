@@ -19,7 +19,13 @@ del backend. La API debe permitir el origen del frontend si se sirve aparte.
 El cliente usa el contrato del [PR #35](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/35)
 para `POST /auth/login` y las tres consultas de biblioteca.
 
-`npm test` ejecuta las pruebas del mock. `npm run build` genera la compilación
+**Evaluaciones y Tablero (M4 y M5)** necesitan el backend: en modo demostración muestran un aviso. Con `VITE_API_URL`
+definida, el cliente (`src/modules/checklist/cliente.mjs`) usa el token de la sesión en cada petición y sigue el
+contrato del [PR #35](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/35). La sesión vive en la memoria de la
+página: al recargar hay que volver a iniciar sesión. Los gráficos usan Recharts (ADR 0001).
+
+`npm test` ejecuta las pruebas de Node: el mock de la biblioteca y la lógica pura y el cliente de M4 y M5. Las
+pantallas se comprueban a mano (ver `docs/pruebas/resultados/2026-12-06-m4-m5-pantallas.md`). `npm run build` genera la compilación
 de producción en `dist/`. Configura `VITE_API_URL` antes de compilar si la
 versión publicada debe conectarse al backend.
 
