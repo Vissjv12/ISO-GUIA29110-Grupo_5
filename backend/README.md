@@ -16,7 +16,7 @@ Implementa el contrato [`docs/api/openapi.yaml`](../docs/api/openapi.yaml) con e
 | `app/api/admin.py`, `app/services/importacion.py` | M7: crear familia e importar fichas JSON/YAML | Ricardo |
 | `app/services/cumplimiento.py` | Motor de cálculo (ADR 0002) | Andrés |
 | `app/services/resumen.py` | Resumen de evaluación compartido por M5 y M6 | Andrés / Jordy |
-| `app/api/evaluaciones.py` *(por crear)* | M4–M5: organizaciones, evaluaciones, respuestas, evidencias, resumen | Andrés |
+| `app/api/organizaciones.py`, `app/api/evaluaciones.py`, `app/services/evaluaciones.py` | M4–M5: organizaciones, evaluaciones, respuestas, evidencias (enlaces y archivos de hasta 10 MiB), historial y resumen de evaluación y de organización | Andrés |
 | `app/services/reportes.py`, `app/api/reportes.py` | M6: PDF de la evaluación | Jordy |
 
 ## Instalación y ejecución
@@ -57,7 +57,8 @@ python -m pytest
 ```
 
 Cada prueba crea su propia base temporal. Los casos están en
-[`docs/pruebas/casos.md`](../docs/pruebas/casos.md): CP-CALC (cálculo), CP-M6 (reporte) y CP-BASE (backend base).
+[`docs/pruebas/casos.md`](../docs/pruebas/casos.md): CP-CALC (cálculo), CP-EVAL y CP-M5 (M4 y M5),
+CP-M6 (reporte) y CP-BASE (backend base).
 
 ## Cómo agregar un módulo
 

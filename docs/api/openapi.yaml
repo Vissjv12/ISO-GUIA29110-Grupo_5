@@ -338,7 +338,7 @@ paths:
       summary: Responder ítem
       operationId: put_evaluaciones_id_respuestas_item_
       description: 'item es id interno de la versión evaluada. Upsert conserva id de respuesta; null quita marca.
-        Ítem de otra norma/versión: 422. Campos omitidos conservan el valor anterior; en alta usan texto vacío y
+        Ítem de otra norma/versión: 422; ítem inexistente: 404. Campos omitidos conservan el valor anterior; en alta usan texto vacío y
         fecha del servidor.'
       security:
       - bearerAuth: []
@@ -399,7 +399,7 @@ paths:
     post:
       summary: Registrar enlace de evidencia
       operationId: post_respuestas_id_evidencias
-      description: Validar http/https; no descargar URL automáticamente.
+      description: Validar http/https; no descargar URL automáticamente. La descripción es obligatoria y no puede estar vacía.
       security:
       - bearerAuth: []
       responses:
@@ -503,8 +503,10 @@ paths:
     post:
       summary: Adjuntar archivo
       operationId: post_respuestas_id_archivos
-      description: 'Propuesta para Andrés: multipart, máximo 10 MiB; nombre interno generado, sin ejecución ni rutas
-        del disco expuestas.'
+      description: 'Multipart, máximo 10 MiB. El servidor guarda el archivo con un nombre interno generado (32 caracteres
+        hexadecimales) que devuelve en ruta; no usa el nombre original, no ejecuta ni sirve el archivo y no expone rutas
+        del disco. Sin descripción se usa el nombre original sin carpetas. Archivo vacío: 422. El contrato no incluye
+        una ruta para descargar los archivos adjuntos.'
       security:
       - bearerAuth: []
       responses:
