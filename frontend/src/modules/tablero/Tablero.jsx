@@ -16,6 +16,7 @@ import { cargarIndiceNormas } from "../checklist/indice.mjs";
 import { usarCarga } from "../checklist/usarCarga.mjs";
 import "../checklist/checklist.css";
 import { GraficoBarras } from "./Graficos.jsx";
+import { BotonReporte } from "../reportes/BotonReporte.jsx";
 
 /** M5: tablero de cumplimiento por organización y por norma, con brechas e historial (RF-09 a RF-12 y RF-14). */
 export function Tablero(propiedades) {
@@ -71,6 +72,7 @@ function Pantalla({ sesion, foco, alCambiarFoco, alAbrirLista }) {
         <PanelOrganizacion
           key={`${organizacion.id}-${familia.id}`}
           api={api}
+          sesion={sesion}
           organizacion={organizacion}
           familia={familia}
           indice={indice.datos}
@@ -83,7 +85,7 @@ function Pantalla({ sesion, foco, alCambiarFoco, alAbrirLista }) {
   );
 }
 
-function PanelOrganizacion({ api, organizacion, familia, indice, evaluacionId, alElegir, alAbrirLista }) {
+function PanelOrganizacion({ api, sesion, organizacion, familia, indice, evaluacionId, alElegir, alAbrirLista }) {
   const cargar = useCallback(() => api.resumenOrganizacion(organizacion.id, familia.id), [api, organizacion.id, familia.id]);
   const { datos: resumen, error, recargar } = usarCarga(cargar);
 
@@ -149,6 +151,7 @@ function PanelOrganizacion({ api, organizacion, familia, indice, evaluacionId, a
         <PanelEvaluacion
           key={elegida}
           api={api}
+          sesion={sesion}
           organizacionId={organizacion.id}
           evaluacionId={elegida}
           alElegir={alElegir}
@@ -160,7 +163,7 @@ function PanelOrganizacion({ api, organizacion, familia, indice, evaluacionId, a
   );
 }
 
-function PanelEvaluacion({ api, organizacionId, evaluacionId, alElegir, alAbrirLista, alActualizar }) {
+function PanelEvaluacion({ api, sesion, organizacionId, evaluacionId, alElegir, alAbrirLista, alActualizar }) {
   const cargar = useCallback(() => api.resumenEvaluacion(evaluacionId), [api, evaluacionId]);
   const { datos: resumen, error, recargar } = usarCarga(cargar);
 
@@ -180,6 +183,8 @@ function PanelEvaluacion({ api, organizacionId, evaluacionId, alElegir, alAbrirL
         <div className="acciones">
           <button type="button" onClick={() => { recargar(); alActualizar(); }}>Actualizar</button>
           <button type="button" onClick={() => alAbrirLista(evaluacionId)}>Abrir lista de verificación</button>
+          {/* M6 (RF-13): el PDF usa el mismo resumen que este panel, sin recalcular (ADR 0003). */}
+          <BotonReporte sesion={sesion} evaluacionId={evaluacionId} />
         </div>
       </div>
 
