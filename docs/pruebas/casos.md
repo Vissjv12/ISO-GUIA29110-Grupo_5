@@ -117,3 +117,15 @@ Convención: `CP-<módulo>-NN`. Cada caso referencia su requisito.
 | CP-E2E-02 | RF-16 | Administrador autenticado | Registrar ISO/IEC 25010 con una norma desde la administración (como CP-FAM-01); seleccionarla; crear una organización y una evaluación de esa norma; abrir el tablero | La familia nueva funciona de punta a punta, sin recompilar ni reiniciar | Andrés |
 | CP-E2E-03 | RNF-03 | Consultor autenticado | Abrir biblioteca, checklist y tablero; intentar editar desde la interfaz y por petición directa a la API | Puede consultar todo; los controles de edición no aparecen o están deshabilitados; la API responde 403 | Andrés |
 | CP-CONT-01 | RF-02, RF-06 | Las 14 fichas JSON en `contenido/normas/` | Ejecutar `python scripts/fichas/ficha_md_a_json.py --validar`; luego comprobar a mano la lista de 29110-5-1-2 contra la Tabla 7 de la guía | `--validar` sin errores y con al menos 5 ítems por norma; 29110-5-1-2 incluye todas las tareas de GP.1 a GP.4 e IS.1 a IS.6 | Andrés |
+
+
+## M7 · Gestión de usuarios (Ricardo, 2026-12-06)
+
+| ID | Requisito | Precondición | Procedimiento | Resultado esperado | Dueño |
+| --- | --- | --- | --- | --- | --- |
+| CP-SEG-02 | RF-15, RNF-03 | Administrador y BD temporal | Crear cuenta, iniciar sesión, editar rol, deshabilitar y reactivar | Sin hash en salida; mismo token refleja rol; deshabilitada devuelve 401; identidad conservada | Ricardo |
+| CP-SEG-03 | RF-15, RNF-03 | Consultor, evaluador y sin sesión | GET/POST/PUT/DELETE de usuarios | 403 para roles no admin y 401 sin sesión | Ricardo |
+| CP-SEG-04 | RF-15, RNF-03 | Administrador | Contraseña corta, mayor a 72 bytes, rol inválido, correo repetido | 422 por datos; 409 por duplicado normalizado | Ricardo |
+| CP-SEG-05 | RF-15, RNF-03 | Administrador actual | Retirar rol propio, deshabilitarse y operar sobre id inexistente | 409 protege acceso propio; 404 para inexistente | Ricardo |
+
+Automatización: `backend/tests/test_admin_usuarios.py` (6 pruebas con parametrización).

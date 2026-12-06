@@ -33,3 +33,19 @@ export async function iniciarSesion(correo, password) {
   }
   return { usuario: { nombre: "Usuario de demostración", rol: "consultor" } };
 }
+
+// El token vive en la sesión de React y se envía solo al servidor configurado.
+export function administracion(sesion) {
+  const enviar = (ruta, method = "GET", datos, tipo = "application/json") => solicitar(ruta, {
+    method,
+    headers: { Authorization: `Bearer ${sesion.access_token}`, "Content-Type": tipo },
+    ...(datos === undefined ? {} : { body: typeof datos === "string" ? datos : JSON.stringify(datos) }),
+  });
+  return {
+    listarUsuarios: () => enviar("/admin/usuarios"),
+    guardarUsuario: (datos, id) => enviar(`/admin/usuarios${id ? `/${id}` : ""}`, id ? "PUT" : "POST", datos),
+    deshabilitarUsuario: (id) => enviar(`/admin/usuarios/${id}`, "DELETE"),
+    crearFamilia: (datos) => enviar("/admin/familias", "POST", datos),
+    importar: (id, texto, tipo) => enviar(`/admin/familias/${id}/normas/importar`, "POST", texto, tipo),
+  };
+}

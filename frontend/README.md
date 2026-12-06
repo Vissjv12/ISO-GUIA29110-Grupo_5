@@ -36,3 +36,10 @@ versión publicada debe conectarse al backend.
 | src/modules/reportes | Jordy |
 | src/modules/admin | Ricardo |
 | src/mocks | Julio y Andrés |
+
+
+## Administración (M7)
+
+Con VITE_API_URL apuntando a la API real, inicia sesión como admin y abre Administración.
+Permite gestionar cuentas, crear familias y publicar fichas JSON/YAML. El modo mock conserva rol consultor.
+El token vive en memoria y se elimina al cerrar sesión; recargar requiere ingresar nuevamente.

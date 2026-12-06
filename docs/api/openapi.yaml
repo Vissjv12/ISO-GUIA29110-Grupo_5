@@ -843,6 +843,192 @@ paths:
                 de persistir.'
       x-roles:
       - admin
+  /admin/usuarios:
+    get:
+      summary: Listar usuarios
+      operationId: get_admin_usuarios
+      security:
+      - bearerAuth: []
+      x-roles:
+      - admin
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UsuarioAdministrado'
+        '401':
+          description: Sin sesión válida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol no administrador
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Correo duplicado o intento de retirar acceso propio
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Datos inválidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Crear usuario
+      operationId: post_admin_usuarios
+      security:
+      - bearerAuth: []
+      x-roles:
+      - admin
+      responses:
+        '201':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsuarioAdministrado'
+        '401':
+          description: Sin sesión válida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol no administrador
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Correo duplicado o intento de retirar acceso propio
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Datos inválidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UsuarioAdministracionEntrada'
+  /admin/usuarios/{usuario_id}:
+    put:
+      summary: Editar usuario
+      operationId: put_admin_usuarios_id
+      security:
+      - bearerAuth: []
+      x-roles:
+      - admin
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsuarioAdministrado'
+        '401':
+          description: Sin sesión válida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol no administrador
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Correo duplicado o intento de retirar acceso propio
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Datos inválidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Usuario inexistente
+      parameters:
+      - name: usuario_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UsuarioAdministracionEntrada'
+    delete:
+      summary: Deshabilitar usuario conservando historial
+      operationId: delete_admin_usuarios_id
+      security:
+      - bearerAuth: []
+      x-roles:
+      - admin
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsuarioAdministrado'
+        '401':
+          description: Sin sesión válida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol no administrador
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Correo duplicado o intento de retirar acceso propio
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Datos inválidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Usuario inexistente
+      parameters:
+      - name: usuario_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
 components:
   schemas:
     Error:
@@ -1598,6 +1784,60 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/EvaluacionHistorial'
+    UsuarioAdministrado:
+      type: object
+      required:
+      - id
+      - nombre
+      - correo
+      - rol
+      - habilitado
+      properties:
+        id:
+          type: integer
+        nombre:
+          type: string
+        correo:
+          type: string
+        rol:
+          type: string
+          enum:
+          - admin
+          - evaluador
+          - consultor
+        habilitado:
+          type: boolean
+    UsuarioAdministracionEntrada:
+      type: object
+      additionalProperties: false
+      required:
+      - nombre
+      - correo
+      - rol
+      properties:
+        nombre:
+          type: string
+          minLength: 1
+          maxLength: 200
+        correo:
+          type: string
+          minLength: 3
+          maxLength: 254
+          pattern: ^[^@\s]+@[^@\s]+$
+        rol:
+          type: string
+          enum:
+          - admin
+          - evaluador
+          - consultor
+        habilitado:
+          type: boolean
+          default: true
+        password:
+          type: string
+          nullable: true
+          minLength: 8
+          description: Obligatoria al crear. Omitida/null al editar conserva hash; máximo 72 bytes UTF-8.
   securitySchemes:
     bearerAuth:
       type: http
