@@ -34,7 +34,7 @@
 | RF-10 | M5 | Andrés | E07a §2–3; E07b §1–2; ADR 0002 §2, §3, §5 y §6 | `backend/app/services/cumplimiento.py` | CP-CALC-01 a CP-CALC-11, CP-CALC-13, CP-CALC-14, CP-CALC-18, CP-CALC-19, CP-CALC-21, CP-M5-01, CP-M5-03, CP-M5-08, CP-M5-12, CP-E2E-01 | Parcial: los CP-CALC están automatizados en el PR 6 (sin fusionar); el resto, pendiente de implementación |  |
 | RF-11 | M5 | Andrés | E07a §2–3; E07b §1–2 |  | CP-M5-06, CP-M5-11, CP-E2E-01 | Casos escritos; pendiente de implementación |  |
 | RF-12 | M5 | Andrés | E07a §2–3; E07b §1–2 |  | CP-M5-04, CP-M5-05, CP-E2E-01 | Casos escritos; pendiente de implementación |  |
-| RF-13 | M6 | Jordy | E07a §2–3; E07b §1–2; ADR 0003 | `backend/app/services/reportes.py` | CP-M6-01 a CP-M6-05; CP-M6-01, CP-M6-02, CP-M6-03 | CP-M6-01, 02, 04 y 05 aprobados (Pytest, 15 pruebas, 2026-12-01); CP-M6-03 pendiente de la ruta | `backend/tests/test_reportes.py`, `docs/pruebas/resultados/2026-12-01-m6-pytest.txt` |
+| RF-13 | M6 | Jordy | E07a §2–3; E07b §1–2; ADR 0003 | `backend/app/services/reportes.py` | CP-M6-01 a CP-M6-05 | CP-M6-01, 02, 04 y 05 aprobados (Pytest, 15 pruebas, 2026-12-01); CP-M6-03 pendiente de la ruta | `backend/tests/test_reportes.py`, `docs/pruebas/resultados/2026-12-01-m6-pytest.txt` |
 | RF-14 | M5 | Andrés | E07a §2–3; E07b §1–2 |  | CP-M5-09, CP-M5-10, CP-E2E-01 | Casos escritos; pendiente de implementación |  |
 | RF-15 | M7 | Ricardo | E07a §2–3; E07b §1–2 |  |  |  |  |
 | RF-16 | M1/M7 | Ricardo | E07a §2–3; E07b §1–2 |  |  |  |  |
