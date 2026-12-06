@@ -18,7 +18,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import func, select
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app.api import admin, auth, biblioteca, evaluaciones, organizaciones, reportes
+from app.api import admin, auth, biblioteca, evaluaciones, organizaciones, reportes, usuarios
 from app.auth.seguridad import cifrar_password, normalizar_correo
 from app.config import Configuracion
 from app.db import Base, crear_fabrica_sesiones, crear_motor
@@ -103,6 +103,7 @@ def crear_app(config: Optional[Configuracion] = None) -> FastAPI:
     app.include_router(auth.router)
     app.include_router(biblioteca.router)
     app.include_router(admin.router)
+    app.include_router(usuarios.router)
     app.include_router(organizaciones.router)
     app.include_router(evaluaciones.router)
     app.include_router(reportes.router)

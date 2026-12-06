@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { esDemostracion, iniciarSesion } from "./api.mjs";
 import { Biblioteca } from "./modules/biblioteca/Biblioteca.jsx";
+import { Admin } from "./modules/admin/Admin.jsx";
 import { Evaluaciones } from "./modules/checklist/Evaluaciones.jsx";
 import { Tablero } from "./modules/tablero/Tablero.jsx";
 import "./styles.css";
@@ -70,7 +71,7 @@ function App() {
         </div>
       </header>
       <nav className="modulos-nav" aria-label="Módulos">
-        {MODULOS.map(({ clave, nombre }) => (
+        {[...MODULOS, ...(sesion.usuario.rol === "admin" ? [{ clave: "admin", nombre: "Administración" }] : [])].map(({ clave, nombre }) => (
           <button type="button" key={clave} aria-pressed={vista === clave} onClick={() => cambiarVista(clave)}>{nombre}</button>
         ))}
       </nav>
@@ -85,6 +86,7 @@ function App() {
           alAbrirLista={(evaluacionId) => { cambiarFoco({ ...foco, evaluacionId }); cambiarVista("evaluaciones"); }}
         />
       )}
+      {vista === "admin" && sesion.usuario.rol === "admin" && <Admin sesion={sesion} />}
       {vista === "biblioteca" && <Biblioteca />}
     </>
   );
