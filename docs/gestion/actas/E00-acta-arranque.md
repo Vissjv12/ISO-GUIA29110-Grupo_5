@@ -27,7 +27,7 @@ Matriz – Sangolquí
 | Campo | Valor |
 | --- | --- |
 | ID | E00 |
-| Versión | 0.1 |
+| Versión | 0.3 |
 | Elabora | Jordy (GP) |
 | Revisa | Los cuatro integrantes |
 | Aprueba | Los cuatro integrantes |
@@ -41,6 +41,7 @@ Matriz – Sangolquí
 | --- | --- | --- | --- |
 | 0.1 | 2026-11-28 | Jordy | Creación: orden del día y propuestas para la reunión |
 | 0.2 | 2026-11-30 | Jordy | Registro parcial de acuerdos (5, 8 y 9) y tareas de la reunión |
+| 0.3 | 2026-12-04 | Jordy | Registro de decisiones posteriores a la reunión (acuerdos 10 y 11), tomadas del E01 1.0 (PR #2) |
 | 1.0 | [PENDIENTE] | Jordy | Aprobada por los cuatro integrantes (PR aprobado) |
 
 ---
@@ -246,8 +247,8 @@ la versión **[revisada]**. Desde ese momento, cualquier cambio entra por una so
 
 Por confirmar con el CL:
 
-- Nombre de la organización cliente ficticia: [PENDIENTE: confirmar «SoftAndes S.A.S.» u otro].
-- Organización de ejemplo para el reporte E19: [PENDIENTE: nombre ficticio y tamaño del equipo].
+- Nombre de la organización cliente ficticia: SoftAndes S.A.S. (E01 1.0 §1; ver acuerdo 10).
+- Organización de ejemplo para el reporte E19: SoftAndes S.A.S., con 4 personas (E01 1.0 §1; ver acuerdo 10).
 - Hora de entrega de la v0: [PENDIENTE: hora del D1].
 
 ## 5. Acuerdos
@@ -269,6 +270,13 @@ acuerdo hasta que se copian aquí.
    estimaciones quedan en el E02 v0.2. Fecha de entrega en Moodle: [PENDIENTE: AAAA-MM-DD].
 9. Enunciado v0: Ricardo (CL) lo entregó el 2026-11-30 en la rama `docs/ricardo-arranque` (E01 v0.2). Jordy lo
    revisa con la lista de revisión y registra sus observaciones en E01 §8 para publicar la versión [revisada] (H1).
+
+**Decisiones posteriores a la reunión.** El GP las registra con su fuente. No son acuerdos tomados en la reunión
+N.º 1; quedan aprobadas cuando los cuatro integrantes aprueben esta acta.
+
+10. Organización cliente y de ejemplo (ficticia): SoftAndes S.A.S., con 4 personas y Perfil Básico. Fuente: E01
+    1.0 §1, aceptado por el CL (simulado) el 2026-12-01 y aprobado por el GP en el PR #2, fusionado el 2026-12-04.
+11. Ciclo de vida: ágil incremental, con entregas por PR y revisión por hitos. Fuente: E01 1.0 §5.
 
 ## 6. Tareas
 

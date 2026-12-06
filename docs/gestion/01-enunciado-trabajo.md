@@ -184,4 +184,4 @@ El uso de IA se registra en D02. El cierre de H1 se documentará cuando se compl
 | Rol | Nombre | Firma / aprobación (PR o comentario) | Fecha |
 | --- | --- | --- | --- |
 | CL (simulado) | Ricardo | Aceptación expresa en el chat de trabajo: «si acepto el E01». Evidencia transcrita en esta versión y vinculada al PR #2. | 2026-12-01 |
-| GP | Jordy | | |
+| GP | Jordy Viscaino | | |
