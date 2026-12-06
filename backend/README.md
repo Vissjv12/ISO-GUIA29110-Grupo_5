@@ -16,7 +16,7 @@ Implementa el contrato [`docs/api/openapi.yaml`](../docs/api/openapi.yaml) con e
 | `app/api/admin.py`, `app/services/importacion.py` | M7: crear familia e importar fichas JSON/YAML | Ricardo |
 | `app/services/cumplimiento.py` | Motor de cálculo (ADR 0002) | Andrés |
 | `app/services/resumen.py` | Resumen de evaluación compartido por M5 y M6 | Andrés / Jordy |
-| `app/api/evaluaciones.py` *(por crear)* | M4–M5: organizaciones, evaluaciones, respuestas, evidencias, resumen | Andrés |
+| `app/api/organizaciones.py`, `app/api/evaluaciones.py`, `app/services/evaluaciones.py` | M4–M5: organizaciones, evaluaciones, respuestas, evidencias (enlaces y archivos de hasta 10 MiB), historial y resumen de evaluación y de organización | Andrés |
 | `app/services/reportes.py`, `app/api/reportes.py` | M6: PDF de la evaluación | Jordy |
 
 ## Instalación y ejecución
@@ -57,7 +57,8 @@ python -m pytest
 ```
 
 Cada prueba crea su propia base temporal. Los casos están en
-[`docs/pruebas/casos.md`](../docs/pruebas/casos.md): CP-CALC (cálculo), CP-M6 (reporte) y CP-BASE (backend base).
+[`docs/pruebas/casos.md`](../docs/pruebas/casos.md): CP-CALC (cálculo), CP-EVAL y CP-M5 (M4 y M5),
+CP-M6 (reporte) y CP-BASE (backend base).
 
 ## Cómo agregar un módulo
 
@@ -74,3 +75,16 @@ Cada prueba crea su propia base temporal. Los casos están en
 verá M5) y devuelve los bytes del PDF; no recalcula el porcentaje ni el estado. La ruta
 `GET /evaluaciones/{id}/reporte` lo entrega con el nombre `reporte-<codigo-norma>-<AAAA-MM-DD>.pdf` (ADR 0003).
 Un porcentaje nulo se muestra «—» y el estado «No aplica» (decisión del CL, ADR 0002 §6).
+
+
+## M7: cuentas y pantalla de administración
+
+`app/api/usuarios.py` expone GET/POST `/admin/usuarios` y PUT/DELETE `/admin/usuarios/{usuario_id}`.
+Solo admin; DELETE deshabilita la cuenta y conserva su identidad. El rol/habilitación se comprueban desde
+la BD en cada petición, incluso con tokens emitidos antes del cambio. No se puede retirar acceso propio.
+La contraseña de alta es obligatoria; en edición se omite para conservarla (8 caracteres mínimo,
+72 bytes UTF-8 máximo). Las respuestas no exponen contraseña ni hash.
+
+Frontend: configurar VITE_API_URL=http://localhost:8000, usar el login real y abrir Administración.
+La sesión permanece en memoria; cerrar sesión o recargar requiere ingresar de nuevo. El modo mock es
+consultor y no simula administración. Crear familia e importar JSON/YAML usan las rutas de la base común.
