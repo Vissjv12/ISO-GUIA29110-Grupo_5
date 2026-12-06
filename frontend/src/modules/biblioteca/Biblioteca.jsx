@@ -1,0 +1,115 @@
+import React, { useEffect, useState, useCallback } from "react";
+import { biblioteca } from "../../api.mjs";
+import { Ficha } from "../ficha/Ficha.jsx";
+
+function usarConsulta(cargar, clave) {
+  const [consulta, cambiarConsulta] = useState({ clave: null });
+  useEffect(() => {
+    let activa = true;
+    cargar(clave).then(
+      (datos) => { if (activa) cambiarConsulta({ clave, datos }); },
+      (error) => { if (activa) cambiarConsulta({ clave, error: error.message }); },
+    );
+    return () => { activa = false; };
+  }, [cargar, clave]);
+  return consulta.clave === clave ? consulta : {};
+}
+
+function normalizar(texto) {
+  return texto.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+}
+
+export function Biblioteca() {
+  const { datos: familias, error } = usarConsulta(biblioteca.listarFamilias, "familias");
+  const [familiaId, cambiarFamilia] = useState(null);
+  const activa = familias?.find(({ id }) => id === familiaId) ?? familias?.[0];
+
+  return (
+    <main className="biblioteca">
+      <div className="encabezado">
+        <h1>Biblioteca de normas</h1>
+        {activa && (
+          <label>Familia de normas
+            <select value={activa.id} onChange={(evento) => cambiarFamilia(Number(evento.target.value))}>
+              {familias.map(({ id, nombre }) => <option key={id} value={id}>{nombre}</option>)}
+            </select>
+          </label>
+        )}
+      </div>
+      {error && <p className="error" role="alert">{error}</p>}
+      {!familias && !error && <p role="status">Cargando familias…</p>}
+      {familias?.length === 0 && <p role="status">Todavía no hay familias de normas.</p>}
+      {activa && <Catalogo key={activa.id} familia={activa} />}
+    </main>
+  );
+}
+
+function Catalogo({ familia }) {
+  const { datos: normas, error } = usarConsulta(biblioteca.listarNormas, familia.id);
+  const [busqueda, cambiarBusqueda] = useState("");
+  const [vista, cambiarVista] = useState("Índice");
+  const [codigo, cambiarCodigo] = useState(null);
+
+  if (codigo) return <Detalle key={codigo} familiaId={familia.id} codigo={codigo} alVolver={() => cambiarCodigo(null)} alAbrir={cambiarCodigo} codigosDisponibles={new Set((normas ?? []).map((norma) => norma.codigo))} />;
+  if (error) return <p className="error" role="alert">{error}</p>;
+  if (!normas) return <p role="status">Cargando normas…</p>;
+  if (normas.length === 0) return <p className="vacio" role="status">Esta familia todavía no tiene normas.</p>;
+
+  const consulta = normalizar(busqueda.trim());
+  const visibles = normas.filter((norma) =>
+    [norma.codigo, norma.codigo_oficial, norma.titulo, norma.titulo_resumido].some((texto) => normalizar(texto).includes(consulta)));
+  const grupos = Map.groupBy(visibles, ({ grupo }) => grupo);
+
+  return (
+    <>
+      <div className="controles">
+        <label htmlFor="busqueda">Buscar norma
+          <input id="busqueda" type="search" value={busqueda} placeholder="Código o título" onChange={(e) => cambiarBusqueda(e.target.value)} />
+        </label>
+        {busqueda && <button type="button" onClick={() => cambiarBusqueda("")}>Limpiar búsqueda</button>}
+        <div className="vistas" role="group" aria-label="Vista del catálogo">
+          {["Índice", "Mapa"].map((opcion) => (
+            <button type="button" key={opcion} aria-pressed={vista === opcion} onClick={() => cambiarVista(opcion)}>{opcion}</button>
+          ))}
+        </div>
+      </div>
+      <p className="contador" role="status">{visibles.length} de {normas.length} normas</p>
+      {visibles.length === 0 ? <p className="vacio">No hay coincidencias.</p> : (
+        <div className={vista === "Mapa" ? "mapa" : "indice"}>
+          {vista === "Mapa" && <h2 className="raiz-mapa">{familia.nombre}</h2>}
+          <div className="grupos">
+            {[...grupos].map(([grupo, partes]) => (
+              <section key={grupo}>
+                <h3>{grupo}</h3>
+                <ul>
+                  {partes.map((parte) => (
+                    <li key={parte.id}>
+                      <button className="parte" type="button" onClick={() => cambiarCodigo(parte.codigo)}>
+                        <span className="codigo">{parte.codigo}</span>
+                        <strong>{parte.titulo_resumido}</strong>
+                        <span className="edicion">{parte.edicion}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+function Detalle({ familiaId, codigo, alVolver, alAbrir, codigosDisponibles }) {
+  const cargar = useCallback((parte) => biblioteca.obtenerNorma(familiaId, parte), [familiaId]);
+  const { datos, error } = usarConsulta(cargar, codigo);
+  return (
+    <>
+      <button type="button" onClick={alVolver}>Volver al catálogo</button>
+      {error && <p className="error" role="alert">{error}</p>}
+      {!datos && !error && <p role="status">Cargando ficha…</p>}
+      {datos && <Ficha norma={datos} alAbrir={alAbrir} codigosDisponibles={codigosDisponibles} />}
+    </>
+  );
+}
