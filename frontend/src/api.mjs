@@ -3,7 +3,7 @@ import * as mock from "./mocks/biblioteca.mjs";
 const base = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, "");
 export const esDemostracion = !base;
 
-async function solicitar(ruta, opciones) {
+export async function solicitar(ruta, opciones) {
   const respuesta = await fetch(base + ruta, opciones);
   const datos = await respuesta.json().catch(() => null);
   if (!respuesta.ok) {

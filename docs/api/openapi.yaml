@@ -1377,6 +1377,7 @@ components:
       additionalProperties: false
       required:
       - id
+      - respuesta_id
       - codigo
       - enunciado
       - valor
@@ -1389,6 +1390,11 @@ components:
         id:
           type: integer
           minimum: 1
+        respuesta_id:
+          type: integer
+          minimum: 1
+          nullable: true
+          description: Id de la respuesta del ítem; null si aún no se respondió. Sirve para consultar y registrar sus evidencias.
         codigo:
           type: string
         enunciado:
