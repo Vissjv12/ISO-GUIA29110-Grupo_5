@@ -11,3 +11,7 @@ playwright-report/
 
 # Material de referencia local: PDF de normas ISO con licencia personal (no redistribuir) y trabajos de ejemplo
 docs/EJEMPLO/
+
+# Datos locales del backend: base SQLite y evidencias adjuntas (privadas, fuera de Git)
+backend/datos/
+.pytest_cache/
