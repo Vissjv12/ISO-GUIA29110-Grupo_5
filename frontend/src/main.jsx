@@ -3,7 +3,15 @@ import { createRoot } from "react-dom/client";
 import { esDemostracion, iniciarSesion } from "./api.mjs";
 import { Biblioteca } from "./modules/biblioteca/Biblioteca.jsx";
 import { Admin } from "./modules/admin/Admin.jsx";
+import { Evaluaciones } from "./modules/checklist/Evaluaciones.jsx";
+import { Tablero } from "./modules/tablero/Tablero.jsx";
 import "./styles.css";
+
+const MODULOS = [
+  { clave: "biblioteca", nombre: "Biblioteca" },
+  { clave: "evaluaciones", nombre: "Evaluaciones" },
+  { clave: "tablero", nombre: "Tablero" },
+];
 
 function Login({ alEntrar }) {
   const [estado, cambiarEstado] = useState({ enviando: false, error: "" });
@@ -41,7 +49,15 @@ function Login({ alEntrar }) {
 function App() {
   const [sesion, cambiarSesion] = useState(null);
   const [vista, cambiarVista] = useState("biblioteca");
+  // Organización y evaluación en las que se está trabajando; se comparten entre Evaluaciones y Tablero.
+  const [foco, cambiarFoco] = useState({ organizacionId: null, evaluacionId: null });
   if (!sesion) return <Login alEntrar={cambiarSesion} />;
+
+  function salir() {
+    cambiarSesion(null);
+    cambiarVista("biblioteca");
+    cambiarFoco({ organizacionId: null, evaluacionId: null });
+  }
 
   return (
     <>
@@ -50,15 +66,28 @@ function App() {
           <span className="marca">ISO-Guía 29110</span>
           <div className="sesion">
             <span>{sesion.usuario.nombre}</span>
-            <button type="button" onClick={() => { cambiarSesion(null); cambiarVista("biblioteca"); }}>Cerrar sesión</button>
+            <button type="button" onClick={salir}>Cerrar sesión</button>
           </div>
         </div>
       </header>
-      {sesion.usuario.rol === "admin" && <nav className="admin-nav" aria-label="Módulos">
-        <button type="button" aria-pressed={vista === "biblioteca"} onClick={() => cambiarVista("biblioteca")}>Biblioteca</button>
-        <button type="button" aria-pressed={vista === "admin"} onClick={() => cambiarVista("admin")}>Administración</button>
-      </nav>}
-      {vista === "admin" && sesion.usuario.rol === "admin" ? <Admin sesion={sesion} /> : <Biblioteca />}
+      <nav className="modulos-nav" aria-label="Módulos">
+        {[...MODULOS, ...(sesion.usuario.rol === "admin" ? [{ clave: "admin", nombre: "Administración" }] : [])].map(({ clave, nombre }) => (
+          <button type="button" key={clave} aria-pressed={vista === clave} onClick={() => cambiarVista(clave)}>{nombre}</button>
+        ))}
+      </nav>
+      {vista === "evaluaciones" && (
+        <Evaluaciones sesion={sesion} foco={foco} alCambiarFoco={cambiarFoco} alVerTablero={() => cambiarVista("tablero")} />
+      )}
+      {vista === "tablero" && (
+        <Tablero
+          sesion={sesion}
+          foco={foco}
+          alCambiarFoco={cambiarFoco}
+          alAbrirLista={(evaluacionId) => { cambiarFoco({ ...foco, evaluacionId }); cambiarVista("evaluaciones"); }}
+        />
+      )}
+      {vista === "admin" && sesion.usuario.rol === "admin" && <Admin sesion={sesion} />}
+      {vista === "biblioteca" && <Biblioteca />}
     </>
   );
 }

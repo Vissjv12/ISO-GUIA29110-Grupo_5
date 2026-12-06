@@ -29,7 +29,27 @@
 4. En la ficha, consulta el propósito, la introducción, el contenido, las relaciones y las fuentes. Los códigos de las partes disponibles dentro de la familia abren sus fichas.
 5. Selecciona **Descargar o consultar norma** para abrir el catálogo oficial. La etiqueta junto al enlace indica el tipo de acceso. Para volver, usa **Volver al catálogo**.
 ## 3. Organizaciones y listas de verificación (M4) *(Andrés)*
+
+Esta sección y el tablero necesitan el backend. Para evaluar hay que ingresar con una cuenta de **evaluador** o **administrador**; el **consultor** puede ver todo, pero no cambiar nada.
+
+1. Abre **Evaluaciones**. Elige la organización en la lista o, si todavía no existe, selecciona **Registrar organización** y escribe su nombre, el número de personas y el perfil objetivo. Si solo hay una organización, se elige sola.
+2. En **Nueva evaluación**, elige la norma y selecciona **Crear evaluación**. Cada evaluación es nueva: las anteriores de la misma organización y norma no cambian, y así queda el historial.
+3. Se abre la **lista de verificación** de la norma, ordenada por apartados. En cada ítem elige **Cumple**, **Parcial**, **No cumple** o **No aplica**. La respuesta se guarda sola y el avance de la parte superior se actualiza sin recargar la página. **Quitar respuesta** deja el ítem sin responder. **Solo pendientes** oculta los ítems ya respondidos.
+4. Abre **Detalle y evidencias** de un ítem respondido para anotar el responsable, la fecha, la observación y la acción de mejora, y selecciona **Guardar detalle**. La acción de mejora aparece en las brechas del tablero.
+5. En ese mismo detalle, agrega evidencias: un **enlace** que empiece con `http://` o `https://` y una descripción, o un **archivo** de hasta 10 MiB. Por ahora la aplicación no permite descargar los archivos adjuntos.
+6. **Ver tablero** lleva al resultado de la organización y **Cerrar lista** vuelve a la lista de evaluaciones.
+
+Cómo se interpretan las cifras: el porcentaje y el estado los calcula el sistema con la fórmula del ADR 0002. Los ítems que quedan sin responder cuentan como no cumplidos en el porcentaje, pero no son brechas. Si todos los ítems de una norma están en **No aplica**, no hay porcentaje y se muestra **—**. La sesión se cierra al recargar la página, pero las respuestas guardadas no se pierden.
 ## 4. Tablero de estado (M5) *(Andrés)*
+
+1. Abre **Tablero** y elige la organización (y la familia de normas, si hay más de una).
+2. En la parte superior ves el **cumplimiento de la organización**: es el promedio simple de las normas evaluadas, tomando la evaluación más reciente de cada una. Una norma «No aplica» no entra al promedio y una norma sin respuestas cuenta como 0. Junto al porcentaje, el estado se escribe con un símbolo y su nombre (por ejemplo, «◑ En progreso»), y debajo se cuentan los ítems por respuesta.
+3. El gráfico **Cumplimiento por norma** y su tabla muestran cada norma evaluada. Selecciona **Ver detalle**, o una barra del gráfico, para ver esa norma.
+4. En el detalle de la norma ves su porcentaje y su estado, el gráfico **Cumplimiento por apartado** y la lista de **brechas**: los ítems en «Parcial» o «No cumple», primero los no conformes, con su responsable y su acción de mejora. Si no hay brechas, el tablero lo dice.
+5. El **historial de la norma** compara sus evaluaciones, de la más antigua a la más reciente, con un gráfico y una tabla. Selecciona **Ver este resultado** para abrir otra evaluación.
+6. **Abrir lista de verificación** lleva a esa evaluación para corregir respuestas. Cada gráfico tiene una tabla con los mismos datos en **Ver los datos del gráfico en una tabla**.
+
+Los estados son «No iniciado», «En inicio», «En progreso», «Casi conforme» y «Conforme». «No aplica» se muestra con **—** en lugar del porcentaje.
 ## 5. Reportes (M6) *(Jordy)*
 
 El módulo **M6 (Reportes)** permite exportar el resultado de una evaluación a un archivo **PDF** descargable (`reporte-<codigo-norma>-<AAAA-MM-DD>.pdf`), conforme al alcance aprobado (solo PDF, según ADR 0003 y E02 v0.2).
