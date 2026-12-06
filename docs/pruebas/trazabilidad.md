@@ -22,10 +22,10 @@
 
 | Requisito | Módulo | Dueño | Diseño (sección) | Código (archivo) | Caso de prueba | Resultado | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| RF-01 | M1 | Julio | | | CP-M1-01 | Pendiente de implementación | |
-| RF-02 | M2 | Julio (+ autores) | | | CP-M2-01 | Pendiente de implementación | |
-| RF-03 | M1 | Julio | | | CP-M1-02 | Pendiente de implementación | |
-| RF-04 | M3 | Julio | | | CP-M3-01 | Pendiente de implementación | |
+| RF-01 | M1 | Julio | | `frontend/src/modules/biblioteca/Biblioteca.jsx` | CP-M1-01 | Parcial: filtro e índice comprobados con dos normas de demostración | PR #1 |
+| RF-02 | M2 | Julio (+ autores) | | `frontend/src/modules/ficha/Ficha.jsx` | CP-M2-01 | Fichas de demostración y vínculo interno comprobados en Chrome | PR #1 |
+| RF-03 | M1 | Julio | | `frontend/src/modules/biblioteca/Biblioteca.jsx` | CP-M1-02 | Mapa y apertura por teclado comprobados en Chrome | [Captura](../evidencias/m1-mapa-demo.png) |
+| RF-04 | M3 | Julio | | `frontend/src/modules/ficha/Ficha.jsx` | CP-M3-01 | Etiquetas gratuito y de pago comprobadas. Se verificó el destino del enlace gratuito en la interfaz | PR #1 |
 | RF-05 | M4 | Andrés | | | CP-EVAL-01, CP-EVAL-02, CP-E2E-01 | Casos escritos; pendiente de implementación | |
 | RF-06 | M4 | Andrés | | | CP-EVAL-03, CP-EVAL-10, CP-EVAL-13, CP-EVAL-14, CP-CONT-01, CP-E2E-01 | Casos escritos; pendiente de implementación | |
 | RF-07 | M4 | Andrés | | | CP-EVAL-04, CP-EVAL-05, CP-EVAL-06, CP-EVAL-13, CP-E2E-01 | Casos escritos; pendiente de implementación | |
@@ -44,4 +44,4 @@
 | RNF-04 | — | Andrés | | | CP-RNF-04 | Caso escrito; sin ejecutar | |
 | RNF-05 | — | Todos | | | | | |
 | RNF-06 | — | Ricardo / Jordy | | | | | |
-| RNF-07 | M1–M3 | Julio | | | CP-M1-03 | Pendiente de implementación | |
+| RNF-07 | M1–M3 | Julio | | `frontend/src/styles.css` | CP-M1-03 | Parcial: activación por teclado, foco en ficha y ancho móvil comprobados | [Captura](../evidencias/m1-mapa-demo.png) |
