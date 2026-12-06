@@ -18,6 +18,7 @@
 | 0.1 | 2026-11-28 | Equipo | Plantilla inicial del repositorio |
 | 0.2 | 2026-12-02 | Andrés | Casos de evaluaciones (CP-EVAL), resumen y tablero (CP-M5), rendimiento, E2E y contenido |
 | 0.3 | 2026-12-06 | Jordy | Casos del backend base (CP-BASE-01 a CP-BASE-19); CP-M6-04 con «—» según la decisión del CL |
+| 0.4 | 2026-12-06 | Jordy | CP-M6-06 y CP-M6-07: descarga del reporte desde el frontend |
 
 ---
 
@@ -60,6 +61,8 @@ Convención: `CP-<módulo>-NN`. Cada caso referencia su requisito.
 | CP-M6-03 | RF-13 | Sin sesión; luego con sesión y un ID inexistente | GET /evaluaciones/{id}/reporte | 401; luego 404 con `{"detail": ...}` | Jordy |
 | CP-M6-04 | RF-13 | Todos los ítems NA: porcentaje nulo y estado «No aplica» (propuesta de ADR 0002) | Generar el reporte | PDF generado; muestra «—» en lugar del porcentaje y el estado «No aplica» (ADR 0002 §6) | Jordy |
 | CP-M6-05 | RF-13 | Porcentajes 39,96; 79,96; 99,96 y 100 | Generar el reporte | Se muestran 39,9 %; 79,9 %; 99,9 % y 100,0 % (truncado, coma decimal). Nunca se muestra un umbral de la Tabla 4 que el valor no alcanzó | Jordy |
+| CP-M6-06 | RF-13 | Frontend con `VITE_API_URL`; sesión iniciada; evaluación existente | Pulsar «Descargar reporte PDF» en el tablero | Se pide `GET /evaluaciones/{id}/reporte` con el token y se descarga el PDF con el nombre de `Content-Disposition` (ADR 0003) | Jordy |
+| CP-M6-07 | RF-13 | Frontend conectado; evaluación inexistente, sesión vencida o respuesta que no es PDF; luego modo demostración | Pulsar el botón | Se muestra el `detail` del backend y no se descarga nada; en modo demostración el botón queda deshabilitado con su aviso | Jordy |
 | CP-BASE-01 | RF-01, RF-02 | Base vacía; fichas en `contenido/normas/` | Iniciar el backend y consultar `GET /salud` | Se publican todas las fichas válidas, sin errores de carga | Jordy |
 | CP-BASE-02 | RF-16 | Contenido cargado | `GET /familias` sin sesión | 200 con id, nombre y descripción de cada familia | Jordy |
 | CP-BASE-03 | RF-01 | Contenido cargado | `GET /familias/{id}/normas` | Una fila por norma con id y los seis campos acordados, agrupadas por tipo de documento | Jordy |

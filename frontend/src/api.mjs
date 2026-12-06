@@ -1,6 +1,7 @@
 import * as mock from "./mocks/biblioteca.mjs";
 
 const base = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, "");
+export const urlApi = base;
 export const esDemostracion = !base;
 
 async function solicitar(ruta, opciones) {
