@@ -4,7 +4,7 @@ const base = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, "");
 export const urlApi = base;
 export const esDemostracion = !base;
 
-async function solicitar(ruta, opciones) {
+export async function solicitar(ruta, opciones) {
   const respuesta = await fetch(base + ruta, opciones);
   const datos = await respuesta.json().catch(() => null);
   if (!respuesta.ok) {
@@ -33,4 +33,20 @@ export async function iniciarSesion(correo, password) {
     throw new Error("Correo o contraseña de demostración incorrectos.");
   }
   return { usuario: { nombre: "Usuario de demostración", rol: "consultor" } };
+}
+
+// El token vive en la sesión de React y se envía solo al servidor configurado.
+export function administracion(sesion) {
+  const enviar = (ruta, method = "GET", datos, tipo = "application/json") => solicitar(ruta, {
+    method,
+    headers: { Authorization: `Bearer ${sesion.access_token}`, "Content-Type": tipo },
+    ...(datos === undefined ? {} : { body: typeof datos === "string" ? datos : JSON.stringify(datos) }),
+  });
+  return {
+    listarUsuarios: () => enviar("/admin/usuarios"),
+    guardarUsuario: (datos, id) => enviar(`/admin/usuarios${id ? `/${id}` : ""}`, id ? "PUT" : "POST", datos),
+    deshabilitarUsuario: (id) => enviar(`/admin/usuarios/${id}`, "DELETE"),
+    crearFamilia: (datos) => enviar("/admin/familias", "POST", datos),
+    importar: (id, texto, tipo) => enviar(`/admin/familias/${id}/normas/importar`, "POST", texto, tipo),
+  };
 }
