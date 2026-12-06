@@ -28,13 +28,13 @@
 | RF-04 | M3 | Julio | E07a §2–3; E07b §1–2 |  |  |  |  |
 | RF-05 | M4 | Andrés | E07a §2–3; E07b §1–2 |  | CP-EVAL-01, CP-EVAL-02, CP-E2E-01 | Casos escritos; pendiente de implementación |  |
 | RF-06 | M4 | Andrés | E07a §2–3; E07b §1–2 |  | CP-EVAL-03, CP-EVAL-10, CP-EVAL-13, CP-EVAL-14, CP-CONT-01, CP-E2E-01 | Casos escritos; pendiente de implementación |  |
-| RF-07 | M4 | Andrés | E07a §2–3; E07b §1–2 |  | CP-EVAL-04, CP-EVAL-05, CP-EVAL-06, CP-EVAL-13, CP-E2E-01 | Casos escritos; pendiente de implementación |  |
+| RF-07 | M4 | Andrés | E07a §2–3; E07b §1–2 |  | CP-EVAL-04, CP-EVAL-05, CP-EVAL-06, CP-EVAL-13, CP-E2E-01; CP-CALC-15 (validación de valores; parcial) | Casos escritos; pendiente de implementación |  |
 | RF-08 | M4 | Andrés | E07a §2–3; E07b §1–2 |  | CP-EVAL-07, CP-EVAL-08, CP-EVAL-09, CP-E2E-01 | Casos escritos; pendiente de implementación |  |
-| RF-09 | M5 | Andrés | E07a §2–3; E07b §1–2 |  | CP-CALC-01 a CP-CALC-03, CP-M5-01, CP-M5-02, CP-M5-06 a CP-M5-08, CP-M5-13, CP-E2E-01 | Parcial: los CP-CALC están automatizados en el PR 6 (sin fusionar); el resto, pendiente de implementación |  |
-| RF-10 | M5 | Andrés | E07a §2–3; E07b §1–2 |  | CP-CALC-01 a CP-CALC-07, CP-M5-01, CP-M5-03, CP-M5-08, CP-M5-12, CP-E2E-01 | Parcial: los CP-CALC están automatizados en el PR 6 (sin fusionar); el resto, pendiente de implementación |  |
+| RF-09 | M5 | Andrés | E07a §2–3; E07b §1–2; ADR 0002 §1 y §4 | `backend/app/services/cumplimiento.py` | CP-CALC-01 a CP-CALC-03, CP-CALC-12, CP-CALC-13, CP-CALC-16 a CP-CALC-20, CP-M5-01, CP-M5-02, CP-M5-06 a CP-M5-08, CP-M5-13, CP-E2E-01 | Parcial: los CP-CALC están automatizados en el PR 6 (sin fusionar); el resto, pendiente de implementación |  |
+| RF-10 | M5 | Andrés | E07a §2–3; E07b §1–2; ADR 0002 §2, §3, §5 y §6 | `backend/app/services/cumplimiento.py` | CP-CALC-01 a CP-CALC-11, CP-CALC-13, CP-CALC-14, CP-CALC-18, CP-CALC-19, CP-CALC-21, CP-M5-01, CP-M5-03, CP-M5-08, CP-M5-12, CP-E2E-01 | Parcial: los CP-CALC están automatizados en el PR 6 (sin fusionar); el resto, pendiente de implementación |  |
 | RF-11 | M5 | Andrés | E07a §2–3; E07b §1–2 |  | CP-M5-06, CP-M5-11, CP-E2E-01 | Casos escritos; pendiente de implementación |  |
 | RF-12 | M5 | Andrés | E07a §2–3; E07b §1–2 |  | CP-M5-04, CP-M5-05, CP-E2E-01 | Casos escritos; pendiente de implementación |  |
-| RF-13 | M6 | Jordy | E07a §2–3; E07b §1–2 |  | CP-M6-01, CP-M6-02, CP-M6-03 | Pendiente de implementación |  |
+| RF-13 | M6 | Jordy | E07a §2–3; E07b §1–2; ADR 0003 |  | CP-M6-01, CP-M6-02, CP-M6-03 | Pendiente de implementación |  |
 | RF-14 | M5 | Andrés | E07a §2–3; E07b §1–2 |  | CP-M5-09, CP-M5-10, CP-E2E-01 | Casos escritos; pendiente de implementación |  |
 | RF-15 | M7 | Ricardo | E07a §2–3; E07b §1–2 |  |  |  |  |
 | RF-16 | M1/M7 | Ricardo | E07a §2–3; E07b §1–2 |  |  |  |  |
