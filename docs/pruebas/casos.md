@@ -25,6 +25,12 @@ Convención: `CP-<módulo>-NN`. Cada caso referencia su requisito.
 
 | ID | Requisito | Precondición | Pasos / datos | Resultado esperado | Autor |
 | --- | --- | --- | --- | --- | --- |
+| CP-M1-01 | RF-01 | Catálogo de la Tabla 6 | Abrir la biblioteca y una ficha desde el índice, buscar por código y palabra del título, probar sin coincidencias y limpiar el filtro | El índice muestra todas las partes agrupadas. La búsqueda filtra, informa si no encuentra resultados y restaura el listado al limpiar. | Julio |
+| CP-M1-02 | RF-03 | Biblioteca con varias partes | Abrir el mapa y seleccionar una parte | El mapa agrupa las partes y abre la ficha con el código elegido. | Julio |
+| CP-M2-01 | RF-02 | Fichas 29110-1-1 y 29110-4-1 disponibles | Abrir 29110-1-1, comprobar los campos y seguir el vínculo a 29110-4-1 | Se muestran los campos y fuentes de E05 y se abre la ficha vinculada. | Julio |
+| CP-M3-01 | RF-04 | Fichas con los tipos de acceso disponibles | Comparar las etiquetas y activar los botones de las fichas | Cada destino corresponde a la norma y al tipo indicado. Se registran URL, fecha y resultado. | Julio |
+| CP-M4-01 | RNF-01 | Usuario nuevo con permiso y evaluación disponible | Empezar en la ficha y contar los clics hasta marcar un ítem | El ítem queda marcado en uno o dos clics. | Julio |
+| CP-M1-03 | RNF-07 | Flujo M1–M3 disponible | Recorrer y operar los controles con teclado. Comprobar foco, contraste y alternativas textuales. | Se completa el flujo con teclado, el foco es visible y las imágenes informativas tienen alternativa textual. | Julio |
 | CP-CALC-01 | RF-09/10 | Lista de 10 ítems | Sin respuestas | 0 %, «No iniciado» | Andrés |
 | CP-CALC-02 | RF-09/10 | 10 ítems | C=10 | 100 %, «Conforme» | Andrés |
 | CP-CALC-03 | RF-09/10 | 10 ítems | C=5, P=2, NC=1, NA=2 | 75 %, «En progreso» | Andrés |
@@ -32,11 +38,27 @@ Convención: `CP-<módulo>-NN`. Cada caso referencia su requisito.
 | CP-CALC-05 | RF-10 | 10 ítems | C=8, NC=2 | 80 %, «Casi conforme» | Andrés |
 | CP-CALC-06 | RF-10 | 5 ítems | NA=5 | Sin %, «No aplica» (ADR 0002) | Andrés |
 | CP-CALC-07 | RF-10 | 10 ítems | NC=10 | 0 %, «En inicio» (ADR 0002) | Andrés |
+| CP-CALC-08 | RF-10 | 1000 ítems | C=399, NC=601 | 39,9 %, «En inicio» (justo bajo el límite de 40) | Andrés |
+| CP-CALC-09 | RF-10 | 1000 ítems | C=399, P=1, NC=600 (exacto 39,95) | Entrega 39,9 %, «En inicio»; nunca «40,0 %» (ADR 0002 §5) | Andrés |
+| CP-CALC-10 | RF-10 | 1000 ítems | C=799, P=1, NC=200 (exacto 79,95) | 79,9 %, «En progreso» | Andrés |
+| CP-CALC-11 | RF-10 | 1000 ítems | C=999, P=1 (exacto 99,95) | 99,9 %, «Casi conforme»; «Conforme» solo con 100 exacto | Andrés |
+| CP-CALC-12 | RF-09 | 100 ítems | C=29, NC=71; luego C=57, NC=43 | 29,0 % y 57,0 % (sin error de coma flotante; ADR 0002 §5) | Andrés |
+| CP-CALC-13 | RF-09/10 | 10 ítems | C=5 y 5 sin responder | 50 %, «En progreso» (sin responder equivale a NC) | Andrés |
+| CP-CALC-14 | RF-10 | 10 ítems | NA=1 y 9 sin responder | 0 %, «En inicio» (ADR 0002 §3) | Andrés |
+| CP-CALC-15 | RF-07 | 10 ítems | Un ítem con el valor «X» | Error de validación (`ValueError`) | Andrés |
+| CP-CALC-16 | RF-09 | Norma A de 2 ítems con C=2; norma B de 100 ítems con C=50 y NC=50 | Cumplimiento de la organización | 75 %, «En progreso» (promedio simple de normas; ADR 0002 §4) | Andrés |
+| CP-CALC-17 | RF-09 | Norma A de 10 ítems con C=10; norma B de 5 ítems con NA=5 | Cumplimiento de la organización | 100 %, «Conforme» (B «No aplica» queda excluida) | Andrés |
+| CP-CALC-18 | RF-09/10 | Dos normas con todos sus ítems NA | Cumplimiento de la organización | Sin %, «No aplica» | Andrés |
+| CP-CALC-19 | RF-09/10 | Organización sin normas evaluadas | Cumplimiento de la organización | 0 %, «No iniciado» | Andrés |
+| CP-CALC-20 | RF-09 | Norma A de 10 ítems con C=10; norma B de 10 ítems sin responder | Cumplimiento de la organización | 50 %, «En progreso» (B «No iniciado» cuenta 0) | Andrés |
+| CP-CALC-21 | RF-10 | Dos normas, ninguna con respuestas | Cumplimiento de la organización | 0 %, «No iniciado» | Andrés |
 | CP-FAM-01 | RF-16 | Admin autenticado | Registrar ISO/IEC 25010 con 1 norma, 2 apartados, 5 ítems sin reiniciar | Aparece en selector, biblioteca y tablero | Ricardo |
 | CP-SEG-01 | RNF-03 | Usuario consultor | POST /admin/familias | 403 | Ricardo |
-| CP-M6-01 | RF-13 | Evaluación con C=5, P=2, NC=1, NA=2 (CP-CALC-03) | GET /evaluaciones/{id}/reporte | PDF descargable con organización, norma, fechas, responsable, 75 %, «En progreso», ítems y 3 brechas | Jordy |
-| CP-M6-02 | RF-13 | Evaluación sin respuestas | Generar el reporte | PDF con 0 % y «No iniciado» | Jordy |
+| CP-M6-01 | RF-13 | Resumen coherente con la fórmula de 4.5. Datos simulados: C=2, P=1, NC=1 (62,5 %). Con la ruta: CP-CALC-03 (75 %) | Generar el reporte | PDF con organización, norma, fechas, responsable, porcentaje y estado iguales a M5, ítems y brechas (NC y P) | Jordy |
+| CP-M6-02 | RF-13 | Evaluación sin respuestas | Generar el reporte | PDF con 0,0 % y «No iniciado» | Jordy |
 | CP-M6-03 | RF-13 | Sin sesión; luego con sesión y un ID inexistente | GET /evaluaciones/{id}/reporte | 401; luego 404 con `{"detail": ...}` | Jordy |
+| CP-M6-04 | RF-13 | Todos los ítems NA: porcentaje nulo y estado «No aplica» (propuesta de ADR 0002) | Generar el reporte | PDF generado; muestra «No aplica» en lugar de un porcentaje | Jordy |
+| CP-M6-05 | RF-13 | Porcentajes 39,96; 79,96; 99,96 y 100 | Generar el reporte | Se muestran 39,9 %; 79,9 %; 99,9 % y 100,0 % (truncado, coma decimal). Nunca se muestra un umbral de la Tabla 4 que el valor no alcanzó | Jordy |
 | CP-EVAL-01 | RF-05 | Evaluador autenticado | `POST /organizaciones` con nombre «SoftAndes S.A.S.», 4 personas y perfil «Básico»; luego `GET /organizaciones` | 201 con un `id`; la organización aparece en la lista con los mismos datos | Andrés |
 | CP-EVAL-02 | RF-05 | Evaluador autenticado | `POST /organizaciones` sin nombre; luego con `numero_personas` = 0 | 422 en ambos; no se crea ninguna organización | Andrés |
 | CP-EVAL-03 | RF-06 | Organización registrada y norma 29110-5-4 cargada | `POST /evaluaciones` con la organización y la norma; luego `GET /evaluaciones/{id}/resumen` | 201; el resumen lista los apartados en su orden y todos los ítems de la norma sin respuesta; `conteos.sin_responder` es el total de ítems; 0 %, «No iniciado» | Andrés |

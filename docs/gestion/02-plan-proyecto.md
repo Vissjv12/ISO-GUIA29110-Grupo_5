@@ -27,12 +27,12 @@ Matriz – Sangolquí
 | Campo | Valor |
 | --- | --- |
 | ID | E02 |
-| Versión | 0.2 |
+| Versión | 0.3 |
 | Elabora | Jordy (GP) |
 | Revisa | Cada integrante (sus tareas y estimaciones, hasta el D3); Ricardo (sección 9) |
 | Aprueba | Ricardo (CL) |
 | Estado | Borrador |
-| Fecha | 2026-11-30 |
+| Fecha | 2026-12-04 |
 | Base en la guía | Tabla 7 (GP: tareas, estimaciones, calendario, recursos, riesgos, control de versiones) |
 
 **Historial de versiones**
@@ -41,7 +41,8 @@ Matriz – Sangolquí
 | --- | --- | --- | --- |
 | 0.1 | 2026-11-28 | Jordy | Creación: secciones del GP (2, 6, 7, 8, 13, 14) y tareas del GP |
 | 0.2 | 2026-11-30 | Jordy | Calendario con fechas reales, tareas y estimaciones de los cuatro integrantes (acuerdo 8 del E00), dependencias y trabajo en paralelo |
-| 0.3 | [PENDIENTE] | Equipo | Ajustes de estimaciones por cada integrante; sección 9 de Ricardo |
+| 0.3 | 2026-12-04 | Jordy | Estimaciones de Andrés (PR #8, 2026-12-03); E01 1.0 en §1; decisión del GP sobre la carga de Andrés (AC-01); totales recalculados (§5, §5.5, §7); estado de los hitos en el RA-01 (§6.2) |
+| 0.4 | [PENDIENTE] | Equipo | Ajustes de estimaciones de Ricardo y Julio; horas de Andrés tras el recorte; sección 9 de Ricardo |
 | 1.0 | [PENDIENTE] | Jordy | Aprobado por el CL (simulado) |
 
 ---
@@ -65,7 +66,9 @@ Matriz – Sangolquí
 15. Firmas
 
 ## 1. Descripción del producto y alcance
-Ver E01 Enunciado del trabajo [revisado], versión [PENDIENTE: versión aprobada del E01].
+Ver E01 Enunciado del trabajo [revisado], versión 1.0, aprobada en el PR #2 (fusionado el 2026-12-04). La
+organización cliente y de ejemplo es SoftAndes S.A.S. (ficticia, 4 personas, Perfil Básico) y el ciclo de vida es
+ágil incremental, con entregas por PR y revisión por hitos (E00, acuerdos 10 y 11).
 
 Se elige el Perfil Básico de ISO/IEC 29110 por las características del equipo. Es una entidad muy pequeña de 4
 integrantes, con un solo proyecto durante el período y un producto que no es crítico para la seguridad. El perfil
@@ -114,7 +117,7 @@ El plazo es de **dos semanas** (portada de la guía). El GP definió el calendar
 | Días hábiles | 10: del D1 (lunes 2026-11-30) al D10 (viernes 2026-12-11). Sábado y domingo quedan como reserva |
 | Dedicación acordada | De 2 a 4 h por día hábil por integrante. Se planifica con el valor medio: **3 h/día = 30 h por persona** |
 | Capacidad del equipo | 4 integrantes × 30 h = **120 horas-persona** (80 h con el mínimo de 2 h/día; 160 h con el máximo de 4 h/día) |
-| Carga planificada | **102,5 h = 85 % de la capacidad**. El 15 % restante queda para defectos y cambios (sección 7) |
+| Carga planificada | **119,5 h = 99,6 % de la capacidad**: 102,5 h de la v0.2 más 17 h de las estimaciones de Andrés (§5.3). Baja cuando Andrés registre sus horas tras el recorte de AC-01 (sección 7) |
 | Esfuerzo por ficha de norma | 2 h por norma de pago (ficha oficial de ISO y su vista previa); hasta 5 h para 29110-5-1-2, que lleva todas las tareas de GP e IS (Tabla 7) |
 
 Cada integrante revisa sus filas y, si su estimación cambia, la corrige por PR antes del D3. Las horas reales se
@@ -183,6 +186,11 @@ y 4,3 h por día hábil, por encima del máximo acordado de 4 h por día (40 h).
 sección 8 (R6). Orden de recorte propuesto por el autor: dejar los E2E en un solo flujo (T-A13), redactar la sección de
 pruebas del informe a partir del E15 (T-A14) y revisar solo los PR que bloquean a otros (T-A15).
 
+**Decisión del GP (2026-12-04).** Se aplica el recorte propuesto por el autor en el PR #8, que se presentó a todo el
+equipo: T-A13 con un solo flujo E2E, T-A14 redactada a partir del E15 y T-A15 limitada a los PR que bloquean a
+otros. Horas de Andrés tras el recorte: [PENDIENTE: Andrés]. Se registra como AC-01 en E11 y se verifica en el
+RA-02 (D6).
+
 ### 5.4 Jordy · GP (29 h)
 
 | ID | Tarea | Estimación (h) | Inicio | Fin | Producto | Depende de |
@@ -217,12 +225,12 @@ M6). Si sobra tiempo después de H3, se agrega con una solicitud de cambio.
 | Julio | 23 | 77 % | 2,3 |
 | Andrés | 43 | 143 % | 4,3 |
 | Jordy | 29 | 97 % | 2,9 |
-| **Equipo** | **102,5** | **85 %** | — |
+| **Equipo** | **119,5** | **99,6 %** | — |
 
-La carga del GP era la más alta. Con las estimaciones revisadas de Andrés (§5.3) la de Andrés pasa a serlo. La fila del
-equipo y los totales de la base de cálculo (§5) y de los recursos (§7) se recalculan cuando los cuatro cierren sus
-estimaciones; con las cifras de Andrés de este cambio y las demás sin modificar, el equipo sumaría 119,5 h. Si en el RA-01
-(D3) la carga supera lo planificado, se aplica la acción de la sección 8 (R6).
+La carga del GP era la más alta. Con las estimaciones revisadas de Andrés (§5.3) la de Andrés pasa a serlo. Con esas
+cifras y las demás sin modificar, el equipo suma 119,5 h (99,6 % de la capacidad). La carga de Andrés supera el máximo
+acordado, por lo que se aplica la acción de la sección 8 (R6) como AC-01. La fila del equipo y los totales de §5 y §7 se
+recalculan cuando Andrés registre sus horas tras el recorte.
 
 ## 6. Calendario e hitos
 
@@ -259,7 +267,10 @@ Las fichas de normas se trabajan en paralelo con el diseño, porque solo depende
 | D9 | jue 10-dic | RA-03; instalación en otro equipo | E10, E03 |
 | D10 | vie 11-dic | Cierre, aceptación y segundo respaldo | E20, E13 |
 
-Fecha de entrega en Moodle: [PENDIENTE: AAAA-MM-DD]. Si es distinta del D10, el GP corre el calendario y lo
+El RA-01 se emitió el D5 (2026-12-04), dos días después de lo planificado. El estado real de los hitos y de las
+tareas está en `reportes-avance/RA-01.md`, y las acciones que derivan de él en E11 (AC-01 a AC-03).
+
+Fecha de entrega en Moodle: [PENDIENTE: AAAA-MM-DD; no publicada al 2026-12-04]. Si es distinta del D10, el GP corre el calendario y lo
 registra como cambio del plan.
 
 ### 6.3 Trabajo en paralelo y dependencias
@@ -297,8 +308,9 @@ académico no hay presupuesto monetario: todas las herramientas son gratuitas o 
 | Tiempo | 2 semanas: D1 (2026-11-30) a D10 (2026-12-11); reunión diaria de 15 min y seguimiento en D3, D6 y D9 |
 
 La capacidad del equipo se calcula con la fórmula *integrantes × semanas × horas por semana*. Con 2 semanas, la
-capacidad es 4 × 2 × 15 = 120 horas-persona. El total estimado (102,5 h, sección 5.5) es el 85 % de esa capacidad.
-Así quedan 17,5 h de margen para corregir defectos y atender cambios.
+capacidad es 4 × 2 × 15 = 120 horas-persona. El total estimado (119,5 h, sección 5.5) es el 99,6 % de esa capacidad,
+así que el margen para corregir defectos y atender cambios queda en 0,5 h. El recorte de AC-01 lo recupera en parte;
+el margen definitivo se calcula cuando Andrés registre sus horas.
 
 ## 8. Riesgos
 
@@ -325,6 +337,20 @@ acción correctiva en E11.
 - Ramas: `main` (entregable, protegida), `develop` (integración), `feature/*`, `change/SC-NN-*`, `docs/*`.
 - Todo cambio entra por PR con 1 revisión y CI en verde. Convención de commits en CONTRIBUTING.md.
 - Versiones: tags `v0.x` por hito, `v1.0` en la entrega.
+
+**Aporte Ricardo (LT), 2026-12-05, pendiente de revisión del GP:**
+
+- Crear cada rama desde origin/develop actualizado; un PR por tarea, con autor, requisitos, evidencia y revisor.
+- Antes de integrar, actualizar la rama con develop y resolver conflictos conservando aportes de todos;
+  revisar especialmente D02, E08 y casos, que tienen cambios concurrentes. No copiar una plantilla sobre
+  una versión aprobada. Repetir comprobaciones afectadas por la resolución.
+- Exigir revisión de otra persona y comprobaciones disponibles. Si CI aún no existe, registrar comandos
+  y resultados manuales en el PR; no afirmar CI verde. Andrés configura el workflow según su tarea.
+- La protección de ramas se verificará en GitHub: esta sección define política, no acredita una configuración.
+- Etiquetar únicamente versiones verificadas tras el hito. No emitir v1.0 por calendario sin aceptación.
+- Respaldos: Ricardo ejecuta tag/archivo y Jordy registra ubicación, fecha y restauración en E13.
+  No se declara respaldo ejecutado sin evidencia. Mantener secretos y evidencias privadas fuera de Git.
+
 
 ## 10. Respaldo del repositorio
 Respaldo semanal (tag + zip del repositorio en almacenamiento externo). Registro en `respaldos.md` (E13).
