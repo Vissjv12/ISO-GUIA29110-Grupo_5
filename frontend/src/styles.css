@@ -9,6 +9,14 @@
   --papel: #fff;
 }
 
+.admin-modulo, .admin-nav { max-width: 1100px; margin: 1rem auto; padding: 1rem; }
+.admin-form { display: grid; gap: .8rem; max-width: 760px; margin-bottom: 1.5rem; }
+.admin-modulo fieldset { margin: 1rem 0; border: 1px solid #a8bcd4; padding: 1rem; min-width: 0; }
+.admin-modulo textarea { width: 100%; font: .9rem/1.5 monospace; resize: vertical; }
+.admin-usuario { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .7rem 0; }
+.admin-usuario span { flex: 1 1 280px; overflow-wrap: anywhere; }
+.admin-nav { display: flex; gap: .5rem; }
+
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 280px; }
 button, input, select { font: inherit; }
