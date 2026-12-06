@@ -28,6 +28,14 @@
 ## 6. Ejecución de pruebas
 ## 7. Despliegue
 ## 8. Mantenimiento
+### Cuentas de usuario (M7)
+
+`backend/app/api/usuarios.py` usa los modelos existentes, sin migración de tablas. Solo admin accede;
+DELETE deshabilita sin borrar Usuario. En PUT, omitir password o enviar null conserva el hash actual.
+Use una BD de desarrollo separada y ADMIN_CORREO/ADMIN_PASSWORD para probar. Ejecute
+`python -m pytest tests/test_admin_usuarios.py` desde backend. El modo mock no administra cuentas;
+la instalación y variables están documentadas en `backend/README.md`.
+
 - Registrar una nueva familia de normas
 - Respaldos
 - Actualizar enlaces oficiales

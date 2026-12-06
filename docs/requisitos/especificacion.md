@@ -89,3 +89,6 @@ Aplicación web, 3 capas, contenido en BD/JSON, solo enlaces a documentos oficia
 - [ ] Cada requisito es verificable y tiene criterio de aceptación
 - [ ] Sin ambigüedades ni contradicciones
 - [ ] Cada requisito tiene fila en la matriz de trazabilidad
+
+
+**Avance RF-15 (Ricardo, 2026-12-06).** Implementé gestión de cuentas y pantalla de alta de familias e importación de fichas. Mantengo pendiente el resto del CRUD de contenido; el criterio completo no se marca cumplido por esta entrega. Evidencia en docs/pruebas/resultados/2026-12-06-m7.md.
