@@ -40,7 +40,7 @@ versión publicada debe conectarse al backend.
 ## M6: botón del reporte PDF
 
 `src/modules/reportes/BotonReporte.jsx` descarga el PDF de `GET /evaluaciones/{id}/reporte` con el token de la sesión.
-Para usarlo en el tablero de M5:
+Está en el detalle de la norma del tablero, junto a «Abrir lista de verificación» (`src/modules/tablero/Tablero.jsx`):
 
 ```jsx
 import { BotonReporte } from "../reportes/BotonReporte.jsx";
