@@ -48,13 +48,13 @@ Criterios generales de aceptación de E01 §7. Informe de pruebas de referencia:
 
 | # | Criterio (E01 §7) | Evidencia | Estado previo al 2026-12-06 | Resultado (CL) | Observación (CL) |
 | --- | --- | --- | --- | --- | --- |
-| A-01 | M1–M5 integrados: biblioteca y fichas, fuente oficial, registrar organización, responder C/P/NC/NA con evidencias y consultar porcentajes, estados y brechas | Demostración; CP-EVAL, CP-M5 | M1–M3 comprobados contra la API real; M4 y M5 sin implementar | | |
+| A-01 | M1–M5 integrados: biblioteca y fichas, fuente oficial, registrar organización, responder C/P/NC/NA con evidencias y consultar porcentajes, estados y brechas | Demostración; CP-EVAL, CP-M5 | M1–M5 integrados; flujo completo comprobado por la API con los tres roles (2026-12-06) | | |
 | A-02 | Las 14 partes de la Tabla 6 con ficha completa, fuentes y enlace con tipo de acceso verificado; al menos 5 ítems por parte; 29110-5-1-2 cubre todas las tareas GP e IS | `contenido/normas/`; validación del esquema en CI | 8 de 14 fichas | | |
-| A-03 | El cálculo respeta la fórmula de §4.5 y asigna los cinco estados de la Tabla 4 sin acción manual; los casos límite siguen el ADR 0002 | CP-CALC-01 a 21; CP-BASE-16 y 17 | Motor y resumen aprobados en Pytest; falta verlo en el tablero | | |
-| A-04 | Indicadores y gráficos de avance por norma y organización | CP-M5-06, CP-M5-11 | Tablero sin implementar | | |
-| A-05 | Las evaluaciones se conservan tras cerrar y abrir; ficha y lista cargan en menos de 2 s; marcar un ítem desde la ficha requiere como máximo dos clics | CP-EVAL-12, CP-RNF-04, CP-M4-01 | Sin ejecutar: dependen de M4 | | |
+| A-03 | El cálculo respeta la fórmula de §4.5 y asigna los cinco estados de la Tabla 4 sin acción manual; los casos límite siguen el ADR 0002 | CP-CALC-01 a 21; CP-BASE-16 y 17 | Aprobados en Pytest y visibles en el tablero (capturas de CP-M5-11) | | |
+| A-04 | Indicadores y gráficos de avance por norma y organización | CP-M5-06, CP-M5-11 | Tablero con gráficos por norma y organización (PR #39) | | |
+| A-05 | Las evaluaciones se conservan tras cerrar y abrir; ficha y lista cargan en menos de 2 s; marcar un ítem desde la ficha requiere como máximo dos clics | CP-EVAL-12, CP-RNF-04, CP-M4-01 | Persistencia aprobada en Pytest (CP-EVAL-12); tiempos y clics sin medir | | |
 | A-06 | Acceso con contraseña almacenada como hash; permisos de administrador, evaluador y consultor comprobados en el backend | CP-BASE-08 a 11; CP-SEG-02 a 05 | Aprobados en Pytest (CP-SEG en el PR #38) | | |
-| A-07 | M6 genera el reporte | CP-M6-01 a 07 | Servicio, ruta y botón aprobados; falta colocar el botón en el tablero | | |
+| A-07 | M6 genera el reporte | CP-M6-01 a 07 | Servicio, ruta y botón aprobados; botón en el tablero en el PR de M6 | | |
 | A-08 | M7 administra contenido y usuarios por rol | CP-BASE-11 a 15; CP-SEG-02 a 05 | Familias, importación y usuarios aprobados; falta editar y eliminar familias y contenido | | |
 | A-09 | Alta de otra familia (por ejemplo, ISO/IEC 25010) y su consulta sin modificar código, con datos de prueba identificados | CP-BASE-12, CP-BASE-19; CP-FAM-01 | Aprobado en Pytest; comprobado en la interfaz por Julio (revisión del PR #38) | | |
 | A-10 | Instalación en otro equipo siguiendo el manual técnico, con usuario de prueba (RNF-06) | Manual técnico; caso de instalación | Sin ejecutar; manual en plantilla | | |

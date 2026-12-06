@@ -4,7 +4,8 @@ Entregable 4 de la Tabla 9 («enunciado, plan, actas, solicitudes de cambio, inf
 aceptación»). Se entrega `docs/` exportada a PDF. Este índice relaciona cada ítem de la Tabla 7 con su archivo
 y registra qué tan lista está cada evidencia.
 
-**Actualizado:** 2026-12-06 por Jordy (GP), con la rama `develop` (commit `cb2f83c`) y los PR en revisión.
+**Actualizado:** 2026-12-06 por Jordy (GP), con la rama `develop` (commit `e2292db`, M1 a M5 y M7 integrados) y los PR
+en revisión.
 Las rutas son relativas a `docs/`.
 
 **Estados:** *Lista* = completa y aprobada o aceptada · *Borrador* = con contenido, falta revisión o
@@ -29,8 +30,8 @@ aprobación · *Plantilla* = solo el formato, sin contenido · *Falta* = el arch
 | Revisión del plan al iniciar la implementación | Acta de reunión | gestion/actas/*-revision-plan-is.md | Falta | Acta de la revisión del plan antes de construir [PENDIENTE: confirmar si se trató en la reunión en clase del 2026-12-03] | Jordy |
 | Especificación verificada y validada | Especificación; verificación; validación | requisitos/especificacion.md; requisitos/verificacion-e05.md; requisitos/validacion.md | Borrador (E05 v0.3 y registro de verificación en el PR de M6; E06 v0.2) | Dictamen de Andrés y sesión de validación con el CL | Andrés; Julio y Ricardo |
 | Arquitectura y diseño detallado trazables | Diseño; contrato; matriz | diseno/arquitectura.md, diseno/modelo-er.md, api/openapi.yaml, pruebas/trazabilidad.md | Borrador (v0.2) | Aprobación del LT; exportar los diagramas como figuras | Ricardo |
-| Componentes con pruebas unitarias | Código; resultados | `backend/`, `frontend/`; pruebas/resultados/ | Borrador (62 pruebas aprobadas en `develop`) | Resultados de M4, M5 y M7 al integrarse | Cada dueño |
-| Pruebas de integración documentadas | Plan, casos, informe de pruebas | pruebas/plan-pruebas.md, pruebas/casos.md, pruebas/informe-pruebas.md | Borrador (E09a y E09b); el informe E15 es Plantilla | Ejecutar CP-EVAL y CP-M5 y redactar el E15 | Andrés |
+| Componentes con pruebas unitarias | Código; resultados | `backend/`, `frontend/`; pruebas/resultados/ | Borrador (156 pruebas aprobadas en `develop`; 160 con el PR de M6) | Prueba manual final del sistema integrado | Cada dueño |
+| Pruebas de integración documentadas | Plan, casos, informe de pruebas | pruebas/plan-pruebas.md, pruebas/casos.md, pruebas/informe-pruebas.md | Borrador (E09a y E09b, con CP-EVAL y CP-M5 automatizados); el informe E15 es Plantilla | Redactar el E15 con los resultados de Pytest y de la prueba manual | Andrés |
 | Configuración entregada con guías | Configuración; manuales | entrega/configuracion-software.md; manuales/manual-usuario.md, manual-tecnico.md | Plantilla (el PR #38 agrega la parte de M7 a los manuales) | Versión entregada, instalación probada en otro equipo (RNF-06) y manuales completos | Ricardo y Jordy |
 
 ## 3. Otros entregables que se adjuntan
@@ -41,7 +42,7 @@ aprobación · *Plantilla* = solo el formato, sin contenido · *Falta* = el arch
 | Declaración de uso de IA | informe/declaracion-ia.md | Al día |
 | Fichas de las normas | fuentes/ y `contenido/normas/` | 8 de 14 |
 | Decisiones de arquitectura | adr/ | ADR 0001 a 0003 |
-| Reporte de evaluación de la organización de ejemplo (E19) | [PENDIENTE: generarlo con M6 cuando M4 y M5 estén integrados] | Falta |
+| Reporte de evaluación de la organización de ejemplo (E19) | [PENDIENTE: evaluar SoftAndes S.A.S. en el sistema y generar el PDF con M6; M4 y M5 ya están integrados] | Falta |
 | Presentación | presentacion/ | Plantilla |
 
 ## 4. Faltantes que más pesan
@@ -49,7 +50,8 @@ aprobación · *Plantilla* = solo el formato, sin contenido · *Falta* = el arch
 1. **Especificación verificada y validada** (IS): la verificación de Andrés destraba la validación del CL (E06).
 2. **SC-01 y SC-02** (GP): la Tabla 7 pide solicitudes de cambio evaluadas y con estado.
 3. **Acta de revisión del plan de IS** y **registro de respaldos** (GP/IS): son cortos, pero hoy no existen.
-4. **Informe de pruebas (E15)** y **reporte de la organización de ejemplo (E19)**: dependen de M4 y M5.
+4. **Informe de pruebas (E15)** y **reporte de la organización de ejemplo (E19)**: M4 y M5 ya están integrados, así que
+   ya se pueden hacer.
 5. **Acta de aceptación firmada** (GP): va al final.
 
 ## 5. Cómo se arma la entrega
