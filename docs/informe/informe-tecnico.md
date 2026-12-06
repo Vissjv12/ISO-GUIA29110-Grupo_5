@@ -25,7 +25,7 @@ Matriz – Sangolquí
 | Campo | Valor |
 | --- | --- |
 | ID | D01 (entregable 3 de la Tabla 9) |
-| Versión | 0.1 |
+| Versión | 0.2 |
 | Elabora | Jordy (GP), a partir de los productos de trabajo de cada integrante |
 | Revisa | Cada autor revisa su sección: Julio (§2, §3), Ricardo (§4, §5, §6), Andrés (§7) |
 | Aprueba | Equipo |
@@ -38,6 +38,7 @@ Matriz – Sangolquí
 | Versión | Fecha | Autor | Cambio |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-06 | Jordy (GP) | Primera versión consolidada, con el estado del sistema al 2026-12-06 (`develop`, commit `cb2f83c`) |
+| 0.2 | 2026-12-06 | Jordy (GP) | Gestión de usuarios y pantalla de M7 (PR #38), botón de descarga de M6, criterios propuestos de RF-05 a RF-14, registro de verificación de E05 y AC-04 |
 
 ---
 
@@ -53,8 +54,9 @@ una empresa ficticia de 4 personas con perfil objetivo Básico (E01 §1).
 
 **Repositorio:** https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5
 
-**Versión descrita en este informe:** rama `develop`, commit `cb2f83c` (2026-12-06).
-[PENDIENTE: reemplazar por la versión de entrega y su enlace al commit].
+**Versión descrita en este informe:** rama `develop`, commit `cb2f83c` (2026-12-06), más dos PR en revisión que se
+señalan en cada sección: el PR #38 (gestión de usuarios y pantalla de M7, Ricardo) y el PR del botón de descarga
+de M6 (Jordy). [PENDIENTE: reemplazar por la versión de entrega y su enlace al commit].
 
 **Roles del Perfil Básico en el equipo**
 
@@ -98,7 +100,7 @@ evidencia está en la carpeta `docs/` del repositorio. La sección 9 de este inf
 
 ## 3. Requisitos
 
-**Analista:** Julio Blacio (AN) · **Documento fuente:** E05, `docs/requisitos/especificacion.md` (v0.2)
+**Analista:** Julio Blacio (AN) · **Documento fuente:** E05, `docs/requisitos/especificacion.md` (v0.3)
 
 **Verificación:** Andrés Cedeño (QA) · **Validación:** Ricardo Lainez (CL simulado), E06
 
@@ -169,8 +171,8 @@ los completa y el CL los aprobó el 2026-12-05:
 | Actividad | Responsable | Estado al 2026-12-06 | Evidencia |
 | --- | --- | --- | --- |
 | Criterios de aceptación de RF-01 a RF-04, RF-13, RF-15, RF-16 y RNF | Julio, Jordy, Ricardo | Redactados | E05 §3 y §4 |
-| Criterios de RF-05 a RF-12 y RF-14 | Andrés | [PENDIENTE: redactar en E05; hoy existen como casos de prueba CP-EVAL y CP-M5] | E09b |
-| Verificación documental de E05 | Andrés (QA) | [PENDIENTE] | E05 §7 |
+| Criterios de RF-05 a RF-12 y RF-14 | Andrés | Propuestos por Jordy (GP) a partir de los casos CP-EVAL, CP-M5 y CP-CALC de Andrés; [PENDIENTE: confirmación de Andrés] | E05 v0.3 §3; E09b |
+| Verificación documental de E05 | Andrés (QA) | Registro preparado con la lista por requisito y 7 hallazgos; [PENDIENTE: dictamen de Andrés] | `docs/requisitos/verificacion-e05.md`; E05 §7 |
 | Validación con el cliente | Ricardo (CL) | [PENDIENTE: sesión propuesta para el 2026-12-07] | E06 |
 
 ## 4. Arquitectura
@@ -199,13 +201,13 @@ calcula el cumplimiento; el cálculo vive solo en el servicio `cumplimiento.py`,
 
 | Módulo | Frontend | Backend | Responsable | Requisitos | Estado al 2026-12-06 |
 | --- | --- | --- | --- | --- | --- |
-| M1 Biblioteca | `modules/biblioteca/Biblioteca.jsx` | `api/biblioteca.py`, `repositories/contenido.py` | Julio | RF-01, RF-03, RF-16 | Implementado; conexión a la API real por configurar |
+| M1 Biblioteca | `modules/biblioteca/Biblioteca.jsx` | `api/biblioteca.py`, `repositories/contenido.py` | Julio | RF-01, RF-03, RF-16 | Implementado; comprobado contra la API real el 2026-12-06 (revisión del PR #38) |
 | M2 Ficha | `modules/ficha/Ficha.jsx` | `api/biblioteca.py` | Julio | RF-02 | Implementado |
 | M3 Acceso al documento | `modules/ficha/Ficha.jsx` | Datos de la ficha (enlace y tipo de acceso) | Julio | RF-04 | Implementado |
 | M4 Lista de verificación | [PENDIENTE] | `api/evaluaciones.py` [PENDIENTE] | Andrés | RF-05 a RF-08 | En construcción |
 | M5 Tablero | [PENDIENTE] | `services/cumplimiento.py`, `services/resumen.py` | Andrés | RF-09 a RF-12, RF-14 | Cálculo y resumen implementados; rutas y pantalla en construcción |
-| M6 Reportes | [PENDIENTE: botón de descarga] | `services/reportes.py`, `api/reportes.py` | Jordy | RF-13 | Servicio y ruta implementados |
-| M7 Administración | [PENDIENTE] | `api/admin.py`, `services/importacion.py`, `auth/` | Ricardo | RF-15, RF-16 | Crear familia, importar normas y control por rol implementados; resto del CRUD en construcción |
+| M6 Reportes | `modules/reportes/BotonReporte.jsx`, `descarga.mjs` | `services/reportes.py`, `api/reportes.py` | Jordy | RF-13 | Servicio, ruta y botón implementados (botón en PR); falta colocar el botón en el tablero de M5 |
+| M7 Administración | `modules/admin/Admin.jsx` (PR #38) | `api/admin.py`, `api/usuarios.py` (PR #38), `services/importacion.py`, `auth/` | Ricardo | RF-15, RF-16 | Crear familia, importar normas, control por rol y gestión de usuarios con su pantalla (PR #38); falta editar y eliminar familias y contenido |
 
 ### 4.3 Contrato de la API
 
@@ -224,6 +226,7 @@ el backend. La documentación interactiva queda disponible en `http://localhost:
 | `/evaluaciones/{id}/resumen`, `/organizaciones/{id}/resumen` | GET | Porcentaje, estado, conteos y brechas (M5) | Cualquier sesión |
 | `/evaluaciones/{id}/reporte` | GET | Reporte PDF de la evaluación (M6) | Cualquier sesión |
 | `/admin/familias`, `/admin/familias/{id}/normas/importar` | POST | Registrar familias e importar normas (M7) | Administrador |
+| `/admin/usuarios`, `/admin/usuarios/{id}` | GET, POST, PUT, DELETE | Listar, crear, editar y deshabilitar usuarios; DELETE deshabilita sin borrar (M7, PR #38) | Administrador |
 
 Todos los errores tienen la misma forma, `{"detail": "texto"}`, sin datos internos ni SQL. La respuesta 422 de
 validación de FastAPI se normaliza a ese formato.
@@ -242,6 +245,8 @@ validación de FastAPI se normaliza a ese formato.
   (480 minutos por defecto).
 - El rol se comprueba en el backend en cada ruta. Ocultar un botón en la interfaz no basta para proteger una
   operación.
+- Un usuario se deshabilita en lugar de borrarse, para conservar la autoría de sus evaluaciones; su sesión deja de
+  ser válida en ese momento. Un administrador no puede quitarse su propio acceso (PR #38, CP-SEG-02 a CP-SEG-05).
 
 ### 4.5 Extensibilidad
 
@@ -345,8 +350,8 @@ una restricción del proyecto:
 **Alternativas descartadas.** WeasyPrint para el PDF, porque en Windows requiere bibliotecas nativas difíciles de
 instalar (ADR 0003). Un servidor de base de datos como PostgreSQL, porque agrega un servicio que instalar sin
 aportar a un sistema con pocos usuarios simultáneos. Las pruebas de extremo a extremo con Playwright, previstas en
-el ADR 0001 y en la tarea T-A13 del E02, quedan fuera por decisión del GP del 2026-12-06 [PENDIENTE: registrarla
-como acción correctiva]; los recorridos completos se comprueban por la API con `TestClient` y manualmente en la
+el ADR 0001 y en la tarea T-A13 del E02, quedan fuera por decisión del GP del 2026-12-06, registrada como acción
+correctiva AC-04; los recorridos completos se comprueban por la API con `TestClient` y manualmente en la
 demostración.
 
 ## 7. Pruebas
@@ -361,8 +366,9 @@ demostración.
 | Unitaria | Fórmula, estados, valores límite, truncado y agregación del cálculo | Pytest | CP-CALC-01 a CP-CALC-21 |
 | Unitaria | Generación del PDF de M6 | Pytest y pypdf | CP-M6-01, 02, 04 y 05 |
 | Integración | API con base de datos temporal: carga de contenido, biblioteca, login, roles, importación, resumen y reporte | Pytest con `TestClient` | CP-BASE-01 a CP-BASE-19, CP-M6-03 |
+| Integración | Gestión de usuarios de M7: permisos, ciclo de la cuenta y protección del propio acceso | Pytest con `TestClient` | CP-SEG-02 a CP-SEG-05 (PR #38) |
 | Integración | Evaluaciones, respuestas, evidencias y tablero | Pytest con `TestClient` | CP-EVAL, CP-M5 [PENDIENTE: automatizar con M4 y M5] |
-| Interfaz | Cliente de la API y datos de la biblioteca | `node --test` | Pruebas de `frontend/src/mocks/` |
+| Interfaz | Cliente de la API, datos de la biblioteca y descarga del reporte | `node --test` | Pruebas de `frontend/src/mocks/`; CP-M6-06 y CP-M6-07 |
 | Contenido | Cada ficha cumple el esquema v1.0 y tiene al menos 5 ítems | `scripts/fichas/ficha_md_a_json.py --validar` | CP-CONT-01 |
 | No funcional | Clics hasta marcar un ítem, tiempo de carga y accesibilidad | Conteo manual y herramientas del navegador | CP-M4-01, CP-RNF-04, CP-M1-03 |
 | Aceptación | Recorrido de los requisitos con el CL | Criterios de E01 §7 | Acta de aceptación (E20) |
@@ -385,6 +391,17 @@ de datos anteriores. La matriz de trazabilidad relaciona cada requisito con su d
 | Frontend | `frontend/src/mocks/biblioteca.test.mjs` | 5 | 5 | 0 |
 | **Total** | | **62** | **62** | **0** |
 
+Pruebas de los PR en revisión, ejecutadas el mismo día sobre su rama:
+
+| Conjunto | Archivo | Pruebas | Aprobadas | Fallidas |
+| --- | --- | --- | --- | --- |
+| Gestión de usuarios (PR #38) | `backend/tests/test_admin_usuarios.py` | 6 | 6 | 0 |
+| Descarga del reporte (PR de M6) | `frontend/src/modules/reportes/descarga.test.mjs` | 4 | 4 | 0 |
+| **Total al integrar ambos PR** | | **72** | **72** | **0** |
+
+La descarga del PR de M6 también se comprobó contra el backend local con una evaluación de ejemplo: se obtuvo
+`reporte-29110-5-4-2026-12-06.pdf`, y una evaluación inexistente y una sesión inválida mostraron su mensaje.
+
 Además, el conversor de fichas validó las 8 normas cargadas hasta la fecha contra el esquema v1.0.
 [PENDIENTE: 14 normas, cuando se integren 29110-5-1-1, 5-1-2, 5-1-3, 5-1-4, 5-6-1 y 5-6-2].
 
@@ -395,14 +412,14 @@ Además, el conversor de fichas validó las 8 normas cargadas hasta la fecha con
 
 | Requisito | Casos | Estado al 2026-12-06 |
 | --- | --- | --- |
-| RF-01 a RF-04 | CP-M1-01 a 03, CP-M2-01, CP-M3-01, CP-BASE-03, CP-BASE-04 | API aprobada en Pytest; interfaz comprobada manualmente en Chrome |
+| RF-01 a RF-04 | CP-M1-01 a 03, CP-M2-01, CP-M3-01, CP-BASE-03, CP-BASE-04 | API aprobada en Pytest; interfaz comprobada manualmente en Chrome y contra la API real (2026-12-06) |
 | RF-05 a RF-08 | CP-EVAL-01 a CP-EVAL-14 | [PENDIENTE: casos escritos; falta implementar M4] |
 | RF-09 y RF-10 | CP-CALC-01 a 21, CP-BASE-16, CP-BASE-17 | Aprobados en Pytest |
 | RF-11, RF-12 y RF-14 | CP-M5-01 a CP-M5-13 | [PENDIENTE: el resumen y las brechas están aprobados en CP-BASE-16; falta la pantalla del tablero] |
-| RF-13 | CP-M6-01 a CP-M6-05 | Aprobados en Pytest |
-| RF-15 | CP-BASE-11 a CP-BASE-15 | Parcial: familias e importación aprobadas; falta el resto del CRUD |
+| RF-13 | CP-M6-01 a CP-M6-07 | CP-M6-01 a 05 aprobados en Pytest; CP-M6-06 y 07 aprobados en `node --test` (PR de M6) |
+| RF-15 | CP-BASE-11 a CP-BASE-15, CP-SEG-02 a CP-SEG-05 | Parcial: familias, importación y usuarios aprobados (usuarios en el PR #38); falta editar y eliminar familias y contenido |
 | RF-16 | CP-BASE-02, 05, 12 y 19 | Parcial: API aprobada; falta el selector en la interfaz |
-| RNF-03 | CP-BASE-08 a CP-BASE-11 | Aprobados en Pytest |
+| RNF-03 | CP-BASE-08 a CP-BASE-11, CP-SEG-02 a CP-SEG-05 | Aprobados en Pytest |
 | RNF-01, RNF-02, RNF-04, RNF-06, RNF-07 | CP-M4-01, CP-EVAL-12, CP-RNF-04, CP-M1-03 | [PENDIENTE: medir con el sistema integrado] |
 
 ### 7.4 Defectos
@@ -419,10 +436,10 @@ Además, el conversor de fichas validó las 8 normas cargadas hasta la fecha con
 
 | Módulo | Estado | Pendiente | Responsable |
 | --- | --- | --- | --- |
-| M1, M2, M3 | Interfaz y API implementadas | Conectar la interfaz a la API real y agregar el selector de familia | Julio |
+| M1, M2, M3 | Interfaz y API implementadas y comprobadas juntas | Selector de familia en la interfaz; repetir la prueba del catálogo con las 14 normas | Julio |
 | M4, M5 | Cálculo y resumen implementados | Rutas de evaluaciones y pantallas de la lista y el tablero | Andrés |
-| M6 | Servicio y ruta implementados | Botón de descarga en el tablero | Jordy |
-| M7 | Familias, importación y roles implementados | Editar y eliminar contenido, gestión de usuarios | Ricardo |
+| M6 | Servicio, ruta y botón implementados | Integrar el PR del botón y colocarlo en el tablero de M5 | Jordy |
+| M7 | Familias, importación, roles y gestión de usuarios implementados (usuarios en el PR #38) | Integrar el PR #38; editar y eliminar familias y contenido | Ricardo |
 | Contenido | 8 de 14 normas cargadas | Fichas de 29110-5-1-1 a 5-1-4 y 5-6-1/5-6-2 | Andrés y Ricardo |
 | Despliegue | Ejecución local documentada | URL pública y usuario de prueba para el docente | Ricardo y Jordy |
 
@@ -435,12 +452,12 @@ Las evidencias completas están en la carpeta de evidencias (entregable 4); esta
 | --- | --- | --- | --- |
 | GP.1 Planificación | Enunciado del trabajo [revisado] (E01), plan del proyecto (E02), acta de arranque (E00) | `docs/gestion/` | E01 v1.0 aceptado por el CL; E02 v0.3 |
 | GP.2 Ejecución del plan | Reportes de avance, actas, respaldo del repositorio | `docs/gestion/reportes-avance/`, `docs/gestion/actas/`, `docs/gestion/respaldos.md` | RA-01 registrado |
-| GP.3 Evaluación y control | Acciones correctivas (E11) y solicitudes de cambio | `docs/gestion/acciones-correctivas.md`, `docs/gestion/cambios/` | AC-01 a AC-03; [PENDIENTE: SC-01 y SC-02] |
+| GP.3 Evaluación y control | Acciones correctivas (E11) y solicitudes de cambio | `docs/gestion/acciones-correctivas.md`, `docs/gestion/cambios/` | AC-01 a AC-04; [PENDIENTE: SC-01 y SC-02] |
 | GP.4 Cierre | Acta de aceptación (E20) | `docs/gestion/acta-aceptacion.md` | [PENDIENTE: al cierre] |
 | IS.1 Inicio | Revisión del plan por el equipo | Acta de arranque (E00) | E00 v0.3 |
-| IS.2 Requisitos | Especificación (E05) y validación (E06) | `docs/requisitos/` | [PENDIENTE: verificación y validación] |
+| IS.2 Requisitos | Especificación (E05) y validación (E06) | `docs/requisitos/` | Criterios completos en E05 v0.3 (RF-05 a RF-14 propuestos); [PENDIENTE: verificación y validación] |
 | IS.3 Diseño | Arquitectura (E07a), modelo de datos (E07b), contrato API, trazabilidad (E08) | `docs/diseno/`, `docs/api/`, `docs/pruebas/trazabilidad.md` | v0.2 |
-| IS.4 Construcción | Código con pruebas unitarias | `backend/`, `frontend/` | En curso; 62 pruebas aprobadas |
+| IS.4 Construcción | Código con pruebas unitarias | `backend/`, `frontend/` | En curso; 62 pruebas aprobadas en `develop` y 72 al integrar los dos PR en revisión |
 | IS.5 Integración y pruebas | Plan, casos e informe de pruebas (E09a, E09b, E15) | `docs/pruebas/` | En curso |
 | IS.6 Entrega | Configuración de software, manuales de usuario y técnico | `docs/entrega/`, `docs/manuales/` | [PENDIENTE] |
 
