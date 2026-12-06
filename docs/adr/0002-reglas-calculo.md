@@ -54,6 +54,7 @@ Esta regla es nueva. La guía no dice cómo pasar del porcentaje de una norma al
 | Organización | **Promedio simple** de los porcentajes exactos de las normas evaluadas. Una norma «No aplica» se excluye; una «No iniciado» cuenta como 0 |
 | Organización sin normas evaluadas | 0 %, «No iniciado» |
 | Organización con todas sus normas «No aplica» | Sin porcentaje, «No aplica» |
+| Norma evaluada varias veces | De cada norma cuenta su **evaluación más reciente**, por fecha y, si empatan, por `id` mayor. Es la regla que implementa `GET /organizaciones/{id}/resumen`; **pendiente de decisión del CL** (CP-M5-07). Las evaluaciones anteriores siguen en el historial (RF-14) |
 
 El estado de la organización se clasifica con el promedio exacto, con la misma tabla del §2. Es «No iniciado»
 solo si ninguna de las normas promediadas (las que no son «No aplica») tiene respuestas.
