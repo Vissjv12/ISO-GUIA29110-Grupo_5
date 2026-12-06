@@ -50,3 +50,21 @@ El módulo **M6 (Reportes)** permite exportar el resultado de una evaluación a 
 *Nota de integración:* los pasos de pantalla del botón **Exportar PDF** en el tablero de M5 y las capturas de uso se completarán cuando M5 y la ruta `GET /evaluaciones/{id}/reporte` se integren en `develop`.
 
 ## 6. Administración y familias de normas (M7) *(Ricardo)*
+
+Con una cuenta de administrador conectada al servidor, abre **Administración** en la barra de módulos.
+Los usuarios evaluador y consultor no tienen ese acceso.
+
+1. En **Usuarios**, completa nombre, correo, contraseña y rol. La contraseña requiere al menos ocho
+   caracteres y un máximo de 72 bytes UTF-8. Pulsa **Guardar usuario**.
+2. Usa **Editar** para cambiar nombre, correo, rol o habilitación. Deja la contraseña vacía para conservarla.
+3. **Deshabilitar** retira el acceso sin borrar la identidad de las evaluaciones previas. Puedes reactivar
+   la cuenta editándola. No puedes deshabilitarte ni retirarte tu propio rol de administrador.
+4. En **Crear familia**, registra nombre y descripción. Después selecciónala para importar fichas.
+5. Pega una ficha completa v1.0, selecciona JSON o YAML y pulsa **Validar y publicar ficha**. Se exigen
+   al menos cinco ítems y la misma familia seleccionada. Los errores aparecen en pantalla; una ficha
+   inválida no se guarda parcialmente. Reimportar sin cambios devuelve un aviso de conflicto.
+6. Para modificar una norma o sus apartados/ítems, publica su ficha completa editada. Se crea una nueva
+   versión y las evaluaciones existentes conservan la anterior. Vuelve a **Biblioteca** para consultarla.
+
+Esta entrega cubre cuentas, alta de familias y publicación de versiones. La edición/eliminación de familias
+existentes y la eliminación de contenido no están disponibles todavía. M7 sigue parcialmente implementado.
