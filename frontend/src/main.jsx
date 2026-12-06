@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { esDemostracion, iniciarSesion } from "./api.mjs";
 import { Biblioteca } from "./modules/biblioteca/Biblioteca.jsx";
+import { Admin } from "./modules/admin/Admin.jsx";
 import "./styles.css";
 
 function Login({ alEntrar }) {
@@ -39,6 +40,7 @@ function Login({ alEntrar }) {
 
 function App() {
   const [sesion, cambiarSesion] = useState(null);
+  const [vista, cambiarVista] = useState("biblioteca");
   if (!sesion) return <Login alEntrar={cambiarSesion} />;
 
   return (
@@ -48,11 +50,15 @@ function App() {
           <span className="marca">ISO-Guía 29110</span>
           <div className="sesion">
             <span>{sesion.usuario.nombre}</span>
-            <button type="button" onClick={() => cambiarSesion(null)}>Cerrar sesión</button>
+            <button type="button" onClick={() => { cambiarSesion(null); cambiarVista("biblioteca"); }}>Cerrar sesión</button>
           </div>
         </div>
       </header>
-      <Biblioteca />
+      {sesion.usuario.rol === "admin" && <nav className="admin-nav" aria-label="Módulos">
+        <button type="button" aria-pressed={vista === "biblioteca"} onClick={() => cambiarVista("biblioteca")}>Biblioteca</button>
+        <button type="button" aria-pressed={vista === "admin"} onClick={() => cambiarVista("admin")}>Administración</button>
+      </nav>}
+      {vista === "admin" && sesion.usuario.rol === "admin" ? <Admin sesion={sesion} /> : <Biblioteca />}
     </>
   );
 }
