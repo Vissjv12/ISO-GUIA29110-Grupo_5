@@ -690,3 +690,17 @@ def test_cp_m5_09_el_historial_empata_por_fecha_con_el_id_mayor_primero(cliente,
     fijar_fecha(db, primera, dia(2026, 12, 4))
     fijar_fecha(db, segunda, dia(2026, 12, 4))
     assert [e["id"] for e in cliente.get("/evaluaciones", headers=evaluador).json()] == [segunda, primera]
+
+
+def test_cp_eval_18_el_resumen_trae_el_id_de_la_respuesta_y_el_consultor_ve_las_evidencias(cliente, db, evaluador, consultor):
+    _, evaluacion, ids = evaluacion_lista(cliente, db, evaluador, [2], [])
+    respuesta = responder(cliente, evaluador, evaluacion, ids[0], "C").json()
+    cliente.post(
+        f"/respuestas/{respuesta['id']}/evidencias",
+        json={"tipo": "enlace", "ruta": "https://ejemplo.org/acta", "descripcion": "Acta"},
+        headers=evaluador,
+    )
+    items = resumen(cliente, consultor, evaluacion)["apartados"][0]["items"]
+    assert [item["respuesta_id"] for item in items] == [respuesta["id"], None]  # el ítem sin responder no tiene respuesta
+    visibles = cliente.get(f"/respuestas/{items[0]['respuesta_id']}/evidencias", headers=consultor)
+    assert visibles.status_code == 200 and [e["descripcion"] for e in visibles.json()] == ["Acta"]
