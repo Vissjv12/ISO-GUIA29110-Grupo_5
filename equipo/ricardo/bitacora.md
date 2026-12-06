@@ -6,6 +6,7 @@ Registro personal para los reportes de avance (E10) y para evidenciar el aporte 
 | --- | --- | --- | --- | --- |
 | 2026-11-30 | Análisis de la guía y avance de Julio; elaboración de E01 v0, justificación de ADR 0001, criterios RF-15/RF-16 y propuestas de coordinación | 2 | Rama `docs/ricardo-arranque`; commit `3d422d7` | Total diario confirmado por Ricardo el 2026-12-01. Apoyo de IA registrado en D02; revisión final y cruzada pendientes. |
 | 2026-12-01 | Atención de O1–O12; revisión de avances y dependencias; actualización con develop, resolución de D02, ajuste documental y aprobación de E01 v1.0 [revisado] como CL | 2 | PR #2; commits `94963b8`, `f4640df` y `d5e7b33`; aprobación CL registrada en E01 | Total del día confirmado por Ricardo; incluye las actividades de esta fecha y no se duplica por cada revisión. E01 aceptado expresamente en el chat; pendiente de aprobación del PR por Jordy. |
+| 2026-12-05 | Diseño E07, OpenAPI, revisión M6/gestión, decisión CL ADR 0002 y preparación de validación E05/E06 | Pendiente de registro por Ricardo | Rama docs/ricardo-diseno-api | Resultados en avance-2026-12-05.md; no se inventan horas adicionales. |
 
 **Total registrado: 4 horas.** Las horas reales corresponden a la dedicación personal declarada por Ricardo;
 no sustituyen las estimaciones del plan ni equivalen a horas adicionales por ejecución de herramientas.

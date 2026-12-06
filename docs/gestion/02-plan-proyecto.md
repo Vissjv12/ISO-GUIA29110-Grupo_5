@@ -338,6 +338,20 @@ acción correctiva en E11.
 - Todo cambio entra por PR con 1 revisión y CI en verde. Convención de commits en CONTRIBUTING.md.
 - Versiones: tags `v0.x` por hito, `v1.0` en la entrega.
 
+**Aporte Ricardo (LT), 2026-12-05, pendiente de revisión del GP:**
+
+- Crear cada rama desde origin/develop actualizado; un PR por tarea, con autor, requisitos, evidencia y revisor.
+- Antes de integrar, actualizar la rama con develop y resolver conflictos conservando aportes de todos;
+  revisar especialmente D02, E08 y casos, que tienen cambios concurrentes. No copiar una plantilla sobre
+  una versión aprobada. Repetir comprobaciones afectadas por la resolución.
+- Exigir revisión de otra persona y comprobaciones disponibles. Si CI aún no existe, registrar comandos
+  y resultados manuales en el PR; no afirmar CI verde. Andrés configura el workflow según su tarea.
+- La protección de ramas se verificará en GitHub: esta sección define política, no acredita una configuración.
+- Etiquetar únicamente versiones verificadas tras el hito. No emitir v1.0 por calendario sin aceptación.
+- Respaldos: Ricardo ejecuta tag/archivo y Jordy registra ubicación, fecha y restauración en E13.
+  No se declara respaldo ejecutado sin evidencia. Mantener secretos y evidencias privadas fuera de Git.
+
+
 ## 10. Respaldo del repositorio
 Respaldo semanal (tag + zip del repositorio en almacenamiento externo). Registro en `respaldos.md` (E13).
 
