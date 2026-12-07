@@ -18,6 +18,7 @@
 | 0.1 | AAAA-MM-DD | | Creación |
 | 0.2 | 2026-12-06 | Jordy | Filas del backend base (RF-01, RF-02, RF-04, RF-13, RF-15, RF-16, RNF-03) |
 | 0.3 | 2026-12-06 | Andrés | Filas de M4 y M5 (RF-05 a RF-12 y RF-14) con la API y las pantallas implementadas; casos aprobados en Pytest y comprobados a mano |
+| 0.4 | 2026-12-07 | Andrés | RNF-05 y RNF-06 con su caso (CP-RNF-05 y CP-RNF-06), sin ejecutar |
 
 ---
 
@@ -44,6 +45,6 @@
 | RNF-02 | — | Ricardo | E07a §4–7; E07b §2 |  | CP-EVAL-12 | Caso escrito; pendiente de implementación |  |
 | RNF-03 | — | Ricardo | E07a §4–7; E07b §2 | `backend/app/auth/seguridad.py`, `backend/app/api/auth.py` | CP-BASE-08 a CP-BASE-11 | Aprobados en Pytest (2026-12-06): contraseña con bcrypt, JWT y permisos por rol | `backend/tests/test_api_base.py` |
 | RNF-04 | — | Andrés | E07a §4–7; E07b §2 |  | CP-RNF-04 | Caso escrito; sin ejecutar |  |
-| RNF-05 | — | Todos | E07a §4–7; E07b §2 |  |  |  |  |
-| RNF-06 | — | Ricardo / Jordy | E07a §4–7; E07b §2 |  |  |  |  |
+| RNF-05 | — | Todos | E07a §4–7; E07b §2 |  | CP-RNF-05 | Caso escrito el 2026-12-07; sin ejecutar |  |
+| RNF-06 | — | Ricardo / Jordy | E07a §4–7; E07b §2 |  | CP-RNF-06 | Caso escrito el 2026-12-07; sin ejecutar (depende del manual técnico) |  |
 | RNF-07 | —; M1–M3 | Julio | E07a §4–7; E07b §2 | `frontend/src/styles.css` | CP-M1-03 | Parcial: activación por teclado, foco en ficha y ancho móvil comprobados | [Captura](../evidencias/m1-mapa-demo.png) |
