@@ -76,9 +76,11 @@ confirma o ajusta como responsable de esos requisitos y luego verifica la especi
 | RNF-04 | Rendimiento | Ficha y lista cargan en < 2 s en un equipo de laboratorio | Andrés |
 | RNF-05 | Mantenibilidad | Git, README, instalación y comentarios en módulos principales | Todos |
 | RNF-06 | Portabilidad | Se instala en otro equipo siguiendo el manual técnico | Ricardo / Jordy |
-| RNF-07 | Accesibilidad | Se puede recorrer y operar el índice, el buscador, el mapa, la ficha y el enlace oficial con teclado y foco visible. El contraste mínimo del texto es 4,5:1 para texto normal y 3:1 para texto grande, conforme al [criterio 1.4.3 de WCAG 2.2 AA](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). Las imágenes informativas tienen alternativa textual. | Julio |
+| RNF-07 | Accesibilidad | Se puede recorrer y operar el índice, el buscador, el mapa, la ficha y el enlace oficial con teclado y foco visible. El texto mantiene contraste legible y las imágenes informativas tienen alternativa textual. | Julio |
 
 **Coordinación para revisión.** Andrés completa RF-05 a RF-12 y RF-14, Jordy RF-13 y Ricardo RF-15 y RF-16. Cada responsable confirma sus RNF. Julio consolida la especificación y solicita la verificación a Andrés antes de la validación con Ricardo (CL).
+
+**Medición de RNF-07.** El contraste mínimo del texto es 4,5:1 para texto normal y 3:1 para texto grande, conforme al [criterio 1.4.3 de WCAG 2.2 AA](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
 
 ## 5. Reglas de negocio
 - Cumplimiento (%) = (C + 0,5·P) / (T − NA) × 100. Casos límite y redondeo: `docs/adr/0002-reglas-calculo.md`.
