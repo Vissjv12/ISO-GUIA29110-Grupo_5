@@ -3,7 +3,7 @@
 | Campo | Valor |
 | --- | --- |
 | ID | E05 |
-| Versión | 0.2 |
+| Versión | 0.3 |
 | Elabora | Julio (AN) |
 | Revisa | Cada dueño redacta los RF de su módulo; Andrés verifica |
 | Aprueba | Ricardo (CL) valida en E06 |
@@ -17,6 +17,7 @@
 | --- | --- | --- | --- |
 | 0.1 | AAAA-MM-DD | | Creación |
 | 0.2 | 2026-11-28 | Julio (AN) | Borrador de criterios de M1–M3, usabilidad y accesibilidad |
+| 0.3 | 2026-12-06 | Jordy (GP) | Criterios propuestos de RF-05 a RF-12 y RF-14 tomados de los casos de Andrés; título de RF-13 sin hoja de cálculo (ADR 0003). Pendiente de confirmación de Andrés |
 
 ---
 
@@ -40,16 +41,16 @@ Propósito, alcance (ver E01), definiciones (VSE, perfil, ítem, evidencia, brec
 | RF-02 | Mostrar en cada parte una introducción propia con sus fuentes | Alta | M2 | Julio (+ autores) | La ficha muestra código, título, edición, propósito, introducción redactada por el equipo, audiencia, perfiles relacionados, contenido principal, normas vinculadas y fuentes. Un vínculo a otra parte del catálogo abre su ficha. |
 | RF-03 | Mapa gráfico de la familia con navegación a cada ficha | Media | M1 | Julio | El mapa muestra las partes agrupadas por tipo. Al activar una parte, se abre la ficha con el código seleccionado. |
 | RF-04 | Botón de descarga o consulta del documento oficial con tipo de acceso | Alta | M3 | Julio | Cada ficha muestra «Descargar o consultar norma» con el tipo gratuito, de pago o institucional. El botón dirige a una fuente oficial o institucional autorizada. La verificación registra URL, fecha y resultado. Para documentos de pago se enlaza a la ficha oficial o al acceso institucional autorizado. |
-| RF-05 | Registrar organizaciones o proyectos (nombre, tamaño, perfil objetivo) | Alta | M4 | Andrés | |
-| RF-06 | Lista de verificación por parte, organizada por proceso, actividad y tarea | Alta | M4 | Andrés | |
-| RF-07 | Marcar cada ítem como C, P, NC o NA | Alta | M4 | Andrés | |
-| RF-08 | Adjuntar evidencias por ítem y registrar observación, responsable y fecha | Media | M4 | Andrés | |
-| RF-09 | Calcular el % de cumplimiento por norma, proceso y organización | Alta | M5 | Andrés | |
-| RF-10 | Asignar el estado de aplicación según la Tabla 4 y el ADR 0002 | Alta | M5 | Andrés | |
-| RF-11 | Tablero con indicadores y gráficos de avance | Alta | M5 | Andrés | |
-| RF-12 | Listar brechas (NC y P) con su acción de mejora | Media | M5 | Andrés | |
-| RF-13 | Exportar reportes a PDF u hoja de cálculo con fecha y responsable | Media | M6 | Jordy | Desde el tablero de una evaluación, un usuario autenticado descarga un PDF con: organización, norma, fecha de la evaluación y del reporte, responsable, porcentaje y estado iguales a los que muestra M5, ítems con su respuesta y brechas con su acción de mejora. Una evaluación sin respuestas genera el reporte con 0 % y «No iniciado». Una evaluación inexistente devuelve 404 y sin sesión, 401. La hoja de cálculo no se incluye en esta versión (E02 v0.2; ADR 0003). |
-| RF-14 | Guardar el historial de evaluaciones para comparar en el tiempo | Media | M5 | Andrés | |
+| RF-05 | Registrar organizaciones o proyectos (nombre, tamaño, perfil objetivo) | Alta | M4 | Andrés | Un evaluador o administrador registra una organización con nombre, número de personas (mayor que 0) y perfil objetivo, y la ve en la lista con los mismos datos. Sin nombre o con 0 personas se rechaza (422) y no se crea nada. |
+| RF-06 | Lista de verificación por parte, organizada por proceso, actividad y tarea | Alta | M4 | Andrés | Al crear una evaluación de una organización y una norma, la lista muestra todos los ítems de esa norma organizados por proceso, actividad y tarea, en el orden de la ficha, todos sin responder, con 0 % y «No iniciado». Un ítem de otra norma se rechaza (404). |
+| RF-07 | Marcar cada ítem como C, P, NC o NA | Alta | M4 | Andrés | Cada ítem se marca como C, P, NC o NA, se cambia o se deja sin responder. Queda una sola respuesta por ítem con el último valor. Cualquier otro valor se rechaza (422) y conserva el anterior. El valor marcado persiste al recargar. |
+| RF-08 | Adjuntar evidencias por ítem y registrar observación, responsable y fecha | Media | M4 | Andrés | Cada respuesta registra responsable, fecha (por defecto la del día) y observación, y admite evidencias con descripción y archivo o enlace. Una evidencia sin descripción o de una respuesta inexistente se rechaza y no se guarda. |
+| RF-09 | Calcular el % de cumplimiento por norma, proceso y organización | Alta | M5 | Andrés | El porcentaje es (C + 0,5·P) / (T − NA) × 100, por norma, por apartado y por organización, según ADR 0002 §1 y §4. El global se calcula sobre todos los ítems, no como promedio de apartados. Si todo es NA, el porcentaje es nulo. |
+| RF-10 | Asignar el estado de aplicación según la Tabla 4 y el ADR 0002 | Alta | M5 | Andrés | El estado se asigna sin intervención manual según la Tabla 4 y ADR 0002 §2, §3, §5 y §6 (truncado a un decimal; «No aplica» si todo es NA) y se actualiza al cambiar una respuesta. |
+| RF-11 | Tablero con indicadores y gráficos de avance | Alta | M5 | Andrés | El tablero muestra el porcentaje global y por norma, el estado escrito (no solo el color), un gráfico de avance y la lista de brechas, con los mismos valores que el resumen de la API. |
+| RF-12 | Listar brechas (NC y P) con su acción de mejora | Media | M5 | Andrés | La lista de brechas incluye solo los ítems P y NC, cada uno con enunciado, apartado, responsable y acción de mejora. Sin brechas, la lista queda vacía sin error. |
+| RF-13 | Exportar el reporte de una evaluación a PDF con fecha y responsable | Media | M6 | Jordy | Desde el tablero de una evaluación, un usuario autenticado descarga un PDF con: organización, norma, fecha de la evaluación y del reporte, responsable, porcentaje y estado iguales a los que muestra M5, ítems con su respuesta y brechas con su acción de mejora. Una evaluación sin respuestas genera el reporte con 0 % y «No iniciado». Una evaluación inexistente devuelve 404 y sin sesión, 401. La hoja de cálculo no se incluye en esta versión (E02 v0.2; ADR 0003). |
+| RF-14 | Guardar el historial de evaluaciones para comparar en el tiempo | Media | M5 | Andrés | Cada evaluación se conserva con su fecha. Para una organización y una norma se listan sus evaluaciones de la más reciente a la más antigua, con su porcentaje y estado, y crear una nueva no cambia las anteriores. |
 | RF-15 | Administrar familias, normas, apartados, ítems y usuarios por rol | Media | M7 | Ricardo | Un administrador autenticado crea, consulta, modifica y elimina familias, grupos, normas, apartados, ítems y usuarios; importa contenido JSON/YAML validado contra el esquema acordado. Un archivo inválido no deja una carga parcial y muestra el error. Las relaciones pertenecen a la misma familia; eliminar contenido referenciado por evaluaciones se rechaza para conservar el historial. Un evaluador o consultor recibe 403 al intentar administrar; una petición sin autenticación recibe 401. El control se verifica también por petición directa a la API. |
 | RF-16 | Seleccionar y cambiar la familia de normas activa (confirmado por el docente) | Alta | M1/M7 | Ricardo | Con dos familias registradas, seleccionar una actualiza índice, buscador y mapa para mostrar solo sus normas; al abrir una ficha corresponde a esa familia. Cambiar de familia limpia la ficha y filtros anteriores sin modificar evaluaciones guardadas. Una familia existente sin normas muestra un estado vacío; un ID inexistente muestra un error y no cambia la selección válida. Tras registrar una familia de ejemplo ISO/IEC 25010 desde administración, aparece en el selector sin editar código ni recompilar. |
 
@@ -58,6 +59,11 @@ y verificación de Andrés (QA); no implican validación de E05/E06. RF-16 opera
 y el acuerdo docente registrado en el README; la Tabla 2 termina en RF-15. Los grupos e importación
 JSON/YAML corresponden al alcance técnico del equipo. Casos y trazabilidad se incorporarán con QA antes
 de la implementación. No se modifican los criterios de otros responsables en este aporte.
+
+**Criterios de RF-05 a RF-12 y RF-14 (propuestos, 2026-12-06).** Los redactó Jordy (GP) a partir de los casos de
+prueba de Andrés en E09b (CP-EVAL, CP-M5 y CP-CALC) y del ADR 0002, sin agregar comportamiento nuevo. Andrés los
+confirma o ajusta como responsable de esos requisitos y luego verifica la especificación completa
+(`docs/requisitos/verificacion-e05.md`). No implican verificación ni validación de E05.
 
 ## 4. Requisitos no funcionales
 | ID | Atributo | Criterio de aceptación | Responsable |

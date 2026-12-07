@@ -79,3 +79,5 @@ input, select { width: 100%; padding: .65rem .8rem; border: 1px solid var(--line
   .login { grid-template-columns: 1fr; min-height: auto; gap: 1rem; padding: 1.35rem; }
   .parte { grid-template-columns: 1fr; }
 }
+
+.reporte { display: grid; gap: .4rem; justify-items: start; }
