@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   brechasConDetalle,
   conItemActualizado,
+  cumpleSinEvidencia,
   BARRA_MINIMA,
   datosHistorial,
   datosPorApartado,
@@ -173,6 +174,36 @@ test("CP-M5-17: los dos filtros se combinan y «Todos» no excluye nada", () => 
   assert.deepEqual(codigosDe(filtrarBrechas(brechas, { apartado: "", responsable: "" })), codigosDe(brechas));
   assert.deepEqual(codigosDe(filtrarBrechas(brechas)), codigosDe(brechas));
   assert.equal(brechas.length, 6); // el filtro no modifica la lista original
+});
+
+test("CP-M5-13: el aviso cuenta solo los ítems en Cumple sin ninguna evidencia", () => {
+  const resumenEvidencias = {
+    apartados: [
+      { codigo: "A1", nombre: "Planificación", items: [
+        { codigo: "A1.1", enunciado: "Plan", valor: "C", responsable: "Ana", evidencias: 0 }, // sin evidencia: avisa
+        { codigo: "A1.2", enunciado: "Riesgos", valor: "C", responsable: "", evidencias: 2 }, // con evidencia
+        { codigo: "A1.3", enunciado: "Cronograma", valor: "P", responsable: "Luis", evidencias: 0 }, // brecha, no es C
+      ] },
+      { codigo: "A2", nombre: "Cierre", items: [
+        { codigo: "A2.1", enunciado: "Acta", valor: "NC", evidencias: 0 },
+        { codigo: "A2.2", enunciado: "Entrega", valor: "NA", evidencias: 0 },
+        { codigo: "A2.3", enunciado: "Revisión", valor: null, evidencias: 0 }, // sin responder
+        { codigo: "A2.4", enunciado: "Informe", valor: "C", evidencias: 0 }, // sin responsable registrado
+      ] },
+    ],
+  };
+  const avisos = cumpleSinEvidencia(resumenEvidencias);
+  assert.deepEqual(avisos.map((a) => a.item), ["A1.1", "A2.4"]);
+  assert.equal(avisos[0].apartado, "A1 · Planificación");
+  assert.equal(avisos[0].responsable, "Ana");
+  assert.equal(avisos[1].responsable, ""); // sin responsable: no rompe
+});
+
+test("CP-M5-13: sin ítems en Cumple sin evidencia no hay aviso, y un ítem sin el dato `evidencias` cuenta como sin evidencia", () => {
+  assert.deepEqual(cumpleSinEvidencia(resumen), []); // su único ítem en C (A1.2) tiene 1 evidencia
+  const sinDato = { apartados: [{ codigo: "A1", nombre: "X", items: [{ codigo: "A1.1", enunciado: "Y", valor: "C" }] }] };
+  assert.deepEqual(cumpleSinEvidencia(sinDato).map((a) => a.item), ["A1.1"]);
+  assert.deepEqual(cumpleSinEvidencia({ apartados: [] }), []);
 });
 
 test("CP-M5-17: una brecha de un ítem desconocido sin apartado ni responsable se filtra sin romper", () => {
