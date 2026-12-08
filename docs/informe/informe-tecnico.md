@@ -435,10 +435,10 @@ las ejecuciones de GitHub Actions de los PR #37, #38 y #39.
 | --- | --- | --- |
 | RF-01 a RF-04 | CP-M1-01 a 03, CP-M2-01, CP-M3-01, CP-BASE-03, CP-BASE-04 | API aprobada en Pytest; interfaz comprobada manualmente en Chrome y contra la API real (2026-12-06) |
 | RF-05 a RF-08 | CP-EVAL-01 a CP-EVAL-18 | Aprobados en Pytest (CP-EVAL-01 a 12 y 15 a 18); CP-EVAL-13 comprobado a mano en la pantalla; [PENDIENTE: CP-EVAL-14, cuando exista la ficha 29110-5-1-2] |
-| RF-09 y RF-10 | CP-CALC-01 a 21, CP-BASE-16, CP-BASE-17, CP-M5-01 a 03, 06 a 08, 12 y 14 | Aprobados en Pytest; [PENDIENTE: CP-M5-13 (C sin evidencia) y la regla de CP-M5-07 esperan la decisión del CL] |
+| RF-09 y RF-10 | CP-CALC-01 a 21, CP-BASE-16, CP-BASE-17, CP-M5-01 a 03, 06 a 08, 12 y 14 | Aprobados en Pytest; CP-M5-07: regla de evaluación más reciente aprobada por el CL el 2026-12-07; [PENDIENTE: CP-M5-13, C sin evidencia] |
 | RF-11, RF-12 y RF-14 | CP-M5-04, 05, 09, 10, 11 y 15 | API aprobada en Pytest; tablero, gráficos, brechas e historial comprobados a mano (CP-M5-11) |
 | RF-13 | CP-M6-01 a CP-M6-07 | CP-M6-01 a 05 aprobados en Pytest; CP-M6-06 y 07 aprobados en `node --test`; [PENDIENTE: comprobar el botón del tablero en el navegador] |
-| RF-15 | CP-BASE-11 a CP-BASE-15, CP-SEG-02 a CP-SEG-05 | Parcial: familias, importación y usuarios aprobados; falta editar y eliminar familias y contenido |
+| RF-15 | CP-BASE-11 a CP-BASE-15, CP-SEG-02 a CP-SEG-05, CP-ADM-01 a CP-ADM-05 | API de administración y flujo local de edición/eliminación comprobados; pendiente aceptación completa de RF-15 |
 | RF-16 | CP-BASE-02, 05, 12 y 19 | Parcial: API aprobada; falta el selector en la interfaz |
 | RNF-03 | CP-BASE-08 a CP-BASE-11, CP-SEG-02 a CP-SEG-05 | Aprobados en Pytest |
 | RNF-02 | CP-EVAL-12 | Aprobado en Pytest: los datos se conservan al reabrir la base |
@@ -459,12 +459,12 @@ las ejecuciones de GitHub Actions de los PR #37, #38 y #39.
 
 | Módulo | Estado | Pendiente | Responsable |
 | --- | --- | --- | --- |
-| M1, M2, M3 | Interfaz y API implementadas y comprobadas juntas | Selector de familia en la interfaz; repetir la prueba del catálogo con las 14 normas | Julio |
-| M4, M5 | Implementados e integrados (PR #39) | Decisiones del CL: código para un ítem de otra norma (404 o 422), regla de la evaluación más reciente (hoy una evaluación nueva y vacía deja la organización en 0 %) y campo `respuesta_id`; CP-EVAL-14 con la ficha 29110-5-1-2 | Andrés; Ricardo (CL) |
-| M6 | Servicio y ruta integrados; botón colocado en el tablero (PR en revisión) | Fusionar el PR y comprobar la descarga en el navegador | Jordy |
-| M7 | Familias, importación, roles, usuarios y pantalla integrados | Editar y eliminar familias y contenido | Ricardo |
-| Contenido | 8 de 14 normas cargadas | Fichas de 29110-5-1-1 a 5-1-4 y 5-6-1/5-6-2 | Andrés y Ricardo |
-| Despliegue | Ejecución local documentada | URL pública y usuario de prueba para el docente | Ricardo y Jordy |
+| M1, M2, M3 | Interfaz y API implementadas y comprobadas juntas | Selector de familia integrado en #44; repetir la prueba del catálogo con las 14 normas | Julio |
+| M4, M5 | Implementados e integrados (PR #39) | Reglas del #39 aprobadas por el CL el 7-dic (404/422, evaluación más reciente incluso vacía y respuesta_id nullable); pendiente C sin evidencia y CP-EVAL-14 con la ficha 29110-5-1-2 | Andrés; Ricardo (CL) |
+| M6 | Servicio, ruta y botón integrados (#42) | Consolidar evidencia de descarga y reporte SoftAndes | Jordy |
+| M7 | Familias, importación, roles, usuarios, edición y eliminación integrados (#45) | Revisión de recarga de pantalla; aceptación final RF-15 | Ricardo |
+| Contenido | 12 de 14 normas cargadas (#45) | Fichas 29110-5-1-1 y 5-1-2; revisión cruzada del contenido | Andrés; equipo |
+| Entrega | Instalador Docker preparado, con cuenta docente y volumen persistente | Revisión e instalación en otro equipo (RNF-06); modalidad «URL o instalador» de Tabla 9 | Ricardo y Jordy |
 
 ## 9. Aplicación del Perfil Básico de ISO/IEC 29110
 
@@ -475,10 +475,10 @@ Las evidencias completas están en la carpeta de evidencias (entregable 4); esta
 | --- | --- | --- | --- |
 | GP.1 Planificación | Enunciado del trabajo [revisado] (E01), plan del proyecto (E02), acta de arranque (E00) | `docs/gestion/` | E01 v1.0 aceptado por el CL; E02 v0.3 |
 | GP.2 Ejecución del plan | Reportes de avance, actas, respaldo del repositorio | `docs/gestion/reportes-avance/`, `docs/gestion/actas/`, `docs/gestion/respaldos.md` | RA-01 registrado |
-| GP.3 Evaluación y control | Acciones correctivas (E11) y solicitudes de cambio | `docs/gestion/acciones-correctivas.md`, `docs/gestion/cambios/` | AC-01 a AC-04; [PENDIENTE: SC-01 y SC-02] |
+| GP.3 Evaluación y control | Acciones correctivas (E11) y solicitudes de cambio | `docs/gestion/acciones-correctivas.md`, `docs/gestion/cambios/` | AC-01 a AC-04; SC-01 aceptada parcialmente (filtro); Excel diferido; SC-02 rechazada, decisiones CL del 7-dic y firma GP en #45 |
 | GP.4 Cierre | Acta de aceptación (E20) | `docs/gestion/acta-aceptacion.md` | [PENDIENTE: al cierre] |
 | IS.1 Inicio | Revisión del plan por el equipo | Acta de arranque (E00) | E00 v0.3 |
-| IS.2 Requisitos | Especificación (E05) y validación (E06) | `docs/requisitos/` | Criterios completos en E05 v0.3 (RF-05 a RF-14 propuestos); [PENDIENTE: verificación y validación] |
+| IS.2 Requisitos | Especificación (E05) y validación (E06) | `docs/requisitos/` | E05 v0.4 verificada con observaciones (#43), con ajustes posteriores en #44; pendiente confirmación QA de la versión consolidada y validación E06 |
 | IS.3 Diseño | Arquitectura (E07a), modelo de datos (E07b), contrato API, trazabilidad (E08) | `docs/diseno/`, `docs/api/`, `docs/pruebas/trazabilidad.md` | v0.2 |
 | IS.4 Construcción | Código con pruebas unitarias | `backend/`, `frontend/` | M1 a M5 y M7 integrados; 156 pruebas aprobadas en `develop` y 160 con el PR de M6 |
 | IS.5 Integración y pruebas | Plan, casos e informe de pruebas (E09a, E09b, E15) | `docs/pruebas/` | En curso |
@@ -539,6 +539,3 @@ https://docs.sqlalchemy.org/
 SQLite. (s. f.). *SQLite documentation*. Recuperado el 6 de diciembre de 2026, de https://www.sqlite.org/docs.html
 
 [PENDIENTE: agregar las referencias de cada norma citada en las fichas (`docs/fuentes/`) si el informe las cita].
-
-
-**Revisión de Ricardo (§§4–6), 2026-12-07:** incorporé figuras editables y confirmé el diseño contra los modelos y servicios integrados. La entrega de nuevas operaciones M7 y cuatro fichas requiere integración del PR de cierre. No atribuyo URL, pruebas de instalación externa ni catálogo completo a esta revisión.

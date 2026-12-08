@@ -149,7 +149,14 @@ La justificación va en el [ADR 0001](docs/adr/0001-stack.md) y en el informe t�
 
 ## 8. Instalación y uso
 
-*Pendiente. Ricardo completa la instalación y Julio el uso, a medida que exista el código (RNF-05, RNF-06).*
+Para instalar en Windows: instala y abre Docker Desktop con contenedores Linux, extrae el paquete
+completo y ejecuta `iniciar.bat`. La primera ejecución descarga y compila las dependencias.
+Abre http://127.0.0.1:8080 y consulta las cuentas generadas en `acceso-local.txt` (archivo privado).
+`detener.bat` detiene la aplicación conservando los datos. Para volver a iniciarla, ejecuta `iniciar.bat`.
+
+El [manual técnico](docs/manuales/manual-tecnico.md) explica instalación, configuración, pruebas,
+respaldo y actualización. La [decisión de entrega](docs/entrega/despliegue.md) adopta el instalador
+permitido por la Tabla 9. La URL es local; la prueba en otro equipo de RNF-06 queda pendiente.
 
 ## 9. Lista de cumplimiento de la guía
 
