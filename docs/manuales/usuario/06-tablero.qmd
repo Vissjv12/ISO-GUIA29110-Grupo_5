@@ -144,7 +144,7 @@ ambos. Mientras hay un filtro activo, el título indica cuántas brechas se ven 
 ::: {.callout-note}
 **Nota.** El filtro solo cambia lo que se ve en pantalla: no modifica las respuestas ni el porcentaje, y el reporte en
 PDF sigue incluyendo todas las brechas (@sec-reportes). Si pulsa **Actualizar** y una opción ya no tiene brechas, ese
-filtro vuelve a «Todos».
+filtro vuelve a «Todos» y no se aplica de nuevo por sí solo si esa brecha reaparece: hay que elegirlo otra vez.
 :::
 
 ## Historial de evaluaciones {#sec-historial}

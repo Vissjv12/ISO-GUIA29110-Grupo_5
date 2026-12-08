@@ -8,6 +8,7 @@ import {
   datosPorApartado,
   datosPorNorma,
   filtrarBrechas,
+  filtrosVigentes,
   formatearFecha,
   formatearPorcentaje,
   infoEstado,
@@ -173,6 +174,34 @@ test("CP-M5-17: los dos filtros se combinan y «Todos» no excluye nada", () => 
   assert.deepEqual(codigosDe(filtrarBrechas(brechas, { apartado: "", responsable: "" })), codigosDe(brechas));
   assert.deepEqual(codigosDe(filtrarBrechas(brechas)), codigosDe(brechas));
   assert.equal(brechas.length, 6); // el filtro no modifica la lista original
+});
+
+test("CP-M5-17: un filtro cuya opción desaparece tras «Actualizar» no se reactiva cuando la brecha vuelve", () => {
+  // Secuencia de la revisión del #54: se filtra por «Sin responsable»; otra sesión pasa esos ítems a C; se pulsa «Actualizar»;
+  // se restauran a NC y se pulsa «Actualizar» otra vez. Cada paso guarda lo que devuelve filtrosVigentes, como hace la pantalla.
+  const conSinResponsable = brechasConDetalle(resumenFiltro);
+  const sinBrechasSinResponsable = brechasConDetalle({ ...resumenFiltro, brechas: resumenFiltro.brechas.filter((b) => !["GP.2.1", "GP.2.2"].includes(b.item)) });
+  const opcionesDe = (brechas) => opcionesDeFiltroBrechas(brechas);
+
+  let elegido = { apartado: "GP.2", responsable: SIN_RESPONSABLE };
+  elegido = filtrosVigentes(opcionesDe(conSinResponsable), elegido);
+  assert.deepEqual(elegido, { apartado: "GP.2", responsable: SIN_RESPONSABLE }); // las opciones siguen: se conserva la selección
+
+  elegido = filtrosVigentes(opcionesDe(sinBrechasSinResponsable), elegido);
+  assert.deepEqual(elegido, { apartado: "", responsable: "" }); // desaparecieron: vuelve a «Todos»
+
+  elegido = filtrosVigentes(opcionesDe(conSinResponsable), elegido);
+  assert.deepEqual(elegido, { apartado: "", responsable: "" }); // reaparecieron, pero nadie las eligió otra vez
+  assert.equal(filtrarBrechas(conSinResponsable, elegido).length, conSinResponsable.length);
+});
+
+test("CP-M5-17: filtrosVigentes limpia solo el filtro que ya no existe y acepta los valores vacíos", () => {
+  const opciones = opcionesDeFiltroBrechas(brechasConDetalle(resumenFiltro));
+  assert.deepEqual(filtrosVigentes(opciones, { apartado: "GP.1", responsable: "Zoe" }), { apartado: "GP.1", responsable: "" });
+  assert.deepEqual(filtrosVigentes(opciones, { apartado: "GP.9", responsable: "Ana" }), { apartado: "", responsable: "Ana" });
+  assert.deepEqual(filtrosVigentes(opciones, {}), { apartado: "", responsable: "" });
+  assert.deepEqual(filtrosVigentes(opciones), { apartado: "", responsable: "" });
+  assert.deepEqual(filtrosVigentes({ apartados: [], responsables: [] }, { apartado: "GP.1", responsable: "Ana" }), { apartado: "", responsable: "" });
 });
 
 test("CP-M5-17: una brecha de un ítem desconocido sin apartado ni responsable se filtra sin romper", () => {

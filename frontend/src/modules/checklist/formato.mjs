@@ -137,6 +137,19 @@ export function opcionesDeFiltroBrechas(brechas) {
   };
 }
 
+/**
+ * Filtros que siguen vigentes con las opciones actuales: un valor que ya no se ofrece (porque su última brecha se
+ * resolvió tras «Actualizar») vuelve a «Todos». Quien guarda la selección debe sustituirla por este resultado; si solo la
+ * oculta, la opción reaparece y el filtro se reactiva solo cuando vuelva a haber una brecha (SC-01, revisión del #54).
+ */
+export function filtrosVigentes(opciones, { apartado = "", responsable = "" } = {}) {
+  const ofrece = (lista, valor) => lista.some((opcion) => opcion.valor === valor);
+  return {
+    apartado: ofrece(opciones.apartados, apartado) ? apartado : "",
+    responsable: ofrece(opciones.responsables, responsable) ? responsable : "",
+  };
+}
+
 /** Brechas que cumplen los filtros elegidos; un filtro vacío («Todos») no excluye nada. Conserva el orden de la API. */
 export function filtrarBrechas(brechas, { apartado = "", responsable = "" } = {}) {
   return brechas.filter((brecha) =>
