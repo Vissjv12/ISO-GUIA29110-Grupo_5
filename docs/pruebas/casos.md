@@ -151,3 +151,12 @@ Automatización: `backend/tests/test_admin_usuarios.py` (6 pruebas con parametri
 
 Pruebas en backend/tests/test_admin_contenido.py. La revisión de la pantalla y de los casos completos
 sigue siendo necesaria para cerrar RF-15; los casos anteriores no acreditan despliegue ni E06.
+
+## Instalador y recarga M7 · Ricardo, 2026-12-08
+
+| ID | Requisito | Precondición | Procedimiento | Resultado esperado | Dueño |
+| --- | --- | --- | --- | --- | --- |
+| CP-ADM-05 | RF-15 | API real, administrador, familias A y B | Crear y seleccionar B; importar ficha; abrir editor; eliminar B sin evaluaciones | Muestra B sin datos de A; importar actualiza lista; el editor permanece visible al abrir; tras borrar selecciona A sin consulta de B inexistente ni error 404 | Ricardo |
+| CP-INST-01 | RNF-02, RNF-05 | Docker Desktop; copia sin .env ni acceso-local.txt | Iniciar, acceder con docente, registrar datos; detener/iniciar y comprobar datos y credenciales | Genera claves, rol evaluador sin Administración, salud y SPA reales; conserva volumen y JWT | Ricardo |
+
+CP-INST-01 es una comprobación local del paquete. CP-RNF-06 sigue exigiendo instalación en otro equipo por alguien ajeno a la implementación.
