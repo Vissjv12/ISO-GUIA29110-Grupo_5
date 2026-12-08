@@ -51,7 +51,7 @@ módulos se muestran y qué acciones se permiten.
 | Registrar organizaciones y crear evaluaciones | Sí | Sí | No |
 | Responder la lista de verificación y adjuntar evidencias | Sí | Sí | No |
 | Gestionar usuarios | Sí | No | No |
-| Registrar familias e importar fichas de normas | Sí | No | No |
+| Registrar, editar y eliminar familias y contenido de normas | Sí | No | No |
 
 : Permisos por rol {#tbl-roles}
 

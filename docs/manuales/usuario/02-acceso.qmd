@@ -68,7 +68,7 @@ La barra de módulos cambia según el rol de la cuenta (@sec-roles):
 | **Biblioteca** | Consultar normas, fichas y documentos oficiales | Sí | Sí | Sí |
 | **Evaluaciones** | Organizaciones, evaluaciones y listas de verificación | Sí | Sí | Solo consulta |
 | **Tablero** | Resultados, brechas, historial y reporte en PDF | Sí | Sí | Sí |
-| **Administración** | Usuarios, familias e importación de fichas | Sí | No | No |
+| **Administración** | Usuarios, familias, importación y gestión de contenido | Sí | No | No |
 
 : Módulos visibles por rol {#tbl-modulos-rol}
 

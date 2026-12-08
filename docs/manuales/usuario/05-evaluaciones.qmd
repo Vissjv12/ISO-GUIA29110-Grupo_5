@@ -95,7 +95,7 @@ actualizan sin recargar la página (@fig-lista-respondida).
 
 | Botón | Código | Cuándo usarlo | Efecto en el porcentaje |
 | --- | :-: | --- | --- |
-| **Cumple** | C | La organización realiza la práctica y tiene evidencia | Suma 1 |
+| **Cumple** | C | La organización realiza la práctica y puede respaldarla con evidencia | Suma 1 |
 | **Parcial** | P | La práctica se realiza de forma incompleta o sin evidencia suficiente | Suma 0,5 y es una brecha |
 | **No cumple** | NC | La práctica no se realiza | Suma 0 y es una brecha |
 | **No aplica** | NA | La práctica no corresponde al contexto de la organización | No se cuenta |
@@ -186,7 +186,8 @@ En el recuadro **Adjuntar un archivo (máximo 10 MiB)** (@fig-evidencia-archivo)
 | --- | --- |
 | Enlace vacío | «Escribe el enlace.» |
 | Enlace con espacios | «El enlace no puede tener espacios.» |
-| Enlace que no empieza con `http://` o `https://` | «El enlace no es válido.» |
+| Enlace que no empieza con `http://` o `https://` (por ejemplo, `ftp://`) | «El enlace debe empezar con http:// o https://.» |
+| Texto que no tiene formato de enlace | «El enlace no es válido.» |
 | Enlace sin descripción | «Escribe una descripción.» |
 | No se eligió un archivo | «Elige un archivo.» |
 | Archivo vacío | «El archivo está vacío.» |

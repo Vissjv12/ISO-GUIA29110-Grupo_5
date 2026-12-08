@@ -1,9 +1,77 @@
 # Problemas frecuentes y glosario {#sec-problemas-glosario}
 
-::: {.callout-note appearance="minimal"}
-Capítulo en redacción.
-:::
+Este capítulo reúne las dudas y los mensajes más habituales durante el uso del sistema, junto con un glosario de
+los términos técnicos y de la familia ISO/IEC 29110 utilizados en este manual.
 
 ## Problemas frecuentes {#sec-problemas}
 
+La @tbl-problemas resume las incidencias más comunes y cómo resolverlas.
+
+| Situación o mensaje | Causa probable | Cómo resolverlo |
+| --- | --- | --- |
+| «Correo o contraseña incorrectos.» | Datos mal escritos o cuenta deshabilitada | Compruebe mayúsculas y espacios. Si persiste, solicite al administrador que verifique si su cuenta está habilitada o le asigne una contraseña nueva (@sec-login-errores) |
+| El sistema vuelve a **Iniciar sesión** al recargar la página o tras varias horas | La sesión se guarda solo en memoria y caduca a las 8 horas | Vuelva a iniciar sesión. Las respuestas y evidencias ya registradas se conservan en el servidor (@sec-logout) |
+| «Failed to fetch» o error de conexión | El servidor no está en marcha o no hay conexión con la API | Compruebe su conexión o confirme con el administrador que el servidor esté disponible |
+| «Su rol no permite esta operación.» | La cuenta tiene rol de consultor o evaluador e intentó una acción reservada a otro rol | Revise los permisos de su rol (@tbl-roles) o pida al administrador los cambios necesarios |
+| No aparece el módulo **Administración** | La cuenta tiene rol de evaluador o consultor | Solo el rol **administrador** accede a ese módulo (@sec-modulos-rol) |
+| En **Evaluaciones** no se pueden marcar ítems ni crear evaluaciones | La cuenta tiene rol de **consultor** | El consultor tiene acceso de solo lectura (@sec-solo-lectura). Use una cuenta de evaluador o administrador para registrar cambios |
+| «Responde el ítem para registrar su detalle y sus evidencias.» | Se abrió **Detalle y evidencias** en un ítem todavía sin respuesta | Marque primero **Cumple**, **Parcial**, **No cumple** o **No aplica** (@sec-valores) |
+| «El enlace debe empezar con http:// o https://.» o «El enlace no es válido.» | El texto no tiene formato URL completo o usa otro protocolo | Escriba la dirección completa empezando por `https://` o `http://`, sin espacios (@sec-evidencia-enlace) |
+| «El archivo supera el máximo de 10 MiB.» o «El archivo está vacío.» | El archivo excede el tamaño permitido o tiene 0 bytes | Comprima o divida el archivo para que no supere 10 MiB y verifique que tenga contenido (@sec-evidencia-archivo) |
+| El cumplimiento de la organización bajó al crear una evaluación nueva | El resumen siempre toma la **evaluación más reciente** de cada norma; una evaluación recién creada sin respuestas aporta 0 % | Complete las respuestas de la evaluación nueva o consulte las evaluaciones anteriores en el historial (@sec-historial) |
+| «No se pudo generar el reporte.» | Error temporal del servidor o sesión vencida | Seleccione **Actualizar** y vuelva a intentar; si la sesión venció, inicie sesión de nuevo (@sec-descarga-reporte) |
+| «El contenido tiene evaluaciones; se conserva el historial.» | Se intentó eliminar una familia o norma que ya tiene evaluaciones registradas | No elimine el contenido evaluado; si necesita actualizar una norma, publique una nueva versión (@sec-editar-contenido) |
+| Al importar una ficha aparece «apartados: la norma tiene *n* ítems; se exigen al menos 5» | La ficha tiene menos de cinco ítems de verificación | Complete la ficha hasta tener al menos cinco ítems válidos y vuelva a importarla (@sec-importar) |
+
+: Solución de problemas frecuentes {#tbl-problemas}
+
 ## Glosario {#sec-glosario}
+
+Acción de mejora
+: Actividad concreta que la organización planifica para cerrar una brecha detectada en un ítem marcado como
+  **Parcial** o **No cumple**. Aparece en el tablero y en el reporte en PDF.
+
+Apartado
+: Agrupación de ítems dentro de una norma, correspondiente a un proceso, actividad o tema (por ejemplo, `GP.1` o
+  `IS.2`). El sistema calcula un porcentaje de cumplimiento por cada apartado.
+
+Brecha
+: Ítem evaluado como **No cumple** o **Parcial**. Indica una práctica que la organización aún no aplica o aplica
+  de forma incompleta. Los ítems sin responder no se listan como brechas.
+
+Cumplimiento (%)
+: Indicador numérico calculado con la fórmula $(C + 0{,}5 \times P) / (T - NA) \times 100$ y truncado a un decimal.
+  A nivel de organización corresponde al promedio simple de la evaluación más reciente de cada norma aplicable.
+
+Entidad muy pequeña (VSE)
+: Del inglés *Very Small Entity*. Empresa, departamento, proyecto u organización de hasta 25 personas dedicada al
+  desarrollo de software o sistemas, audiencia principal de la familia ISO/IEC 29110.
+
+Estado de aplicación
+: Clasificación automática asignada según el porcentaje exacto de cumplimiento: **No iniciado**, **En inicio**,
+  **En progreso**, **Casi conforme**, **Conforme** o **No aplica** (@tbl-estados).
+
+Evidencia
+: Respaldo documental (enlace `http`/`https` o archivo adjunto de hasta 10 MiB) que sustenta la respuesta dada a
+  un ítem de verificación.
+
+Familia de normas
+: Conjunto de normas agrupadas bajo un mismo estándar o marco (por ejemplo, ISO/IEC 29110). El sistema permite
+  registrar familias adicionales desde **Administración** sin modificar el código fuente.
+
+Ficha de norma
+: Documento estructurado (JSON o YAML) que describe una parte de la familia (código, títulos, edición, propósito,
+  introducción propia, audiencia, normas vinculadas, enlace oficial, tipo de acceso, fuentes y lista de
+  verificación).
+
+Ítem de verificación
+: Elemento comprobable de una lista de verificación que se responde como **Cumple** (C), **Parcial** (P),
+  **No cumple** (NC) o **No aplica** (NA).
+
+Perfil Básico
+: Perfil del grupo genérico de ISO/IEC 29110 orientado a entidades muy pequeñas que desarrollan un proyecto de
+  software a la vez. Comprende los procesos de Gestión del Proyecto (GP) e Implementación de Software (IS).
+
+Rol de usuario
+: Nivel de permisos asignado a cada cuenta: **Administrador** (gestión total), **Evaluador** (evaluaciones y
+  consulta) o **Consultor** (solo consulta y descarga de reportes).
