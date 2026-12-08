@@ -167,9 +167,11 @@ los completa y el CL los aprobó el 2026-12-05:
 - **Todo NA:** el porcentaje queda nulo, el estado es «No aplica» y el tablero y el reporte muestran «—».
 - **Exactitud:** el estado se calcula con el valor exacto (fracciones, no coma flotante) y el porcentaje se
   muestra truncado a un decimal. Así «En inicio» nunca aparece junto a «40,0 %».
-- **Agregación:** el porcentaje de una norma pondera por ítem; el de una organización es el promedio simple de
-  sus normas evaluadas, excluyendo las que no aplican. La regla sobre cuál evaluación usar si una norma tiene
-  varias y el tratamiento de un «Cumple» sin evidencia siguen sujetos a una decisión del CL por registrar en E06.
+- **Agregación:** el porcentaje de una norma pondera por ítem. El de una organización es el promedio simple de
+  sus normas evaluadas, excluyendo las que no aplican. El CL aprobó el 2026-12-07 la evaluación más reciente de
+  cada norma, por fecha y luego por ID mayor, incluso si está vacía. Una evaluación nueva sin respuestas aporta
+  0 % y «No iniciado». Las anteriores siguen en el historial. Queda pendiente decidir el tratamiento de un
+  «Cumple» sin evidencia. [Decisiones del CL](../requisitos/decisiones-cl-2026-12-07.md).
 
 ### 3.5 Verificación y validación
 
@@ -178,7 +180,7 @@ los completa y el CL los aprobó el 2026-12-05:
 | Criterios de aceptación de RF-01 a RF-04, RF-13, RF-15, RF-16 y RNF | Julio, Jordy, Ricardo | Redactados | E05 §3 y §4 |
 | Criterios de RF-05 a RF-12 y RF-14 | Andrés | Confirmados y ajustados en E05 v0.4 | E05 v0.4 §3 y E09b, PR #43 |
 | Verificación documental de E05 | Andrés (QA) | Dictamen firmado: verificada con observaciones | `docs/requisitos/verificacion-e05.md` §5, PR #43 |
-| Ajustes posteriores al dictamen | Julio | Introducción y fecha actualizadas (H-02), contraste del RNF-07 definido. Pendiente de comprobar en la versión consolidada | E05 §1 y §4 |
+| Ajustes posteriores al dictamen | Julio | E05 v0.5 candidata: introducción y fecha actualizadas (H-02), contraste del RNF-07 y regla aprobada de la evaluación más reciente. Pendiente de confirmación de Andrés | E05 §§1, 3 y 4 |
 | Validación con el cliente | Ricardo (CL) con Julio | Pendiente de sesión y decisión del cliente simulado | E06 |
 
 ## 4. Arquitectura
@@ -435,7 +437,7 @@ las ejecuciones de GitHub Actions de los PR #37, #38 y #39.
 | --- | --- | --- |
 | RF-01 a RF-04 | CP-M1-01 a 03, CP-M2-01, CP-M3-01, CP-BASE-03, CP-BASE-04 | API aprobada en Pytest; interfaz comprobada manualmente en Chrome y contra la API real (2026-12-06) |
 | RF-05 a RF-08 | CP-EVAL-01 a CP-EVAL-18 | Aprobados en Pytest (CP-EVAL-01 a 12 y 15 a 18); CP-EVAL-13 comprobado a mano en la pantalla; [PENDIENTE: CP-EVAL-14, cuando exista la ficha 29110-5-1-2] |
-| RF-09 y RF-10 | CP-CALC-01 a 21, CP-BASE-16, CP-BASE-17, CP-M5-01 a 03, 06 a 08, 12 y 14 | Aprobados en Pytest; [PENDIENTE: CP-M5-13 (C sin evidencia) y la regla de CP-M5-07 esperan la decisión del CL] |
+| RF-09 y RF-10 | CP-CALC-01 a 21, CP-BASE-16, CP-BASE-17, CP-M5-01 a 03, 06 a 08, 12 y 14 | Aprobados en Pytest. El CL aprobó la regla de CP-M5-07 el 2026-12-07. CP-M5-13 (C sin evidencia) sigue pendiente de decisión. |
 | RF-11, RF-12 y RF-14 | CP-M5-04, 05, 09, 10, 11 y 15 | API aprobada en Pytest; tablero, gráficos, brechas e historial comprobados a mano (CP-M5-11) |
 | RF-13 | CP-M6-01 a CP-M6-07 | CP-M6-01 a 05 aprobados en Pytest; CP-M6-06 y 07 aprobados en `node --test`; [PENDIENTE: comprobar el botón del tablero en el navegador] |
 | RF-15 | CP-BASE-11 a CP-BASE-15, CP-SEG-02 a CP-SEG-05 | Parcial: familias, importación y usuarios aprobados; falta editar y eliminar familias y contenido |
@@ -460,10 +462,10 @@ las ejecuciones de GitHub Actions de los PR #37, #38 y #39.
 | Módulo | Estado | Pendiente | Responsable |
 | --- | --- | --- | --- |
 | M1, M2, M3 | Interfaz y API implementadas y comprobadas juntas | Selector de familia en la interfaz; repetir la prueba del catálogo con las 14 normas | Julio |
-| M4, M5 | Implementados e integrados (PR #39) | Decisiones del CL: código para un ítem de otra norma (404 o 422), regla de la evaluación más reciente (hoy una evaluación nueva y vacía deja la organización en 0 %) y campo `respuesta_id`; CP-EVAL-14 con la ficha 29110-5-1-2 | Andrés; Ricardo (CL) |
+| M4, M5 | Implementados e integrados (PR #39). Decisiones de 404/422, evaluación más reciente y `respuesta_id` registradas en el PR #45 | Decidir C sin evidencia y ejecutar CP-EVAL-14 cuando se integre la ficha 29110-5-1-2 | Andrés; Ricardo (CL) |
 | M6 | Servicio y ruta integrados; botón colocado en el tablero (PR en revisión) | Fusionar el PR y comprobar la descarga en el navegador | Jordy |
 | M7 | Familias, importación, roles, usuarios y pantalla integrados | Editar y eliminar familias y contenido | Ricardo |
-| Contenido | 8 de 14 normas cargadas | Fichas de 29110-5-1-1 a 5-1-4 y 5-6-1/5-6-2 | Andrés y Ricardo |
+| Contenido | 12 de 14 fichas integradas en `develop` con el PR #45 | Integrar 29110-5-1-1 y 29110-5-1-2 y repetir la comprobación del catálogo completo | Andrés; Julio para la comprobación |
 | Despliegue | Ejecución local documentada | URL pública y usuario de prueba para el docente | Ricardo y Jordy |
 
 ## 9. Aplicación del Perfil Básico de ISO/IEC 29110
@@ -478,7 +480,7 @@ Las evidencias completas están en la carpeta de evidencias (entregable 4); esta
 | GP.3 Evaluación y control | Acciones correctivas (E11) y solicitudes de cambio | `docs/gestion/acciones-correctivas.md`, `docs/gestion/cambios/` | AC-01 a AC-04; [PENDIENTE: SC-01 y SC-02] |
 | GP.4 Cierre | Acta de aceptación (E20) | `docs/gestion/acta-aceptacion.md` | [PENDIENTE: al cierre] |
 | IS.1 Inicio | Revisión del plan por el equipo | Acta de arranque (E00) | E00 v0.3 |
-| IS.2 Requisitos | Especificación (E05) y validación (E06) | `docs/requisitos/` | Criterios completos en E05 v0.3 (RF-05 a RF-14 propuestos); [PENDIENTE: verificación y validación] |
+| IS.2 Requisitos | Especificación (E05) y validación (E06) | `docs/requisitos/` | E05 v0.4 verificada con observaciones en el PR #43. E05 v0.5 candidata, pendiente de confirmación de QA y sesión de validación E06 con el CL. |
 | IS.3 Diseño | Arquitectura (E07a), modelo de datos (E07b), contrato API, trazabilidad (E08) | `docs/diseno/`, `docs/api/`, `docs/pruebas/trazabilidad.md` | v0.2 |
 | IS.4 Construcción | Código con pruebas unitarias | `backend/`, `frontend/` | M1 a M5 y M7 integrados; 156 pruebas aprobadas en `develop` y 160 con el PR de M6 |
 | IS.5 Integración y pruebas | Plan, casos e informe de pruebas (E09a, E09b, E15) | `docs/pruebas/` | En curso |
