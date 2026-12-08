@@ -40,6 +40,7 @@ Cerrar la pestaña del navegador no detiene el contenedor. Se debe volver a inic
 
 | Variable de `.env` | Uso |
 | --- | --- |
+| COMPOSE_PROJECT_NAME | Identifica los recursos Docker; inicialmente iso-guia. Conservarlo para reutilizar el volumen |
 | ISO_GUIA_PUERTO | Puerto local; 8080 inicialmente |
 | JWT_SECRET | Clave aleatoria estable para firmar tokens; conservarla |
 | ADMIN_CORREO / ADMIN_PASSWORD | Administrador inicial de una base nueva |
