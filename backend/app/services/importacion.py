@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import logging
+from hashlib import sha256
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -19,7 +20,7 @@ from typing import Any
 from jsonschema import Draft202012Validator, FormatChecker
 from sqlalchemy.orm import Session
 
-from app.models import Apartado, Familia, Item, Norma, NormaVersion
+from app.models import Apartado, Familia, Item, Norma, NormaVersion, CargaSemilla
 from app.repositories import contenido as repo
 
 log = logging.getLogger(__name__)
@@ -133,6 +134,11 @@ def cargar_directorio(db: Session, directorio: Path, ruta_esquema: Path) -> dict
         return informe
     archivos = sorted(directorio.glob("*.json"), key=lambda ruta: repo.clave_codigo(ruta.stem))
     for archivo in archivos:
+        huella = sha256(archivo.read_bytes()).hexdigest()
+        semilla = db.get(CargaSemilla, archivo.name)
+        if semilla is not None and semilla.huella == huella:
+            informe["sin_cambios"].append(archivo.name)
+            continue
         try:
             ficha = json.loads(archivo.read_text(encoding="utf-8"))
             nombre_familia = ficha.get("familia") if isinstance(ficha, dict) else None
@@ -144,10 +150,13 @@ def cargar_directorio(db: Session, directorio: Path, ruta_esquema: Path) -> dict
                 db.add(familia)
                 db.flush()
             publicar_norma(db, familia, ficha, ruta_esquema)
+            db.merge(CargaSemilla(archivo=archivo.name, huella=huella))
             db.commit()
             informe["publicadas"].append(archivo.name)
         except FichaSinCambios:
             db.rollback()
+            db.merge(CargaSemilla(archivo=archivo.name, huella=huella))
+            db.commit()
             informe["sin_cambios"].append(archivo.name)
         except (FichaNoValida, json.JSONDecodeError) as error:
             db.rollback()

@@ -54,7 +54,7 @@ Esta regla es nueva. La guía no dice cómo pasar del porcentaje de una norma al
 | Organización | **Promedio simple** de los porcentajes exactos de las normas evaluadas. Una norma «No aplica» se excluye; una «No iniciado» cuenta como 0 |
 | Organización sin normas evaluadas | 0 %, «No iniciado» |
 | Organización con todas sus normas «No aplica» | Sin porcentaje, «No aplica» |
-| Norma evaluada varias veces | De cada norma cuenta su **evaluación más reciente**, por fecha y, si empatan, por `id` mayor. Es la regla que implementa `GET /organizaciones/{id}/resumen`; **pendiente de decisión del CL** (CP-M5-07). Las evaluaciones anteriores siguen en el historial (RF-14) |
+| Norma evaluada varias veces | De cada norma cuenta su **evaluación más reciente**, por fecha y, si empatan, por `id` mayor. Es la regla que implementa `GET /organizaciones/{id}/resumen`; **aprobada por el CL el 2026-12-07**, incluso si está vacía (CP-M5-07). Las evaluaciones anteriores siguen en el historial (RF-14) |
 
 El estado de la organización se clasifica con el promedio exacto, con la misma tabla del §2. Es «No iniciado»
 solo si ninguna de las normas promediadas (las que no son «No aplica») tiene respuestas.
@@ -110,3 +110,10 @@ por Jordy. El estado sigue siendo «No aplica». Esta decisión no valida E05/E0
 
 Base revisada: propuesta de Andrés del PR #5, commit d6fb784. La decisión se entrega en el PR de diseño
 de Ricardo para incorporarla al PR #5 al resolver sus conflictos, conservando los casos CP-CALC del autor.
+
+
+## Decisión complementaria del CL, 2026-12-07
+
+Apruebo seleccionar la última evaluación de cada norma por fecha e id, aunque no tenga respuestas.
+En ese caso aporta 0/No iniciado y conserva anteriores en historial. Evidencia: aprobación expresa de Ricardo
+en el chat, registrada en docs/requisitos/decisiones-cl-2026-12-07.md.
