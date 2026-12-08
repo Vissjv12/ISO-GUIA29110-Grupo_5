@@ -88,3 +88,15 @@ Los usuarios evaluador y consultor no tienen ese acceso.
 
 Esta entrega cubre cuentas, alta de familias y publicación de versiones. La edición/eliminación de familias
 existentes y la eliminación de contenido no están disponibles todavía. M7 sigue parcialmente implementado.
+
+
+### M7: edición y eliminación (Ricardo, 2026-12-07)
+
+Selecciona la familia en Administración. Usa Guardar familia para editar nombre/descripción. Renombrarla
+publica las fichas vigentes con el nombre nuevo y conserva las versiones históricas. Eliminar familia
+retira su contenido solo si ninguna norma tiene evaluaciones; de lo contrario muestra 409 y no borra nada.
+
+En Contenido, Editar carga la ficha en el editor. Cambia campos, apartados e ítems y publica una versión;
+la evaluación anterior conserva sus datos. Los botones Eliminar de norma, apartado o ítem piden confirmación.
+El servidor rechaza retirar contenido evaluado. Retirar un ítem/apartado también debe dejar una ficha válida
+con al menos cinco ítems: un error 422 no cambia el catálogo. No hay borrado silencioso de evaluaciones.

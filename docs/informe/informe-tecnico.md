@@ -81,40 +81,43 @@ La serie sigue cambiando. En 2024 se publicaron nuevas versiones de las Partes 1
 guía de desarrollo ágil (Parte 5-4) (ISO/IEC, 2024a, 2025b). Por eso, quien quiera aplicarla necesita una
 herramienta que le permita consultar cada parte y registrar de forma ordenada y trazable cuánto la cumple.
 
-**Necesidad.** Una VSE que quiere adoptar la familia ISO/IEC 29110 no tiene una vista única de sus partes, de su
-acceso oficial ni de su grado de aplicación. Hoy tendría que revisar cada documento por separado y llevar el
-cumplimiento en hojas sueltas.
+**Necesidad.** Una VSE que quiere adoptar ISO/IEC 29110 necesita identificar las partes pertinentes, localizar
+sus fuentes oficiales y registrar el cumplimiento de sus prácticas y las evidencias que lo sustentan. El proyecto
+reúne estas actividades en una biblioteca y una herramienta de evaluación.
 
 **Objetivo.** Desarrollar una aplicación web que presente cada parte de la familia ISO/IEC 29110, dirija a su
 documento oficial respetando los derechos de autor, gestione listas de verificación por norma y calcule el
 porcentaje de cumplimiento y el estado de aplicación de una organización.
 
-**Alcance.** El sistema cubre los módulos M1 a M7 de la Tabla 1 de la guía, los requisitos RF-01 a RF-15 y
+**Alcance.** El alcance acordado en E01 v1.0 incluye los módulos M1 a M7 de la Tabla 1 de la guía, los requisitos RF-01 a RF-15 y
 RNF-01 a RNF-07, y el requisito RF-16 del equipo (selección de la familia activa), que hace verificable la
 extensibilidad que pide la sección 4.1. Quedan fuera la redistribución de documentos ISO de pago, la
 certificación real de organizaciones y el procesamiento de pagos (E01 §3). M6 exporta a PDF; la hoja de cálculo
-queda fuera del plan (ADR 0003).
+queda fuera del plan (ADR 0003). El escenario académico acordado es SoftAndes S.A.S., una organización ficticia
+de cuatro personas que aplica el Perfil Básico (E01 §1). La sección 8 detalla el estado de implementación.
 
-**Metodología.** El equipo gestiona su propio proyecto con el Perfil Básico de ISO/IEC 29110 (procesos GP e IS),
-con un ciclo de vida predictivo por hitos. Cada producto de trabajo tiene un identificador (E00 a E20) y su
+**Metodología.** El equipo gestiona su proyecto con el Perfil Básico de ISO/IEC 29110 (procesos GP e IS).
+El ciclo de vida acordado es ágil incremental, con entregas por pull request (PR) y revisión por hitos (E02 §1).
+Cada producto de trabajo tiene un identificador (E00 a E20) y su
 evidencia está en la carpeta `docs/` del repositorio. La sección 9 de este informe resume esa aplicación.
 
 ## 3. Requisitos
 
-**Analista:** Julio Blacio (AN) · **Documento fuente:** E05, `docs/requisitos/especificacion.md` (v0.3)
+**Analista:** Julio Blacio (AN) · **Documento fuente:** E05, `docs/requisitos/especificacion.md`
 
 **Verificación:** Andrés Cedeño (QA) · **Validación:** Ricardo Lainez (CL simulado), E06
 
-**Estado de la especificación:** [PENDIENTE: verificada y validada. A la fecha, E05 está en borrador y la sesión
-de validación con el CL está propuesta para el 2026-12-07].
+**Estado de la especificación al 2026-12-07.** Andrés verificó E05 v0.4 con observaciones en el
+[PR #43](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/43). La validación con el cliente simulado
+y el registro de su decisión en E06 siguen pendientes.
 
 ### 3.1 Usuarios y roles
 
 | Rol | Permisos |
 | --- | --- |
-| Administrador | Gestiona familias, normas, apartados, ítems y usuarios; importa contenido JSON o YAML |
-| Evaluador | Registra organizaciones, evalúa, adjunta evidencias y exporta reportes |
-| Consultor | Consulta la biblioteca, las fichas, los tableros y los reportes |
+| Administrador | Gestiona familias, normas, apartados, ítems y usuarios, e importa fichas JSON o YAML. También puede realizar las operaciones del evaluador. |
+| Evaluador | Registra organizaciones y evaluaciones, marca ítems y adjunta evidencias. Puede consultar y exportar reportes. |
+| Consultor | Consulta la biblioteca, las fichas, el historial y los tableros, y descarga reportes. |
 
 ### 3.2 Requisitos funcionales
 
@@ -130,7 +133,7 @@ está en E05 §3.
 | RF-05 | Registrar organizaciones o proyectos con nombre, tamaño y perfil objetivo | Alta | M4 | Andrés |
 | RF-06 | Lista de verificación por parte, organizada por proceso, actividad y tarea | Alta | M4 | Andrés |
 | RF-07 | Marcar cada ítem como C, P, NC o NA | Alta | M4 | Andrés |
-| RF-08 | Adjuntar evidencias por ítem y registrar observación, responsable y fecha | Media | M4 | Andrés |
+| RF-08 | Adjuntar evidencias por ítem y registrar observación, responsable, fecha y acción de mejora | Media | M4 | Andrés |
 | RF-09 | Calcular el porcentaje de cumplimiento por norma, proceso y organización | Alta | M5 | Andrés |
 | RF-10 | Asignar el estado de aplicación según la Tabla 4 | Alta | M5 | Andrés |
 | RF-11 | Tablero con indicadores y gráficos de avance | Alta | M5 | Andrés |
@@ -144,13 +147,13 @@ está en E05 §3.
 
 | ID | Atributo | Criterio de aceptación | Responsable |
 | --- | --- | --- | --- |
-| RNF-01 | Usabilidad | Un usuario nuevo marca un ítem en un máximo de dos clics desde la ficha de la norma | Julio |
+| RNF-01 | Usabilidad | Desde la ficha y con una evaluación disponible, un usuario nuevo con permiso marca un ítem en un máximo de dos clics, incluido el clic que lo marca | Julio |
 | RNF-02 | Persistencia | Las evaluaciones se conservan al cerrar y volver a abrir el sistema | Ricardo |
-| RNF-03 | Seguridad | Contraseña cifrada con hash; los roles limitan quién edita y quién consulta | Ricardo |
-| RNF-04 | Rendimiento | La ficha y su lista de verificación cargan en menos de 2 s en un equipo de laboratorio | Andrés |
-| RNF-05 | Mantenibilidad | Código en Git, README, instrucciones de instalación y comentarios en los módulos principales | Todos |
-| RNF-06 | Portabilidad | El sistema se instala en otro equipo siguiendo el manual técnico | Ricardo y Jordy |
-| RNF-07 | Accesibilidad | Contraste legible, texto alternativo en imágenes y navegación con teclado | Julio |
+| RNF-03 | Seguridad | Las contraseñas se almacenan como hashes y los roles limitan las operaciones de edición y consulta | Ricardo |
+| RNF-04 | Rendimiento | Diez cargas de la ficha, la lista y el tablero, con una evaluación completa de 29110-5-1-2 en un equipo de laboratorio, deben tardar menos de 2 s cada una | Andrés |
+| RNF-05 | Mantenibilidad | Código en Git, README con instalación para `backend`, `frontend` y `scripts`, comentario inicial o docstring en módulos principales y CI en verde | Todos |
+| RNF-06 | Portabilidad | Una persona ajena a la implementación instala y ejecuta el sistema en otro equipo siguiendo solo el manual técnico y registra el resultado | Ricardo y Jordy |
+| RNF-07 | Accesibilidad | Operación con teclado, foco visible, alternativa textual en imágenes informativas y contraste WCAG 2.2 AA de al menos 4,5:1 para texto normal y 3:1 para texto grande | Julio |
 
 ### 3.4 Reglas de negocio del cálculo
 
@@ -165,16 +168,18 @@ los completa y el CL los aprobó el 2026-12-05:
 - **Exactitud:** el estado se calcula con el valor exacto (fracciones, no coma flotante) y el porcentaje se
   muestra truncado a un decimal. Así «En inicio» nunca aparece junto a «40,0 %».
 - **Agregación:** el porcentaje de una norma pondera por ítem; el de una organización es el promedio simple de
-  sus normas evaluadas, excluyendo las que no aplican.
+  sus normas evaluadas, excluyendo las que no aplican. La regla sobre cuál evaluación usar si una norma tiene
+  varias y el tratamiento de un «Cumple» sin evidencia siguen sujetos a una decisión del CL por registrar en E06.
 
 ### 3.5 Verificación y validación
 
-| Actividad | Responsable | Estado al 2026-12-06 | Evidencia |
+| Actividad | Responsable | Estado al 2026-12-07 | Evidencia |
 | --- | --- | --- | --- |
 | Criterios de aceptación de RF-01 a RF-04, RF-13, RF-15, RF-16 y RNF | Julio, Jordy, Ricardo | Redactados | E05 §3 y §4 |
-| Criterios de RF-05 a RF-12 y RF-14 | Andrés | Propuestos por Jordy (GP) a partir de los casos CP-EVAL, CP-M5 y CP-CALC de Andrés; [PENDIENTE: confirmación de Andrés] | E05 v0.3 §3; E09b |
-| Verificación documental de E05 | Andrés (QA) | Registro preparado con la lista por requisito y 7 hallazgos; [PENDIENTE: dictamen de Andrés] | `docs/requisitos/verificacion-e05.md`; E05 §7 |
-| Validación con el cliente | Ricardo (CL) | [PENDIENTE: sesión propuesta para el 2026-12-07] | E06 |
+| Criterios de RF-05 a RF-12 y RF-14 | Andrés | Confirmados y ajustados en E05 v0.4 | E05 v0.4 §3 y E09b, PR #43 |
+| Verificación documental de E05 | Andrés (QA) | Dictamen firmado: verificada con observaciones | `docs/requisitos/verificacion-e05.md` §5, PR #43 |
+| Ajustes posteriores al dictamen | Julio | Introducción y fecha actualizadas (H-02), contraste del RNF-07 definido. Pendiente de comprobar en la versión consolidada | E05 §1 y §4 |
+| Validación con el cliente | Ricardo (CL) con Julio | Pendiente de sesión y decisión del cliente simulado | E06 |
 
 ## 4. Arquitectura
 
@@ -196,7 +201,9 @@ El flujo de una petición es: la interfaz llama a la API → la ruta valida la e
 la regla de negocio → el repositorio consulta la base de datos. La interfaz nunca consulta la base de datos ni
 calcula el cumplimiento; el cálculo vive solo en el servicio `cumplimiento.py`, independiente de FastAPI.
 
-[PENDIENTE: Figura 1, diagrama de componentes exportado desde el diagrama Mermaid de E07a §3].
+![Figura 1. Arquitectura por capas](figuras/figura-1-arquitectura.png)
+
+Nota. Elaboración propia a partir de E07a; fuente editable SVG en figuras/.
 
 ### 4.2 Componentes por módulo
 
@@ -269,7 +276,7 @@ La guía exige que se puedan agregar otras familias, como ISO 9001 o ISO/IEC 250
 El backend se configura con variables de entorno (`DATABASE_URL`, `JWT_SECRET`, `TOKEN_EXPIRE_MINUTES`,
 `EVIDENCE_DIR`, `CORS_ORIGINS`, `ADMIN_CORREO` y `ADMIN_PASSWORD`), documentadas en `backend/README.md`. Al
 iniciar, crea las tablas, carga las fichas de `contenido/normas/` y crea el administrador inicial si no hay
-usuarios. [PENDIENTE: alojamiento, URL pública y usuario de prueba para el docente (entregable 2 de la Tabla 9)].
+usuarios. Preparé un contenedor de mismo origen con volumen persistente (docs/entrega/despliegue.md). Alojamiento, URL y usuario docente siguen pendientes; el paquete no acredita despliegue ejecutado.
 
 ## 5. Modelo de datos
 
@@ -279,7 +286,9 @@ usuarios. [PENDIENTE: alojamiento, URL pública y usuario de prueba para el doce
 
 ### 5.1 Diagrama entidad-relación
 
-[PENDIENTE: Figura 2, diagrama ER exportado desde el diagrama Mermaid de E07b].
+![Figura 2. Relaciones principales del modelo](figuras/figura-2-er.png)
+
+Nota. Elaboración propia a partir de E07b; proyección de relaciones y claves principales. Diccionario completo en §5.2.
 
 Relaciones principales:
 
@@ -530,3 +539,6 @@ https://docs.sqlalchemy.org/
 SQLite. (s. f.). *SQLite documentation*. Recuperado el 6 de diciembre de 2026, de https://www.sqlite.org/docs.html
 
 [PENDIENTE: agregar las referencias de cada norma citada en las fichas (`docs/fuentes/`) si el informe las cita].
+
+
+**Revisión de Ricardo (§§4–6), 2026-12-07:** incorporé figuras editables y confirmé el diseño contra los modelos y servicios integrados. La entrega de nuevas operaciones M7 y cuatro fichas requiere integración del PR de cierre. No atribuyo URL, pruebas de instalación externa ni catálogo completo a esta revisión.

@@ -88,3 +88,12 @@ ID es entero positivo interno; FK es clave foránea. Código identifica contenid
 Andrés confirma relaciones de evaluaciones, respuestas y evidencias, versionado y datos de resumen.
 Julio confirma id interno en índice, códigos por familia y vínculos. Jordy confirma consumo desde M6.
 Este diseño está en borrador; no acredita migraciones, persistencia probada ni cierre de AC-02.
+
+
+## Control de carga inicial (2026-12-07)
+
+Añadí CargaSemilla(archivo PK, huella SHA-256), registro técnico sin FK hacia contenido editable.
+Si un archivo ya fue importado y no cambió, reiniciar no repone normas borradas ni revierte ediciones
+hechas en M7. Si cambia el archivo de origen, se procesa de nuevo con la validación habitual.
+Las bases existentes deben respaldarse antes de actualizar; el control se registra en la primera
+carga con esta versión. La creación de tabla se realiza con create_all; no altera tablas anteriores.

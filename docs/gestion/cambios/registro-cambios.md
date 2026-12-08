@@ -23,5 +23,5 @@
 
 | SC | Fecha | Solicitante | Resumen | Estado | Decisión | Implementa | PR | Cierre |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SC-01 | [PENDIENTE] | Ricardo (CL simulado) | Filtro y exportación de brechas | Evaluada (borrador) | [PENDIENTE: CL]. Recomendación del GP: aceptar el filtro y diferir la hoja de cálculo (ADR 0003) | Andrés (filtro) | | |
-| SC-02 | [PENDIENTE] | Ricardo (CL simulado) | Login con Google | Evaluada (borrador) | [PENDIENTE: CL]. Recomendación del GP: rechazar (alcance, seguridad y calendario) | — | | |
+| SC-01 | 2026-12-07 | Ricardo (CL simulado) | Filtro y exportación de brechas | Aceptada en parte | Apruebo filtro; difiero Excel | Andrés (filtro) | Pendiente | Abierta hasta verificar filtro |
+| SC-02 | 2026-12-07 | Ricardo (CL simulado) | Login con Google | Rechazada | Rechazo para esta entrega | No aplica | No aplica | 2026-12-07, por rechazo |

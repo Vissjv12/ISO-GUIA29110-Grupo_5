@@ -88,3 +88,12 @@ La contraseña de alta es obligatoria; en edición se omite para conservarla (8 
 Frontend: configurar VITE_API_URL=http://localhost:8000, usar el login real y abrir Administración.
 La sesión permanece en memoria; cerrar sesión o recargar requiere ingresar de nuevo. El modo mock es
 consultor y no simula administración. Crear familia e importar JSON/YAML usan las rutas de la base común.
+
+
+## M7: cambios y carga semilla (2026-12-07)
+
+La edición de familias publica versiones del contenido al renombrar; eliminar familia/norma/apartado/ítem
+se rechaza con 409 si hay evaluaciones. Retirar ítems/apartados publica una versión y valida el mínimo
+de cinco ítems. CargaSemilla registra huellas de los JSON de arranque: si no cambiaron, no revierte
+ediciones ni repone borrados de Administración. Respalde la BD existente antes de actualizar.
+Para ejecución con frontend en el mismo origen consulte docs/entrega/despliegue.md.
