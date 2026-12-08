@@ -1,0 +1,9 @@
+# Problemas frecuentes y glosario {#sec-problemas-glosario}
+
+::: {.callout-note appearance="minimal"}
+Capítulo en redacción.
+:::
+
+## Problemas frecuentes {#sec-problemas}
+
+## Glosario {#sec-glosario}

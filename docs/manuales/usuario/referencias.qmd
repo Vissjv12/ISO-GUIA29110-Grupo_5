@@ -1,0 +1,9 @@
+# Referencias {.unnumbered}
+
+::: {.callout-note appearance="minimal"}
+Capítulo en redacción.
+:::
+
+## Documentación del proyecto
+
+## Normas y guías citadas

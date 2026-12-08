@@ -1,0 +1,213 @@
+# Evaluaciones y lista de verificación (M4) {#sec-evaluaciones}
+
+El módulo **Evaluaciones** permite registrar las organizaciones que se van a evaluar, crear una evaluación de
+una norma y responder su **lista de verificación**, ítem por ítem, con su detalle y sus evidencias. El porcentaje
+de cumplimiento y el estado de aplicación los calcula el sistema a medida que se responde.
+
+::: {.callout-note}
+**Nota.** Para registrar organizaciones, crear evaluaciones y responder ítems se necesita una cuenta de
+**evaluador** o **administrador**. El **consultor** puede abrir las evaluaciones y ver sus respuestas y
+evidencias, pero no cambiarlas (@sec-solo-lectura).
+:::
+
+## Registro de una organización {#sec-organizacion}
+
+Al abrir **Evaluaciones**, la primera sección es **Organización** (@fig-eval-inicio):
+
+1. **Organización evaluada**: lista desplegable con las organizaciones registradas. Debajo se muestran el número
+   de personas y el perfil objetivo de la organización elegida. Si solo hay una, el sistema la elige
+   automáticamente.
+2. **Registrar organización**: abre el formulario para agregar una organización nueva.
+
+![Sección Organización del módulo Evaluaciones](capturas/05-01-evaluaciones-inicio.png){#fig-eval-inicio width=100%}
+
+Para registrar una organización, seleccione **Registrar organización** y complete el formulario
+(@fig-registrar-org):
+
+1. **Nombre**: nombre de la organización o del proyecto, por ejemplo «SoftAndes S.A.S.».
+2. **Número de personas**: tamaño del equipo; debe ser un número entero de 1 o más.
+3. **Perfil objetivo**: perfil de ISO/IEC 29110 que la organización quiere alcanzar: **Entrada**, **Básico**,
+   **Intermedio** o **Avanzado**.
+4. **Guardar organización**: registra la organización, que queda elegida en la lista.
+5. **Cancelar**: cierra el formulario sin guardar.
+
+![Formulario para registrar una organización](capturas/05-02-registrar-organizacion.png){#fig-registrar-org width=100%}
+
+Si falta un dato o no es válido, el formulario no se guarda y muestra el motivo en rojo
+(@fig-registrar-org-error). Corrija el campo y seleccione de nuevo **Guardar organización**.
+
+| Situación | Mensaje |
+| --- | --- |
+| El nombre está vacío | «Escribe el nombre de la organización.» |
+| El número de personas es 0, negativo o decimal | «El número de personas debe ser un entero de 1 o más.» |
+
+: Mensajes del registro de una organización {#tbl-errores-org}
+
+![Mensaje de error por un número de personas no válido](capturas/05-03-organizacion-error.png){#fig-registrar-org-error width=100%}
+
+## Creación de una evaluación {#sec-nueva-evaluacion}
+
+Con la organización elegida, debajo aparece la sección **Evaluaciones de** *nombre de la organización*. Contiene
+la tabla de sus evaluaciones, de la más reciente a la más antigua, con la **norma**, la **fecha**, el
+**cumplimiento** y el **estado** de cada una, y el botón **Abrir lista** para retomarla.
+
+Para crear una evaluación nueva, en el recuadro **Nueva evaluación** (@fig-nueva-evaluacion):
+
+1. Abra la lista **Norma a evaluar** y elija la norma, por ejemplo `29110-5-4 · Guía de desarrollo ágil`.
+2. Seleccione **Crear evaluación**. El botón cambia a «Creando…» y, al terminar, se abre la lista de verificación
+   de la nueva evaluación.
+
+Si se selecciona **Crear evaluación** sin elegir una norma, aparece el mensaje «Elige la norma que se va a
+evaluar.».
+
+![Elección de la norma para una nueva evaluación](capturas/05-04-nueva-evaluacion.png){#fig-nueva-evaluacion width=100%}
+
+::: {.callout-important}
+**Importante.** Cada evaluación es **nueva**: empieza con todos los ítems sin responder y no modifica las
+evaluaciones anteriores de la misma organización y norma. Así se conserva el historial que muestra el tablero
+(@sec-historial). Para continuar una evaluación ya empezada, no cree otra: use **Abrir lista** en la tabla de
+evaluaciones.
+:::
+
+## Lista de verificación {#sec-lista}
+
+La lista de verificación reúne los ítems de la norma evaluada, agrupados por **apartado** (proceso, actividad o
+tarea) en el orden de la ficha. Sus partes se señalan en la @fig-lista:
+
+1. **Encabezado**: norma evaluada, organización, fecha de la evaluación y nombre del evaluador.
+2. **Cumplimiento**: porcentaje y estado de aplicación de la evaluación, con una barra que indica cuántos ítems
+   se han respondido, por ejemplo «17 de 17 ítems respondidos». Debajo, una barra de colores cuenta los ítems por
+   respuesta: Cumple (verde), Parcial (amarillo), No cumple (rojo), No aplica (gris) y Sin responder.
+3. **Botones de la lista**: **Solo pendientes** (@sec-pendientes), **Ver tablero**, que abre el resultado en el
+   tablero (@sec-tablero), y **Cerrar lista**, que vuelve a la tabla de evaluaciones.
+4. **Apartado**: código y nombre del apartado, por ejemplo «E1 Reunión de visión del proyecto», y a la derecha su
+   porcentaje. Al seleccionar el título, el apartado se pliega o se despliega.
+5. **Ítem**: código y enunciado del ítem, con los botones de respuesta **Cumple**, **Parcial**, **No cumple** y
+   **No aplica**.
+
+![Lista de verificación de la norma 29110-5-4](capturas/05-05-lista-nueva.png){#fig-lista width=100%}
+
+### Valores de respuesta: C, P, NC y NA {#sec-valores}
+
+Para responder un ítem, seleccione uno de sus cuatro botones. La respuesta **se guarda sola** en ese momento:
+no hay un botón para guardar la lista, y el cumplimiento, el estado y los porcentajes de los apartados se
+actualizan sin recargar la página (@fig-lista-respondida).
+
+| Botón | Código | Cuándo usarlo | Efecto en el porcentaje |
+| --- | :-: | --- | --- |
+| **Cumple** | C | La organización realiza la práctica y tiene evidencia | Suma 1 |
+| **Parcial** | P | La práctica se realiza de forma incompleta o sin evidencia suficiente | Suma 0,5 y es una brecha |
+| **No cumple** | NC | La práctica no se realiza | Suma 0 y es una brecha |
+| **No aplica** | NA | La práctica no corresponde al contexto de la organización | No se cuenta |
+
+: Valores de respuesta de un ítem {#tbl-valores}
+
+Para cambiar una respuesta, seleccione otro botón; el ítem conserva solo el último valor. Para dejar un ítem sin
+responder, seleccione **Quitar respuesta**, que aparece a la derecha de los botones cuando el ítem ya tiene una
+respuesta.
+
+![Lista con ítems respondidos y porcentajes actualizados](capturas/05-06-lista-respondida.png){#fig-lista-respondida width=100%}
+
+::: {.callout-note}
+**Nota.** El porcentaje se calcula como (C + 0,5 × P) / (total de ítems − NA) × 100. Los ítems **sin
+responder** cuentan como no cumplidos en el porcentaje, pero no aparecen como brechas. Por ejemplo, con 6 C,
+4 P, 5 NC y 2 NA sobre 17 ítems, el cumplimiento es (6 + 2) / 15 = 53,3 %. El cálculo y los estados se explican
+en @sec-calculo.
+:::
+
+### Ítems pendientes y avance de la evaluación {#sec-pendientes}
+
+En una norma con muchos ítems, el botón **Solo pendientes** ayuda a encontrar los que faltan por responder
+(@fig-solo-pendientes):
+
+1. **Solo pendientes**: al seleccionarlo, el botón se resalta en azul y la lista oculta los ítems ya
+   respondidos. Al seleccionarlo otra vez, vuelven a mostrarse todos.
+2. **Apartado sin pendientes**: si todos los ítems de un apartado están respondidos, se muestra el mensaje
+   «No hay ítems pendientes en este apartado.».
+
+![Lista filtrada con Solo pendientes](capturas/05-07-solo-pendientes.png){#fig-solo-pendientes width=100%}
+
+El avance de la evaluación se sigue con el contador «*n* de *total* ítems respondidos» de la parte superior. La
+evaluación está completa cuando el contador llega al total y la casilla **Sin responder** de la barra de colores
+marca 0.
+
+## Detalle del ítem: responsable, fecha, observación y acción de mejora {#sec-detalle-item}
+
+Cada ítem respondido tiene un **detalle** donde se registra quién lo revisó, cuándo y qué se encontró. Para
+abrirlo, seleccione **Detalle y evidencias** debajo del ítem; entre paréntesis se indica cuántas evidencias tiene.
+Complete los campos (@fig-detalle-item):
+
+1. **Responsable**: persona de la organización a cargo de la práctica evaluada.
+2. **Fecha**: fecha de la revisión; por defecto, la del día.
+3. **Observación**: lo que se encontró al evaluar el ítem.
+4. **Acción de mejora**: lo que la organización debe hacer para cumplir. En los ítems **Parcial** o
+   **No cumple** el campo indica «(aparece en las brechas del tablero)», porque esta acción se muestra en la lista
+   de brechas (@sec-brechas).
+5. Seleccione **Guardar detalle**. Al terminar se muestra el mensaje «Detalle guardado.».
+
+![Detalle de un ítem marcado como No cumple](capturas/05-08-detalle-item.png){#fig-detalle-item width=100%}
+
+::: {.callout-note}
+**Nota.** El detalle y las evidencias solo se pueden registrar en un ítem **respondido**. En un ítem sin
+respuesta se muestra el aviso «Responde el ítem para registrar su detalle y sus evidencias.».
+:::
+
+## Evidencias {#sec-evidencias}
+
+Las evidencias respaldan la respuesta de un ítem: un documento, un acta, un enlace a un repositorio, etc. Se
+agregan en la sección **Evidencias**, dentro del mismo **Detalle y evidencias** del ítem. Un ítem puede tener
+varias evidencias, de dos tipos: **enlace** o **archivo**. Mientras el ítem no tenga ninguna, se muestra el
+mensaje «Este ítem todavía no tiene evidencias.».
+
+### Evidencia por enlace {#sec-evidencia-enlace}
+
+En el recuadro **Agregar un enlace** (@fig-evidencia-enlace):
+
+1. **Enlace (http o https)**: dirección completa de la evidencia, por ejemplo la de un repositorio o un documento
+   compartido. Debe empezar con `http://` o `https://` y no puede tener espacios.
+2. **Descripción**: texto que identifica la evidencia; es obligatorio.
+3. Seleccione **Agregar enlace**. La evidencia aparece en la lista con la etiqueta «enlace»; al seleccionar su
+   descripción, el enlace se abre en una pestaña nueva.
+
+![Formulario para agregar una evidencia por enlace](capturas/05-09-evidencia-enlace.png){#fig-evidencia-enlace width=100%}
+
+### Evidencia por archivo {#sec-evidencia-archivo}
+
+En el recuadro **Adjuntar un archivo (máximo 10 MiB)** (@fig-evidencia-archivo):
+
+1. **Archivo**: seleccione **Elegir archivo** y busque el archivo en su equipo.
+2. **Descripción (opcional)**: texto que identifica la evidencia.
+3. Seleccione **Adjuntar archivo**. Mientras se envía, el botón cambia a «Subiendo…»; al terminar, la evidencia
+   aparece en la lista con la etiqueta «archivo adjunto».
+
+![Formulario para adjuntar una evidencia por archivo](capturas/05-10-evidencia-archivo.png){#fig-evidencia-archivo width=100%}
+
+| Situación | Mensaje |
+| --- | --- |
+| Enlace vacío | «Escribe el enlace.» |
+| Enlace con espacios | «El enlace no puede tener espacios.» |
+| Enlace que no empieza con `http://` o `https://` | «El enlace no es válido.» |
+| Enlace sin descripción | «Escribe una descripción.» |
+| No se eligió un archivo | «Elige un archivo.» |
+| Archivo vacío | «El archivo está vacío.» |
+| Archivo de más de 10 MiB | «El archivo supera el máximo de 10 MiB.» |
+
+: Mensajes al agregar evidencias {#tbl-errores-evidencias}
+
+::: {.callout-important}
+**Importante.** Los archivos adjuntos quedan guardados en el servidor, pero **por ahora el sistema no permite
+descargarlos** desde la lista de evidencias. Conserve una copia del archivo original.
+:::
+
+## Consulta de una evaluación con el rol de consultor {#sec-solo-lectura}
+
+Un usuario **consultor** puede elegir la organización, ver su tabla de evaluaciones y abrir cualquiera de ellas
+con el botón **Ver lista**, pero no ve **Registrar organización** ni **Nueva evaluación**. Al abrir la lista
+(@fig-consultor):
+
+1. **Aviso de solo consulta**: «Tu rol es de consulta: puedes ver las respuestas y las evidencias, pero no
+   cambiarlas.».
+2. **Botones de respuesta deshabilitados**: se ve la respuesta marcada en cada ítem, pero no se puede cambiar.
+   En **Detalle y evidencias** los campos tampoco se pueden editar ni se pueden agregar evidencias.
+
+![Lista de verificación abierta por un consultor](capturas/05-11-consultor-solo-lectura.png){#fig-consultor width=100%}
