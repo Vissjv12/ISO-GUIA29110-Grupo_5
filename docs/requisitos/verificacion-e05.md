@@ -18,6 +18,7 @@
 | 0.1 | 2026-12-06 | Jordy | Lista por requisito, hallazgos previos y propuesta de criterios para RF-05 a RF-12 y RF-14 tomada de los casos CP-EVAL y CP-M5 |
 | 0.2 | 2026-12-06 | Jordy | Criterios copiados a E05 v0.3; H-03, H-04 y H-06 resueltos |
 | 0.3 | 2026-12-07 | Andrés | Resultado por requisito contra E05 v0.4; criterios de RF-05 a RF-12 y RF-14 confirmados con cuatro ajustes (sección 3); H-01 y H-05 resueltos; hallazgos H-08 a H-12 |
+| 0.4 | 2026-12-07 | Jordy | H-12 resuelto (CP-BASE-18 pasa a RNF-06); el dictamen de Andrés no cambia |
 
 ---
 
@@ -101,7 +102,7 @@ comportamiento nuevo. Andrés los confirmó el 2026-12-07 y quedaron en E05 v0.4
 | H-09 | RF-09 y RF-11 hablaban del porcentaje «global» calculado sobre todos los ítems; el ADR 0002 §4 descartó eso para la organización y fijó el promedio simple de las normas | Redactar el criterio como el ADR | Andrés | **Resuelto** en E05 v0.4 |
 | H-10 | RF-08 no incluía la acción de mejora, que RF-12 muestra, ni las reglas de enlaces (http o https) y archivos (hasta 10 MiB) que el sistema aplica y que prueban CP-EVAL-09 y CP-EVAL-16 | Agregarlas al criterio | Andrés | **Resuelto** en E05 v0.4 |
 | H-11 | La matriz cita CP-E2E-01 en RF-05 a RF-12 y RF-14, y ese caso no se ha ejecutado. Si el cambio AC-04 quita las pruebas E2E del plan, hay que decidir qué las reemplaza | Decidir con AC-04 si CP-E2E-01 a CP-E2E-03 se hacen a mano, con registro, o se retiran, y actualizar la matriz | Andrés | Abierto (tarea de E15) |
-| H-12 | CP-BASE-18 cita RNF-05 (mantenibilidad), pero comprueba que el backend permita el origen del frontend (CORS) | Que Jordy lo pase al requisito que corresponda; RNF-05 queda con CP-RNF-05 | Jordy | Abierto |
+| H-12 | CP-BASE-18 cita RNF-05 (mantenibilidad), pero comprueba que el backend permita el origen del frontend (CORS) | Que Jordy lo pase al requisito que corresponda; RNF-05 queda con CP-RNF-05 | Jordy | **Resuelto** el 2026-12-07: CP-BASE-18 pasa a RNF-06 (portabilidad), porque comprueba la configuración de orígenes (`CORS_ORIGINS`) que necesita una instalación en otro equipo; `casos.md` v0.6 y la matriz v0.5 |
 
 ## 5. Dictamen (Andrés)
 

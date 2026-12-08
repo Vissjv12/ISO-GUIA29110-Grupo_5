@@ -20,6 +20,7 @@
 | 0.3 | 2026-12-06 | Jordy | Casos del backend base (CP-BASE-01 a CP-BASE-19); CP-M6-04 con «—» según la decisión del CL |
 | 0.4 | 2026-12-06 | Jordy | CP-M6-06 y CP-M6-07: descarga del reporte desde el frontend |
 | 0.5 | 2026-12-07 | Andrés | CP-RNF-05 y CP-RNF-06 (hallazgo H-05 de la verificación de E05); CP-M5-11 habla del porcentaje de la organización, como E05 v0.4; CP-EVAL-09 agrega las reglas de enlace que ya probaba el código. Se incluyen también CP-EVAL-15 a CP-EVAL-18, CP-M5-14 y CP-M5-15 y la corrección de CP-EVAL-10 y CP-M5-04, del 2026-12-06 |
+| 0.6 | 2026-12-07 | Jordy | CP-BASE-18 (CORS) pasa de RNF-05 a RNF-06: comprueba la configuración necesaria para ejecutar el frontend y el backend en otro equipo (H-12 de la verificación de E05) |
 
 ---
 
@@ -81,7 +82,7 @@ Convención: `CP-<módulo>-NN`. Cada caso referencia su requisito.
 | CP-BASE-15 | RF-14, RF-15 | Norma 29110-5-3 cargada | Importar la misma ficha; luego una versión editada en YAML | 409 sin cambios; luego 201 con la versión 2 vigente y la versión 1 conservada | Jordy |
 | CP-BASE-16 | RF-09, RF-10, RF-12 | Evaluación de 29110-5-4 con C, P, NC y NA | Construir el resumen | Conteos, porcentaje y estado del motor (ADR 0002), brechas NC antes que P, evidencias por ítem | Jordy |
 | CP-BASE-17 | RF-10 | Evaluación sin respuestas; evaluación con todo NA | Construir el resumen | 0 % y «No iniciado»; luego porcentaje nulo y «No aplica» | Jordy |
-| CP-BASE-18 | RNF-05 | Frontend en `http://localhost:5173` | Petición CORS de verificación a `/familias` | El backend permite el origen del frontend | Jordy |
+| CP-BASE-18 | RNF-06 | Frontend en `http://localhost:5173` | Petición CORS de verificación a `/familias` | El backend permite el origen del frontend | Jordy |
 | CP-BASE-19 | RF-16 | — | Buscar «29110» en el código de `backend/app` | No aparece fuera del nombre del sistema (guía 4.1) | Jordy |
 | CP-EVAL-01 | RF-05 | Evaluador autenticado | `POST /organizaciones` con nombre «SoftAndes S.A.S.», 4 personas y perfil «Básico»; luego `GET /organizaciones` | 201 con un `id`; la organización aparece en la lista con los mismos datos | Andrés |
 | CP-EVAL-02 | RF-05 | Evaluador autenticado | `POST /organizaciones` sin nombre; luego con `numero_personas` = 0 | 422 en ambos; no se crea ninguna organización | Andrés |
