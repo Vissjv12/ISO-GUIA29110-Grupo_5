@@ -36,6 +36,13 @@ class Familia(Base):
     normas: Mapped[list["Norma"]] = relationship(back_populates="familia")
 
 
+class CargaSemilla(Base):
+    """Huella de archivos ya importados: reiniciar no revierte ediciones/borrados de M7."""
+    __tablename__ = "carga_semilla"
+    archivo: Mapped[str] = mapped_column(String(300), primary_key=True)
+    huella: Mapped[str] = mapped_column(String(64))
+
+
 class GrupoDocumento(Base):
     __tablename__ = "grupo_documento"
     __table_args__ = (UniqueConstraint("familia_id", "nombre"),)

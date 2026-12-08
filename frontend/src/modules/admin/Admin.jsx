@@ -12,11 +12,14 @@ export function Admin({ sesion }) {
   const [id, setId] = useState(null);
   const [texto, setTexto] = useState("");
   const [tipo, setTipo] = useState("application/json");
+  const [normas, setNormas] = useState([]);
+  const [fichaEditada, setFichaEditada] = useState(null);
   const [estado, setEstado] = useState({ ocupado: true, mensaje: "", error: "" });
 
   async function cargar() {
     const [us, fs] = await Promise.all([api.listarUsuarios(), biblioteca.listarFamilias()]);
     setUsuarios(us); setFamilias(fs);
+    if (familia && fs.some(f => String(f.id) === familia)) setNormas(await biblioteca.listarNormas(Number(familia)));
     setFamilia(anterior => fs.some(f => String(f.id) === anterior) ? anterior : String(fs[0]?.id || ""));
   }
   useEffect(() => { let activo = true;
@@ -25,6 +28,23 @@ export function Admin({ sesion }) {
     }).catch(e => { if (activo) setEstado({ ocupado: false, mensaje: "", error: e.message }); });
     return () => { activo = false; };
   }, [api]);
+
+  useEffect(() => {
+    let activo = true; setNormas([]); setFichaEditada(null);
+    if (familia) biblioteca.listarNormas(Number(familia)).then(ns => { if (activo) setNormas(ns); })
+      .catch(e => { if (activo) setEstado({ ocupado: false, mensaje: "", error: e.message }); });
+    return () => { activo = false; };
+  }, [familia]);
+
+  async function abrirFicha(codigo) {
+    const ficha = await biblioteca.obtenerNorma(Number(familia), codigo);
+    setFichaEditada(ficha); setTexto(JSON.stringify(ficha, null, 2)); setTipo("application/json");
+  }
+
+  function retirar(codigo, apartado, item) {
+    if (window.confirm("¿Eliminar el contenido seleccionado? Se rechazará si tiene evaluaciones o invalida la ficha."))
+      ejecutar(async () => { await api.eliminarContenido(familia, codigo, apartado, item); setFichaEditada(null); setTexto(""); }, "Contenido eliminado.");
+  }
 
   async function ejecutar(accion, mensaje) {
     setEstado({ ocupado: true, mensaje: "", error: "" });
@@ -67,6 +87,15 @@ export function Admin({ sesion }) {
       </li>)}</ul>
     </fieldset>
     <fieldset disabled={estado.ocupado}><legend>Familias y fichas</legend>
+      {familia && <form key={`${familia}-${familias.find(f => String(f.id) === familia)?.nombre}`} className="admin-form" onSubmit={e => {
+        e.preventDefault(); const datos = Object.fromEntries(new FormData(e.currentTarget));
+        ejecutar(async () => { await api.editarFamilia(familia, datos); setFichaEditada(null); setTexto(""); }, "Familia actualizada; historial conservado.");
+      }}><h2>Editar familia seleccionada</h2>
+        <label>Nuevo nombre<input name="nombre" required defaultValue={familias.find(f => String(f.id) === familia)?.nombre} /></label>
+        <label>Nueva descripción<input name="descripcion" defaultValue={familias.find(f => String(f.id) === familia)?.descripcion} /></label>
+        <button type="submit">Guardar familia</button>
+        <button type="button" onClick={() => { if (window.confirm("¿Eliminar familia y todo su contenido no evaluado?")) ejecutar(() => api.eliminarFamilia(familia), "Familia eliminada."); }}>Eliminar familia</button>
+      </form>}
       <form onSubmit={crearFamilia} className="admin-form"><h2>Crear familia</h2>
         <label>Nombre de familia<input name="nombre" required /></label>
         <label>Descripción<input name="descripcion" /></label><button type="submit">Crear familia</button>
@@ -79,6 +108,18 @@ export function Admin({ sesion }) {
         <p>La ficha debe cumplir el esquema v1.0 e incluir al menos cinco ítems. Su familia debe coincidir con la seleccionada.</p>
         <button type="submit">Validar y publicar ficha</button>
       </form>
+      <h2>Contenido de la familia seleccionada</h2>
+      <ul>{normas.map(n => <li key={n.codigo}>{n.codigo} · {n.titulo_resumido}
+        <button type="button" onClick={() => ejecutar(() => abrirFicha(n.codigo), "Ficha cargada en el editor; modifica y publica una versión.")}>Editar {n.codigo}</button>
+        <button type="button" onClick={() => retirar(n.codigo)}>Eliminar {n.codigo}</button>
+      </li>)}</ul>
+      {fichaEditada && <section><h3>Apartados e ítems de {fichaEditada.codigo}</h3>
+        <p>Para editarlos, cambia la ficha del editor y publica una nueva versión.</p>
+        {fichaEditada.apartados.map(a => <div key={a.codigo}><strong>{a.codigo} · {a.nombre}</strong>
+          <button type="button" onClick={() => retirar(fichaEditada.codigo, a.codigo)}>Eliminar apartado {a.codigo}</button>
+          <ul>{a.items.map(i => <li key={i.codigo}>{i.codigo} · {i.enunciado}<button type="button" onClick={() => retirar(fichaEditada.codigo, a.codigo, i.codigo)}>Eliminar ítem {i.codigo}</button></li>)}</ul>
+        </div>)}
+      </section>}
     </fieldset>
   </main>;
 }

@@ -19,6 +19,7 @@
 | 0.2 | 2026-12-02 | Andrés | Casos de evaluaciones (CP-EVAL), resumen y tablero (CP-M5), rendimiento, E2E y contenido |
 | 0.3 | 2026-12-06 | Jordy | Casos del backend base (CP-BASE-01 a CP-BASE-19); CP-M6-04 con «—» según la decisión del CL |
 | 0.4 | 2026-12-06 | Jordy | CP-M6-06 y CP-M6-07: descarga del reporte desde el frontend |
+| 0.5 | 2026-12-07 | Andrés | CP-RNF-05 y CP-RNF-06 (hallazgo H-05 de la verificación de E05); CP-M5-11 habla del porcentaje de la organización, como E05 v0.4; CP-EVAL-09 agrega las reglas de enlace que ya probaba el código. Se incluyen también CP-EVAL-15 a CP-EVAL-18, CP-M5-14 y CP-M5-15 y la corrección de CP-EVAL-10 y CP-M5-04, del 2026-12-06 |
 
 ---
 
@@ -32,7 +33,7 @@ Convención: `CP-<módulo>-NN`. Cada caso referencia su requisito.
 | CP-M2-01 | RF-02 | Fichas 29110-1-1 y 29110-4-1 disponibles | Abrir 29110-1-1, comprobar los campos y seguir el vínculo a 29110-4-1 | Se muestran los campos y fuentes de E05 y se abre la ficha vinculada. | Julio |
 | CP-M3-01 | RF-04 | Fichas con los tipos de acceso disponibles | Comparar las etiquetas y activar los botones de las fichas | Cada destino corresponde a la norma y al tipo indicado. Se registran URL, fecha y resultado. | Julio |
 | CP-M4-01 | RNF-01 | Usuario nuevo con permiso y evaluación disponible | Empezar en la ficha y contar los clics hasta marcar un ítem | El ítem queda marcado en uno o dos clics. | Julio |
-| CP-M1-03 | RNF-07 | Flujo M1–M3 disponible | Recorrer y operar los controles con teclado. Comprobar foco, contraste y alternativas textuales. | Se completa el flujo con teclado, el foco es visible y las imágenes informativas tienen alternativa textual. | Julio |
+| CP-M1-03 | RNF-07 | Flujo M1–M3 disponible | Recorrer y operar los controles con teclado. Medir el contraste de texto y fondo. Revisar alternativas textuales. | Se completa el flujo con foco visible. El contraste es al menos 4,5:1 en texto normal y 3:1 en texto grande. Las imágenes informativas tienen alternativa textual. | Julio |
 | CP-CALC-01 | RF-09/10 | Lista de 10 ítems | Sin respuestas | 0 %, «No iniciado» | Andrés |
 | CP-CALC-02 | RF-09/10 | 10 ítems | C=10 | 100 %, «Conforme» | Andrés |
 | CP-CALC-03 | RF-09/10 | 10 ítems | C=5, P=2, NC=1, NA=2 | 75 %, «En progreso» | Andrés |
@@ -90,7 +91,7 @@ Convención: `CP-<módulo>-NN`. Cada caso referencia su requisito.
 | CP-EVAL-06 | RF-07 | Ítem ya respondido | `PUT` dos veces al mismo ítem con valores distintos | Queda una sola respuesta por ítem (mismo `id`) con el último valor | Andrés |
 | CP-EVAL-07 | RF-08 | Evaluación creada | `PUT` con responsable, fecha y observación; luego otro ítem sin fecha; leer el resumen | El ítem muestra responsable, fecha y observación; sin fecha se usa la del día | Andrés |
 | CP-EVAL-08 | RF-08 | Ítem respondido | `POST /respuestas/{id}/evidencias` con descripción y enlace; luego `GET` de las evidencias | 201; el `GET` la lista; el ítem muestra `evidencias` = 1 | Andrés |
-| CP-EVAL-09 | RF-08 | Evaluador autenticado | `POST` de evidencia a una respuesta inexistente (`id` 999999); luego a una existente sin descripción | 404 y 422; no se crea ninguna evidencia | Andrés |
+| CP-EVAL-09 | RF-08 | Evaluador autenticado | `POST` de evidencia a una respuesta inexistente (`id` 999999); luego a una existente sin descripción, con la descripción en blanco, con un enlace `ftp://`, `javascript:`, sin dirección o que no es una dirección, y con tipo «archivo» y la ruta de un enlace | 404 y 422; no se crea ninguna evidencia | Andrés |
 | CP-EVAL-10 | RF-06 | Evaluación de la norma A; ítem de la norma B | `PUT` de la respuesta de un ítem de la norma B; luego de un ítem con `id` inexistente | 422 con «no pertenece a la norma de esta evaluación» en el primero y 404 en el segundo (contrato); no se guarda ninguna respuesta | Andrés |
 | CP-EVAL-11 | RNF-03 | Un consultor y una petición sin sesión | `POST /organizaciones`, `POST /evaluaciones`, `PUT` de respuesta y `POST` de evidencia; luego `GET` del resumen | Las escrituras dan 403 al consultor y 401 sin sesión; el `GET` da 200 al consultor y 401 sin sesión | Andrés |
 | CP-EVAL-12 | RNF-02 | Evaluación con 3 respuestas y una evidencia | Cerrar y volver a abrir la aplicación; leer el resumen | Los mismos valores, la misma evidencia y el mismo porcentaje | Andrés |
@@ -110,12 +111,14 @@ Convención: `CP-<módulo>-NN`. Cada caso referencia su requisito.
 | CP-M5-08 | RF-09, RF-10 | Organización sin evaluaciones | `GET /organizaciones/{id}/resumen` | 0.0, «No iniciado» y `normas` vacío | Andrés |
 | CP-M5-09 | RF-14 | Misma organización y norma con tres evaluaciones en fechas distintas (ruta propuesta en el contrato) | `GET /evaluaciones?organizacion_id=…&norma_id=…`; crear una cuarta evaluación | Las tres, de la más reciente a la más antigua, cada una con su porcentaje y estado; las respuestas de las anteriores no cambian al crear la nueva; con la misma fecha va primero la de mayor `id` | Andrés |
 | CP-M5-10 | RF-14 | Dos organizaciones con evaluaciones | `GET /evaluaciones?organizacion_id=` de la A; luego con un id inexistente | Solo las evaluaciones de A; 404 con el id inexistente | Andrés |
-| CP-M5-11 | RF-11 | Evaluación con respuestas | Abrir el tablero en el navegador | Muestra porcentaje global y por norma, el estado escrito (no solo color), el gráfico de avance y la lista de brechas; coinciden con el resumen de la API | Andrés |
+| CP-M5-11 | RF-11 | Evaluación con respuestas | Abrir el tablero en el navegador | Muestra el porcentaje de la organización y por norma, el estado escrito (no solo color), el gráfico de avance y la lista de brechas; coinciden con el resumen de la API | Andrés |
 | CP-M5-12 | RF-10 | Evaluación de 10 ítems sin respuestas | Marcar ítems como C de a uno hasta llegar a 3, 4, 8 y 10 | «En inicio» con 3 (30 %), «En progreso» con 4 (40 %), «Casi conforme» con 8 (80 %) y «Conforme» con 10 (100 %), sin ninguna acción manual | Andrés |
 | CP-M5-13 | RF-09 | Evaluación con 2 ítems C: uno con evidencia y otro sin ella (indicador propuesto, pendiente de decisión del CL) | `GET` del resumen | `c_sin_evidencia` = 1; el porcentaje es el mismo que si ambos tuvieran evidencia | Andrés |
 | CP-M5-14 | RF-09, RF-10 | Organizaciones con normas evaluadas | Una norma al 100 % y otra con todos sus ítems en NA; otra organización con todas sus normas en NA; una organización con una norma al 100 % y otra sin respuestas | 100.0 «Conforme», porque la norma NA no entra al promedio; porcentaje nulo y «No aplica»; 50.0 «En progreso», porque la norma sin respuestas cuenta 0 (ADR 0002 §4) | Andrés |
 | CP-M5-15 | RF-09, RF-11 | Organización con una norma de ISO/IEC 29110 y otra familia registrada | `GET /organizaciones/{id}/resumen?familia_id=…` con cada familia, con una inexistente y con 0 | Con la familia de la norma: 100.0 y una norma; con la otra: 0.0, «No iniciado» y `normas` vacía; 404 y 422 | Andrés |
 | CP-RNF-04 | RNF-04 | Equipo de laboratorio; norma 29110-5-1-2 con la evaluación completa | Medir 10 cargas de la ficha, de la lista (resumen) y del tablero con las herramientas del navegador | Cada carga tarda menos de 2 s; se registran la mediana y el máximo de las 10 | Andrés |
+| CP-RNF-05 | RNF-05 | Rama `develop` actualizada | Abrir `backend`, `frontend` y `scripts` y buscar su README; abrir cada módulo principal (`backend/app/api`, `backend/app/services`, `frontend/src/modules/*`) y buscar su docstring o comentario inicial; ver la última ejecución de la CI sobre `develop` | Los tres README explican la instalación; cada módulo principal tiene su docstring o comentario inicial; la CI está en verde. Se lista cada archivo que falte | Andrés (con cada dueño) |
+| CP-RNF-06 | RNF-06 | Un equipo distinto al de desarrollo y una persona que no escribió el código; solo el manual técnico | Seguir el manual técnico para instalar y ejecutar el sistema; iniciar sesión; abrir la biblioteca y el tablero. Anotar cada paso que falle o no se entienda y el tiempo total | El sistema queda en marcha sin ayuda del equipo; los fallos y los pasos confusos quedan registrados en `docs/pruebas/resultados/` | Jordy y Ricardo |
 | CP-E2E-01 | RF-05 a RF-12, RF-14 | Evaluador autenticado; norma 29110-5-4 cargada | Registrar SoftAndes S.A.S. (4 personas, perfil Básico); abrir la ficha; crear la evaluación; marcar ítems C, P, NC y NA; adjuntar una evidencia; abrir el tablero y sus brechas; recargar la página | El tablero muestra el porcentaje y el estado según el ADR 0002, el gráfico y las brechas; todo persiste al recargar | Andrés |
 | CP-E2E-02 | RF-16 | Administrador autenticado | Registrar ISO/IEC 25010 con una norma desde la administración (como CP-FAM-01); seleccionarla; crear una organización y una evaluación de esa norma; abrir el tablero | La familia nueva funciona de punta a punta, sin recompilar ni reiniciar | Andrés |
 | CP-E2E-03 | RNF-03 | Consultor autenticado | Abrir biblioteca, checklist y tablero; intentar editar desde la interfaz y por petición directa a la API | Puede consultar todo; los controles de edición no aparecen o están deshabilitados; la API responde 403 | Andrés |
@@ -132,3 +135,16 @@ Convención: `CP-<módulo>-NN`. Cada caso referencia su requisito.
 | CP-SEG-05 | RF-15, RNF-03 | Administrador actual | Retirar rol propio, deshabilitarse y operar sobre id inexistente | 409 protege acceso propio; 404 para inexistente | Ricardo |
 
 Automatización: `backend/tests/test_admin_usuarios.py` (6 pruebas con parametrización).
+
+
+## M7 contenido · Ricardo, 2026-12-07
+
+| ID | Requisito | Precondición | Procedimiento | Resultado esperado | Dueño |
+| --- | --- | --- | --- | --- | --- |
+| CP-ADM-01 | RF-15 | Admin, familia y ficha temporal | Renombrar familia y eliminarla sin evaluaciones | Ficha vigente con nombre nuevo; familia eliminada | Ricardo |
+| CP-ADM-02 | RF-14, RF-15 | Norma evaluada | Intentar borrar norma/familia y luego renombrar | 409 al borrar; renombrar conserva versión evaluada | Ricardo |
+| CP-ADM-03 | RF-15 | Norma no evaluada | Retirar un ítem; consultar apartado inexistente; borrar norma | Nueva versión válida; 404; eliminación sin historial | Ricardo |
+| CP-ADM-04 | RNF-03 | Consultor y sin sesión | Intentar borrar familia, norma y apartado | 403 o 401, sin cambios | Ricardo |
+
+Pruebas en backend/tests/test_admin_contenido.py. La revisión de la pantalla y de los casos completos
+sigue siendo necesaria para cerrar RF-15; los casos anteriores no acreditan despliegue ni E06.

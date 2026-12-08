@@ -3,27 +3,30 @@
 | Campo | Valor |
 | --- | --- |
 | ID | E05 |
-| Versión | 0.3 |
+| Versión | 0.4 |
 | Elabora | Julio (AN) |
 | Revisa | Cada dueño redacta los RF de su módulo; Andrés verifica |
 | Aprueba | Ricardo (CL) valida en E06 |
 | Estado | Borrador |
-| Fecha | 2026-11-28 |
+| Fecha | 2026-12-07 |
 | Base en la guía | Tabla 7 (IS: especificación verificada y validada); Tablas 2 y 3; Tabla 8 |
 
 **Historial de versiones**
 
 | Versión | Fecha | Autor | Cambio |
 | --- | --- | --- | --- |
-| 0.1 | AAAA-MM-DD | | Creación |
+| 0.1 | Sin fecha registrada | Equipo | Plantilla inicial |
 | 0.2 | 2026-11-28 | Julio (AN) | Borrador de criterios de M1–M3, usabilidad y accesibilidad |
 | 0.3 | 2026-12-06 | Jordy (GP) | Criterios propuestos de RF-05 a RF-12 y RF-14 tomados de los casos de Andrés; título de RF-13 sin hoja de cálculo (ADR 0003). Pendiente de confirmación de Andrés |
+| 0.4 | 2026-12-07 | Andrés (QA) | Confirma los criterios de RF-05 a RF-12 y RF-14 con cuatro ajustes (RF-06: 422 para un ítem de otra norma; RF-08: acción de mejora, enlaces y archivos; RF-09 y RF-11: porcentaje de la organización según ADR 0002 §4). RNF-04, RNF-05 y RNF-06 se vuelven medibles con casos propios |
 
 ---
 
 
 ## 1. Introducción
-Propósito, alcance (ver E01), definiciones (VSE, perfil, ítem, evidencia, brecha) y referencias.
+ISO-Guía 29110 organiza la familia ISO/IEC 29110 en una biblioteca web y permite a una entidad muy pequeña evaluar su aplicación. Según el [Enunciado del trabajo E01 v1.0](../gestion/01-enunciado-trabajo.md), el alcance cubre M1–M7, las partes de la Tabla 6 de la guía y la incorporación de otras familias mediante administración. El resultado de una evaluación es de uso académico.
+
+Una **VSE** es una entidad muy pequeña. Un **perfil** reúne prácticas de ciclo de vida adecuadas a un contexto. Un **ítem** es una comprobación individual, una **evidencia** respalda su respuesta y una **brecha** corresponde a un ítem marcado como no conforme o parcialmente conforme.
 
 ## 2. Usuarios y roles del sistema
 | Rol | Puede |
@@ -42,12 +45,12 @@ Propósito, alcance (ver E01), definiciones (VSE, perfil, ítem, evidencia, brec
 | RF-03 | Mapa gráfico de la familia con navegación a cada ficha | Media | M1 | Julio | El mapa muestra las partes agrupadas por tipo. Al activar una parte, se abre la ficha con el código seleccionado. |
 | RF-04 | Botón de descarga o consulta del documento oficial con tipo de acceso | Alta | M3 | Julio | Cada ficha muestra «Descargar o consultar norma» con el tipo gratuito, de pago o institucional. El botón dirige a una fuente oficial o institucional autorizada. La verificación registra URL, fecha y resultado. Para documentos de pago se enlaza a la ficha oficial o al acceso institucional autorizado. |
 | RF-05 | Registrar organizaciones o proyectos (nombre, tamaño, perfil objetivo) | Alta | M4 | Andrés | Un evaluador o administrador registra una organización con nombre, número de personas (mayor que 0) y perfil objetivo, y la ve en la lista con los mismos datos. Sin nombre o con 0 personas se rechaza (422) y no se crea nada. |
-| RF-06 | Lista de verificación por parte, organizada por proceso, actividad y tarea | Alta | M4 | Andrés | Al crear una evaluación de una organización y una norma, la lista muestra todos los ítems de esa norma organizados por proceso, actividad y tarea, en el orden de la ficha, todos sin responder, con 0 % y «No iniciado». Un ítem de otra norma se rechaza (404). |
+| RF-06 | Lista de verificación por parte, organizada por proceso, actividad y tarea | Alta | M4 | Andrés | Al crear una evaluación de una organización y una norma, la lista muestra todos los ítems de esa norma organizados por proceso, actividad y tarea, en el orden de la ficha, todos sin responder, con 0 % y «No iniciado». Un ítem de otra norma se rechaza (422) y uno que no existe, 404. |
 | RF-07 | Marcar cada ítem como C, P, NC o NA | Alta | M4 | Andrés | Cada ítem se marca como C, P, NC o NA, se cambia o se deja sin responder. Queda una sola respuesta por ítem con el último valor. Cualquier otro valor se rechaza (422) y conserva el anterior. El valor marcado persiste al recargar. |
-| RF-08 | Adjuntar evidencias por ítem y registrar observación, responsable y fecha | Media | M4 | Andrés | Cada respuesta registra responsable, fecha (por defecto la del día) y observación, y admite evidencias con descripción y archivo o enlace. Una evidencia sin descripción o de una respuesta inexistente se rechaza y no se guarda. |
-| RF-09 | Calcular el % de cumplimiento por norma, proceso y organización | Alta | M5 | Andrés | El porcentaje es (C + 0,5·P) / (T − NA) × 100, por norma, por apartado y por organización, según ADR 0002 §1 y §4. El global se calcula sobre todos los ítems, no como promedio de apartados. Si todo es NA, el porcentaje es nulo. |
+| RF-08 | Adjuntar evidencias por ítem y registrar observación, responsable y fecha | Media | M4 | Andrés | Cada respuesta registra responsable, fecha (por defecto la del día), observación y acción de mejora, y admite evidencias con descripción y archivo o enlace. Un enlace debe ser http o https y un archivo no puede estar vacío ni pasar de 10 MiB. Una evidencia sin descripción, con un enlace o un archivo inválido o de una respuesta inexistente se rechaza y no se guarda. |
+| RF-09 | Calcular el % de cumplimiento por norma, proceso y organización | Alta | M5 | Andrés | El porcentaje es (C + 0,5·P) / (T − NA) × 100, por norma, por apartado y por organización, según ADR 0002 §1 y §4. El de una norma se calcula sobre todos sus ítems, no como promedio de apartados. El de la organización es el promedio simple de los porcentajes de sus normas evaluadas (ADR 0002 §4). Si todo es NA, el porcentaje es nulo. |
 | RF-10 | Asignar el estado de aplicación según la Tabla 4 y el ADR 0002 | Alta | M5 | Andrés | El estado se asigna sin intervención manual según la Tabla 4 y ADR 0002 §2, §3, §5 y §6 (truncado a un decimal; «No aplica» si todo es NA) y se actualiza al cambiar una respuesta. |
-| RF-11 | Tablero con indicadores y gráficos de avance | Alta | M5 | Andrés | El tablero muestra el porcentaje global y por norma, el estado escrito (no solo el color), un gráfico de avance y la lista de brechas, con los mismos valores que el resumen de la API. |
+| RF-11 | Tablero con indicadores y gráficos de avance | Alta | M5 | Andrés | El tablero muestra el porcentaje de la organización y por norma, el estado escrito (no solo el color), un gráfico de avance y la lista de brechas, con los mismos valores que el resumen de la API. |
 | RF-12 | Listar brechas (NC y P) con su acción de mejora | Media | M5 | Andrés | La lista de brechas incluye solo los ítems P y NC, cada uno con enunciado, apartado, responsable y acción de mejora. Sin brechas, la lista queda vacía sin error. |
 | RF-13 | Exportar el reporte de una evaluación a PDF con fecha y responsable | Media | M6 | Jordy | Desde el tablero de una evaluación, un usuario autenticado descarga un PDF con: organización, norma, fecha de la evaluación y del reporte, responsable, porcentaje y estado iguales a los que muestra M5, ítems con su respuesta y brechas con su acción de mejora. Una evaluación sin respuestas genera el reporte con 0 % y «No iniciado». Una evaluación inexistente devuelve 404 y sin sesión, 401. La hoja de cálculo no se incluye en esta versión (E02 v0.2; ADR 0003). |
 | RF-14 | Guardar el historial de evaluaciones para comparar en el tiempo | Media | M5 | Andrés | Cada evaluación se conserva con su fecha. Para una organización y una norma se listan sus evaluaciones de la más reciente a la más antigua, con su porcentaje y estado, y crear una nueva no cambia las anteriores. |
@@ -71,12 +74,14 @@ confirma o ajusta como responsable de esos requisitos y luego verifica la especi
 | RNF-01 | Usabilidad | Un usuario nuevo con permiso y una evaluación disponible marca un ítem en un máximo de dos clics desde la ficha. El conteo incluye el clic que marca el ítem. | Julio |
 | RNF-02 | Persistencia | Las evaluaciones se conservan al cerrar y reabrir | Ricardo |
 | RNF-03 | Seguridad | Contraseña cifrada (hash); roles limitan edición | Ricardo |
-| RNF-04 | Rendimiento | Ficha y lista cargan en < 2 s en un equipo de laboratorio | Andrés |
-| RNF-05 | Mantenibilidad | Git, README, instalación y comentarios en módulos principales | Todos |
-| RNF-06 | Portabilidad | Se instala en otro equipo siguiendo el manual técnico | Ricardo / Jordy |
+| RNF-04 | Rendimiento | La ficha, la lista de verificación (resumen) y el tablero cargan en menos de 2 s en un equipo de laboratorio. Se miden 10 cargas de cada una con la norma 29110-5-1-2 con la evaluación completa, y cada carga cumple (CP-RNF-04) | Andrés |
+| RNF-05 | Mantenibilidad | El código está en Git. Cada carpeta de primer nivel con código (`backend`, `frontend`, `scripts`) tiene un README con la instalación y cada módulo principal tiene un docstring o comentario inicial. La CI del repositorio está en verde (CP-RNF-05) | Todos |
+| RNF-06 | Portabilidad | Una persona que no escribió el código instala y ejecuta el sistema en otro equipo siguiendo solo el manual técnico, sin ayuda del equipo, y registra el resultado (CP-RNF-06) | Ricardo / Jordy |
 | RNF-07 | Accesibilidad | Se puede recorrer y operar el índice, el buscador, el mapa, la ficha y el enlace oficial con teclado y foco visible. El texto mantiene contraste legible y las imágenes informativas tienen alternativa textual. | Julio |
 
 **Coordinación para revisión.** Andrés completa RF-05 a RF-12 y RF-14, Jordy RF-13 y Ricardo RF-15 y RF-16. Cada responsable confirma sus RNF. Julio consolida la especificación y solicita la verificación a Andrés antes de la validación con Ricardo (CL).
+
+**Medición de RNF-07.** El contraste mínimo del texto es 4,5:1 para texto normal y 3:1 para texto grande, conforme al [criterio 1.4.3 de WCAG 2.2 AA](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
 
 ## 5. Reglas de negocio
 - Cumplimiento (%) = (C + 0,5·P) / (T − NA) × 100. Casos límite y redondeo: `docs/adr/0002-reglas-calculo.md`.
@@ -86,9 +91,12 @@ confirma o ajusta como responsable de esos requisitos y luego verifica la especi
 Aplicación web, 3 capas, contenido en BD/JSON, solo enlaces a documentos oficiales.
 
 ## 7. Verificación (Andrés)
-- [ ] Cada requisito es verificable y tiene criterio de aceptación
-- [ ] Sin ambigüedades ni contradicciones
-- [ ] Cada requisito tiene fila en la matriz de trazabilidad
+- [x] Cada requisito es verificable y tiene criterio de aceptación
+- [x] Sin ambigüedades ni contradicciones
+- [x] Cada requisito tiene fila en la matriz de trazabilidad
+
+**Verificada con observaciones el 2026-12-07 (Andrés, QA)** contra la v0.4. El detalle, los hallazgos abiertos y el
+dictamen están en `docs/requisitos/verificacion-e05.md`. La validación con el cliente sigue pendiente (E06).
 
 
 **Avance RF-15 (Ricardo, 2026-12-06).** Implementé gestión de cuentas y pantalla de alta de familias e importación de fichas. Mantengo pendiente el resto del CRUD de contenido; el criterio completo no se marca cumplido por esta entrega. Evidencia en docs/pruebas/resultados/2026-12-06-m7.md.
