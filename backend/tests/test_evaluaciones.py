@@ -587,6 +587,24 @@ def test_cp_m5_07_de_cada_norma_cuenta_su_evaluacion_mas_reciente(cliente, db, e
     assert [n["id"] for n in vista["normas"]] == [nueva] and vista["porcentaje"] == 80.0
 
 
+def test_cp_m5_16_la_evaluacion_mas_reciente_cuenta_aunque_este_vacia(cliente, db, evaluador):
+    organizacion = crear_organizacion(cliente, evaluador)
+    norma_id, apartados = crear_norma(db, [5])
+    vieja = crear_evaluacion(cliente, evaluador, organizacion, norma_id)
+    marcar(cliente, evaluador, vieja, apartados[0], ["C", "C", "C", "C", "NC"])  # 80 %
+    nueva = crear_evaluacion(cliente, evaluador, organizacion, norma_id)  # sin una sola respuesta
+    fijar_fecha(db, vieja, dia(2026, 12, 1))
+    fijar_fecha(db, nueva, dia(2026, 12, 8))
+
+    vista = cliente.get(f"/organizaciones/{organizacion}/resumen", headers=evaluador).json()
+    assert vista["porcentaje"] == 0.0 and vista["estado"] == "No iniciado"  # la vacía reemplaza a la del 80 %
+    assert [n["id"] for n in vista["normas"]] == [nueva]
+
+    historial = cliente.get(f"/evaluaciones?organizacion_id={organizacion}", headers=evaluador).json()
+    assert [e["id"] for e in historial] == [nueva, vieja]  # la anterior se conserva en el historial (RF-14)
+    assert [e["porcentaje"] for e in historial] == [0.0, 80.0]
+
+
 def test_cp_m5_08_organizacion_sin_evaluaciones_es_cero_no_iniciado(cliente, evaluador):
     organizacion = crear_organizacion(cliente, evaluador)
     vista = cliente.get(f"/organizaciones/{organizacion}/resumen", headers=evaluador).json()
