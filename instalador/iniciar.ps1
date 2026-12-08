@@ -26,6 +26,7 @@ try {
     $archivoEnv = Join-Path $raiz '.env'
     if (-not (Test-Path -LiteralPath $archivoEnv)) {
         @(
+            "COMPOSE_PROJECT_NAME=$Proyecto"
             "ISO_GUIA_PUERTO=$Puerto"
             "JWT_SECRET=$(Nuevo-Secreto 48)"
             'ADMIN_CORREO=admin@iso-guia.local'
@@ -41,7 +42,8 @@ try {
     foreach ($clave in @('ISO_GUIA_PUERTO', 'JWT_SECRET', 'ADMIN_CORREO', 'ADMIN_PASSWORD', 'DOCENTE_CORREO', 'DOCENTE_PASSWORD')) {
         if (-not $config[$clave]) { throw "Falta $clave en .env. Consulte el manual tecnico." }
     }
-    $compose = @('compose', '--project-name', $Proyecto, '--env-file', $archivoEnv, '-f', (Join-Path $raiz 'compose.yaml'))
+    $nombreProyecto = if ($config['COMPOSE_PROJECT_NAME']) { $config['COMPOSE_PROJECT_NAME'] } else { 'iso-guia' }
+    $compose = @('compose', '--project-name', $nombreProyecto, '--env-file', $archivoEnv, '-f', (Join-Path $raiz 'compose.yaml'))
     & docker @compose up --build -d --wait --wait-timeout 180
     if ($LASTEXITCODE -ne 0) { throw 'No se pudo iniciar. Consulte docker compose logs y el manual tecnico.' }
     $url = "http://127.0.0.1:$($config['ISO_GUIA_PUERTO'])"
