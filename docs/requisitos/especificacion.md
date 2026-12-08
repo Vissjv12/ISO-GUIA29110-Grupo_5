@@ -8,14 +8,14 @@
 | Revisa | Cada dueño redacta los RF de su módulo; Andrés verifica |
 | Aprueba | Ricardo (CL) valida en E06 |
 | Estado | Borrador |
-| Fecha | 2026-11-28 |
+| Fecha | 2026-12-07 |
 | Base en la guía | Tabla 7 (IS: especificación verificada y validada); Tablas 2 y 3; Tabla 8 |
 
 **Historial de versiones**
 
 | Versión | Fecha | Autor | Cambio |
 | --- | --- | --- | --- |
-| 0.1 | AAAA-MM-DD | | Creación |
+| 0.1 | Sin fecha registrada | Equipo | Plantilla inicial |
 | 0.2 | 2026-11-28 | Julio (AN) | Borrador de criterios de M1–M3, usabilidad y accesibilidad |
 | 0.3 | 2026-12-06 | Jordy (GP) | Criterios propuestos de RF-05 a RF-12 y RF-14 tomados de los casos de Andrés; título de RF-13 sin hoja de cálculo (ADR 0003). Pendiente de confirmación de Andrés |
 | 0.4 | 2026-12-07 | Andrés (QA) | Confirma los criterios de RF-05 a RF-12 y RF-14 con cuatro ajustes (RF-06: 422 para un ítem de otra norma; RF-08: acción de mejora, enlaces y archivos; RF-09 y RF-11: porcentaje de la organización según ADR 0002 §4). RNF-04, RNF-05 y RNF-06 se vuelven medibles con casos propios |
@@ -24,7 +24,9 @@
 
 
 ## 1. Introducción
-Propósito, alcance (ver E01), definiciones (VSE, perfil, ítem, evidencia, brecha) y referencias.
+ISO-Guía 29110 organiza la familia ISO/IEC 29110 en una biblioteca web y permite a una entidad muy pequeña evaluar su aplicación. Según el [Enunciado del trabajo E01 v1.0](../gestion/01-enunciado-trabajo.md), el alcance cubre M1–M7, las partes de la Tabla 6 de la guía y la incorporación de otras familias mediante administración. El resultado de una evaluación es de uso académico.
+
+Una **VSE** es una entidad muy pequeña. Un **perfil** reúne prácticas de ciclo de vida adecuadas a un contexto. Un **ítem** es una comprobación individual, una **evidencia** respalda su respuesta y una **brecha** corresponde a un ítem marcado como no conforme o parcialmente conforme.
 
 ## 2. Usuarios y roles del sistema
 | Rol | Puede |
@@ -78,6 +80,8 @@ confirma o ajusta como responsable de esos requisitos y luego verifica la especi
 | RNF-07 | Accesibilidad | Se puede recorrer y operar el índice, el buscador, el mapa, la ficha y el enlace oficial con teclado y foco visible. El texto mantiene contraste legible y las imágenes informativas tienen alternativa textual. | Julio |
 
 **Coordinación para revisión.** Andrés completa RF-05 a RF-12 y RF-14, Jordy RF-13 y Ricardo RF-15 y RF-16. Cada responsable confirma sus RNF. Julio consolida la especificación y solicita la verificación a Andrés antes de la validación con Ricardo (CL).
+
+**Medición de RNF-07.** El contraste mínimo del texto es 4,5:1 para texto normal y 3:1 para texto grande, conforme al [criterio 1.4.3 de WCAG 2.2 AA](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
 
 ## 5. Reglas de negocio
 - Cumplimiento (%) = (C + 0,5·P) / (T − NA) × 100. Casos límite y redondeo: `docs/adr/0002-reglas-calculo.md`.
