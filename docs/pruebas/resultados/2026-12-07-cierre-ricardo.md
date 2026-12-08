@@ -42,3 +42,9 @@ no se dan por aprobados colectivamente. El indicador c_sin_evidencia sigue pendi
 Corregí además la carga semilla para que un reinicio con los mismos JSON no revierta ediciones ni reponga
 borrados administrativos; CargaSemilla conserva la huella importada. Agregué una prueba de regresión
 de borrado y reinicio y documenté la tabla técnica en E07b.
+
+
+**Comprobación Docker final:** ejecuté también la suite dentro del contenedor Linux: 133 pruebas
+aprobadas (133 locales y 133 en Docker, misma suite, no se suman como casos distintos). Frontend: 33
+aprobadas. Imagen iso-guia-ricardo:revision; contenedor iso-guia-ricardo-prueba con volumen separado y
+puerto ligado solo a 127.0.0.1:8088. Lo dejé disponible para la comprobación local de Ricardo.
