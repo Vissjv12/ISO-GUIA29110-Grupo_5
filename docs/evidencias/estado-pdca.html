@@ -13,89 +13,269 @@
     h1 { font: 500 clamp(2.2rem, 6vw, 4rem)/1.1 Georgia, serif; margin: 0 0 .7rem; }
     p { margin: 0 0 1rem; }
     .fecha { color: #405465; }
-    .herramientas { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; margin: 1.6rem 0 .75rem; }
+    .herramientas { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; margin: 1.4rem 0 .75rem; }
     label { display: grid; gap: .3rem; font-weight: 600; flex: 1 1 16rem; }
     input, select { font: inherit; color: inherit; background: #fff; border: 1px solid #62788a; border-radius: .3rem; padding: .65rem; width: 100%; }
     [hidden] { display: none !important; }
     :focus-visible { outline: 3px solid #a1420a; outline-offset: 3px; }
+    .leyenda { display: flex; flex-wrap: wrap; gap: .5rem .85rem; margin: 0 0 1rem; padding: 0; list-style: none; font-size: .85rem; }
     .fases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr)); gap: 1rem; align-items: start; }
     .fase { background: #fff; border: 1px solid #c6d3dc; border-top: .35rem solid #1d6a77; padding: 1rem; min-width: 0; }
     .fase h2 { margin: 0; font: 600 1.35rem/1.45 system-ui, sans-serif; }
     .fase > p { font-size: .9rem; color: #405465; }
-    ul { padding: 0; margin: 0; list-style: none; }
-    li { border-top: 1px solid #c6d3dc; padding: .75rem 0; }
-    li p { font-size: .88rem; margin: .35rem 0 0; }
-    li > a { display: block; font-weight: 700; }
-    li a span { font-size: .78rem; margin-right: .25rem; }
-    small { display: inline-block; margin-top: .25rem; color: #25404f; background: #edf2f5; padding: .12rem .4rem; font-weight: 600; }
+    .fase ul { padding: 0; margin: 0; list-style: none; }
+    .fase li { border-top: 1px solid #c6d3dc; padding: .75rem 0; }
+    .fase li p { font-size: .88rem; margin: .35rem 0 0; }
+    .item-enlaces { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem; }
+    .item-enlaces > a:first-child { font-weight: 700; }
+    .item-enlaces > a:first-child span { font-size: .78rem; margin-right: .25rem; }
+    .local { font-size: .8rem; font-weight: 600; color: #405465; }
+    .estado { display: inline-block; margin-top: .3rem; padding: .12rem .5rem; border: 1px solid; border-radius: 99px; font-size: .8rem; font-weight: 700; }
+    .estado-disponible { color: #14572b; background: #e4f4e9; border-color: #5a9e72; }
+    .estado-revision { color: #7a4f00; background: #fdf3dc; border-color: #b8861e; }
+    .estado-pendiente { color: #2c3e52; background: #eef1f5; border-color: #62788a; }
+    .estado-rechazado { color: #8f2d1f; background: #fbeceb; border-color: #b85c50; }
     a { color: #135660; text-underline-offset: .16em; }
-    aside { margin-top: 1.8rem; border-left: .25rem solid #1d6a77; padding: .8rem 1rem; background: #fff; }
-    aside h2 { margin: 0 0 .35rem; font-size: 1.2rem; }
-    aside p { margin: 0; }
+    aside { margin-top: 1.8rem; border-left: .25rem solid #1d6a77; padding: .9rem 1.1rem; background: #fff; border-top: 1px solid #c6d3dc; border-right: 1px solid #c6d3dc; border-bottom: 1px solid #c6d3dc; }
+    aside h2 { margin: 0 0 .45rem; font-size: 1.2rem; }
+    aside p { margin: 0 0 .5rem; }
+    .recorrido { display: flex; flex-wrap: wrap; gap: .45rem .65rem; align-items: center; margin: .5rem 0; padding: 0; list-style: none; }
+    .recorrido li { display: inline-flex; align-items: center; gap: .45rem; }
+    .recorrido li + li::before { content: "→"; color: #405465; font-weight: 700; }
+    .nota-demo { font-size: .88rem; color: #405465; margin: .35rem 0 0; }
   </style>
 </head>
 <body>
   <header><strong>ISO-Guía 29110</strong></header>
   <main>
     <h1>Evidencias del proyecto</h1>
-    <p>Consulta los entregables por fase del ciclo PDCA y abre el archivo de respaldo.</p>
-    <p class="fecha">Estado documentado al 8 de diciembre de 2026. <a href="./README.md">Índice completo del Perfil Básico</a></p>
+    <p>Consulta los entregables por fase del ciclo PDCA. Los documentos Markdown se abren renderizados en GitHub para evitar problemas de lectura en navegador y conservan un acceso al archivo local.</p>
+    <p class="fecha">Estado documentado al 8 de diciembre de 2026.
+      <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/feature/julio-evidencias-ui/docs/evidencias/README.md" target="_blank" rel="noreferrer">Índice completo del Perfil Básico</a>
+      (<a class="local" href="./README.md">local</a>)
+    </p>
     <div class="herramientas">
       <label>Buscar evidencia<input type="search" id="busqueda" placeholder="Código, título o estado"></label>
       <label>Fase<select id="fase"><option value="">Todas las fases</option><option value="Plan">Planificar</option><option value="Do">Hacer</option><option value="Check">Verificar</option><option value="Act">Actuar</option></select></label>
     </div>
+    <ul class="leyenda" aria-label="Leyenda de estados">
+      <li><span class="estado estado-disponible">Disponible / Revisado</span></li>
+      <li><span class="estado estado-revision">En revisión / Parcial</span></li>
+      <li><span class="estado estado-pendiente">Pendiente / Borrador</span></li>
+      <li><span class="estado estado-rechazado">Rechazado</span></li>
+    </ul>
     <p id="resultado" role="status"></p>
     <div class="fases">
-        <section class="fase" data-fase="Plan" aria-labelledby="fase-Plan">
-          <h2 id="fase-Plan">Planificar</h2>
-          <p>Alcance, planificación y decisiones iniciales</p>
-          <ul>
-            <li><a href="../gestion/actas/E00-acta-arranque.md"><span>E00</span> Acta de arranque</a><small>Por confirmar</small><p>Roles, acuerdos y firmas.</p></li>
-            <li><a href="../gestion/01-enunciado-trabajo.md"><span>E01</span> Enunciado del trabajo</a><small>Revisado</small><p>Alcance y condiciones de entrega.</p></li>
-            <li><a href="../gestion/02-plan-proyecto.md"><span>E02</span> Plan del proyecto</a><small>Borrador</small><p>Hitos, dedicación y recursos.</p></li>
-            <li><a href="../requisitos/especificacion.md"><span>E05</span> Especificación de requisitos</a><small>v0.6 propuesta</small><p>La v0.5, confirmada con observaciones, es la base de E06.</p></li>
-          </ul>
-        </section>
-        <section class="fase" data-fase="Do" aria-labelledby="fase-Do">
-          <h2 id="fase-Do">Hacer</h2>
-          <p>Implementación y preparación de la entrega</p>
-          <ul>
-            <li><a href="../diseno/arquitectura.md"><span>E07</span> Diseño del software</a><small>Disponible</small><p>Arquitectura y responsabilidades del sistema.</p></li>
-            <li><a href="../api/openapi.yaml"><span>API</span> Contrato de la API</a><small>Disponible</small><p>Rutas y esquemas de intercambio.</p></li>
-            <li><a href="../manuales/manual-usuario.md"><span>E17</span> Manual de usuario</a><small>Disponible</small><p>Instrucciones del producto.</p></li>
-            <li><a href="../entrega/configuracion-software.md"><span>E16</span> Configuración de software</a><small>Por completar</small><p>Datos de la versión entregada.</p></li>
-            <li><a href="../manuales/manual-tecnico.md"><span>E18</span> Manual técnico</a><small>Por completar</small><p>Instalación y mantenimiento.</p></li>
-            <li><a href="../presentacion/presentacion.html"><span>D04</span> Presentación y demo</a><small>Disponible</small><p>Seis diapositivas y guion de 10 minutos.</p></li>
-          </ul>
-        </section>
-        <section class="fase" data-fase="Check" aria-labelledby="fase-Check">
-          <h2 id="fase-Check">Verificar</h2>
-          <p>Pruebas y comprobación con el cliente</p>
-          <ul>
-            <li><a href="../requisitos/verificacion-e05.md"><span>E05-V</span> Verificación de requisitos</a><small>Disponible</small><p>Dictamen de QA y observaciones.</p></li>
-            <li><a href="../requisitos/validacion.md"><span>E06</span> Validación de requisitos</a><small>Pendiente de sesión</small><p>Decisión y evidencia del cliente simulado.</p></li>
-            <li><a href="../pruebas/trazabilidad.md"><span>E08</span> Trazabilidad</a><small>Disponible</small><p>Requisitos, casos y resultados.</p></li>
-            <li><a href="../pruebas/casos.md"><span>E09</span> Casos de prueba</a><small>Disponible</small><p>Procedimientos y resultados esperados.</p></li>
-            <li><a href="../pruebas/informe-pruebas.md"><span>E15</span> Informe de pruebas</a><small>Por completar</small><p>Consolidación de resultados.</p></li>
-            <li><a href="../fuentes/verificacion/2026-12-07-enlaces-tabla-6.md"><span>M3</span> Registro de enlaces ISO</a><small>Disponible</small><p>Revisión de las 14 referencias del catálogo.</p></li>
-          </ul>
-        </section>
-        <section class="fase" data-fase="Act" aria-labelledby="fase-Act">
-          <h2 id="fase-Act">Actuar</h2>
-          <p>Correcciones, cambios y cierre</p>
-          <ul>
-            <li><a href="../gestion/reportes-avance/RA-01.md"><span>RA-01</span> Reporte de avance</a><small>Disponible</small><p>Seguimiento de tareas e hitos.</p></li>
-            <li><a href="../gestion/acciones-correctivas.md"><span>E11</span> Acciones correctivas</a><small>En seguimiento</small><p>Acciones, responsables y verificación.</p></li>
-            <li><a href="../gestion/cambios/SC-01.md"><span>SC-01</span> Filtro de brechas</a><small>Aceptada en parte</small><p>El filtro se revisa en el PR #54. Excel queda diferido.</p></li>
-            <li><a href="../gestion/cambios/SC-02.md"><span>SC-02</span> Inicio de sesión con Google</a><small>Rechazada</small><p>Decisión del cliente y motivo.</p></li>
-            <li><a href="../gestion/cambios/propuesta-ui-evidencias.md"><span>UI</span> Vista de evidencias</a><small>Propuesta</small><p>Prototipo para revisión del equipo y del cliente.</p></li>
-            <li><a href="../gestion/acta-aceptacion.md"><span>E20</span> Acta de aceptación</a><small>Pendiente de cierre</small><p>Decisión que cierra la entrega.</p></li>
-          </ul>
-        </section>
+      <section class="fase" data-fase="Plan" aria-labelledby="fase-Plan">
+        <h2 id="fase-Plan">Planificar</h2>
+        <p>Alcance, planificación y decisiones iniciales</p>
+        <ul>
+          <li>
+            <div class="item-enlaces">
+              <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/gestion/actas/E00-acta-arranque.md" target="_blank" rel="noreferrer"><span>E00</span> Acta de arranque</a>
+              <a class="local" href="../gestion/actas/E00-acta-arranque.md">local</a>
+            </div>
+            <small class="estado estado-pendiente">Pendiente · Por confirmar</small>
+            <p>Roles, acuerdos y firmas.</p>
+          </li>
+          <li>
+            <div class="item-enlaces">
+              <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/gestion/01-enunciado-trabajo.md" target="_blank" rel="noreferrer"><span>E01</span> Enunciado del trabajo</a>
+              <a class="local" href="../gestion/01-enunciado-trabajo.md">local</a>
+            </div>
+            <small class="estado estado-disponible">Disponible · Revisado</small>
+            <p>Alcance y condiciones de entrega.</p>
+          </li>
+          <li>
+            <div class="item-enlaces">
+              <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/gestion/02-plan-proyecto.md" target="_blank" rel="noreferrer"><span>E02</span> Plan del proyecto</a>
+              <a class="local" href="../gestion/02-plan-proyecto.md">local</a>
+            </div>
+            <small class="estado estado-pendiente">Pendiente · Borrador</small>
+            <p>Hitos, dedicación y recursos.</p>
+          </li>
+          <li>
+            <div class="item-enlaces">
+              <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/feature/julio-evidencias-ui/docs/requisitos/especificacion.md" target="_blank" rel="noreferrer"><span>E05</span> Especificación de requisitos</a>
+              <a class="local" href="../requisitos/especificacion.md">local</a>
+            </div>
+            <small class="estado estado-revision">En revisión · v0.6 propuesta (PR #56)</small>
+            <p>La v0.5 en <code>develop</code> es la base confirmada para E06.</p>
+          </li>
+        </ul>
+      </section>
+      <section class="fase" data-fase="Do" aria-labelledby="fase-Do">
+        <h2 id="fase-Do">Hacer</h2>
+        <p>Implementación y preparación de la entrega</p>
+        <ul>
+          <li>
+            <div class="item-enlaces">
+              <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/diseno/arquitectura.md" target="_blank" rel="noreferrer"><span>E07</span> Diseño del software</a>
+              <a class="local" href="../diseno/arquitectura.md">local</a>
+            </div>
+            <small class="estado estado-disponible">Disponible</small>
+            <p>Arquitectura y responsabilidades del sistema.</p>
+          </li>
+          <li>
+            <div class="item-enlaces">
+              <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/api/openapi.yaml" target="_blank" rel="noreferrer"><span>API</span> Contrato de la API</a>
+              <a class="local" href="../api/openapi.yaml">local</a>
+            </div>
+            <small class="estado estado-disponible">Disponible</small>
+            <p>Rutas y esquemas de intercambio.</p>
+          </li>
+          <li>
+            <div class="item-enlaces">
+              <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/manuales/manual-usuario.md" target="_blank" rel="noreferrer"><span>E17</span> Manual de usuario</a>
+              <a class="local" href="../manuales/manual-usuario.md">local</a>
+            </div>
+            <small class="estado estado-disponible">Disponible</small>
+            <p>Instrucciones del producto.</p>
+          </li>
+          <li>
+            <div class="item-enlaces">
+              <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/entrega/configuracion-software.md" target="_blank" rel="noreferrer"><span>E16</span> Configuración de software</a>
+              <a class="local" href="../entrega/configuracion-software.md">local</a>
+            </div>
+            <small class="estado estado-pendiente">Pendiente · Por completar</small>
+            <p>Datos de la versión entregada.</p>
+          </li>
+          <li>
+            <div class="item-enlaces">
+              <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/manuales/manual-tecnico.md" target="_blank" rel="noreferrer"><span>E18</span> Manual técnico</a>
+              <a class="local" href="../manuales/manual-tecnico.md">local</a>
+            </div>
+            <small class="estado estado-pendiente">Pendiente · Por completar</small>
+            <p>Instalación y mantenimiento.</p>
+          </li>
+          <li>
+            <div class="item-enlaces">
+              <a href="../presentacion/presentacion.html"><span>D04</span> Presentación y demo</a>
+            </div>
+            <small class="estado estado-disponible">Disponible</small>
+            <p>Seis diapositivas y guion de 10 minutos.</p>
+          </li>
+        </ul>
+      </section>
+      <section class="fase" data-fase="Check" aria-labelledby="fase-Check">
+        <h2 id="fase-Check">Verificar</h2>
+        <p>Pruebas y comprobación con el cliente</p>
+        <ul>
+          <li>
+            <div class="item-enlaces">
+              <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/requisitos/verificacion-e05.md" target="_blank" rel="noreferrer"><span>E05-V</span> Verificación de requisitos</a>
+              <a class="local" href="../requisitos/verificacion-e05.md">local</a>
+            </div>
+            <small class="estado estado-disponible">Disponible</small>
+            <p>Dictamen de QA y observaciones.</p>
+          </li>
+          <li>
+            <div class="item-enlaces">
+              <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/requisitos/validacion.md" target="_blank" rel="noreferrer"><span>E06</span> Validación de requisitos</a>
+              <a class="local" href="../requisitos/validacion.md">local</a>
+            </div>
+            <small class="estado estado-pendiente">Pendiente · Sesión de validación</small>
+            <p>Decisión y evidencia del cliente simulado.</p>
+          </li>
+          <li>
+            <div class="item-enlaces">
+              <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/pruebas/trazabilidad.md" target="_blank" rel="noreferrer"><span>E08</span> Trazabilidad</a>
+              <a class="local" href="../pruebas/trazabilidad.md">local</a>
+            </div>
+            <small class="estado estado-disponible">Disponible</small>
+            <p>Requisitos, casos y resultados.</p>
+          </li>
+          <li>
+            <div class="item-enlaces">
+              <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/pruebas/casos.md" target="_blank" rel="noreferrer"><span>E09</span> Casos de prueba</a>
+              <a class="local" href="../pruebas/casos.md">local</a>
+            </div>
+            <small class="estado estado-disponible">Disponible (hasta CP-M5-16 en develop)</small>
+            <p>Procedimientos y resultados esperados. CP-M5-17 sigue en el PR #54.</p>
+          </li>
+          <li>
+            <div class="item-enlaces">
+              <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/pruebas/informe-pruebas.md" target="_blank" rel="noreferrer"><span>E15</span> Informe de pruebas</a>
+              <a class="local" href="../pruebas/informe-pruebas.md">local</a>
+            </div>
+            <small class="estado estado-pendiente">Pendiente · Por completar</small>
+            <p>Consolidación de resultados.</p>
+          </li>
+          <li>
+            <div class="item-enlaces">
+              <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/fuentes/verificacion/2026-12-07-enlaces-tabla-6.md" target="_blank" rel="noreferrer"><span>M3</span> Registro de enlaces ISO</a>
+              <a class="local" href="../fuentes/verificacion/2026-12-07-enlaces-tabla-6.md">local</a>
+            </div>
+            <small class="estado estado-disponible">Disponible</small>
+            <p>Revisión de las 14 referencias del catálogo.</p>
+          </li>
+        </ul>
+      </section>
+      <section class="fase" data-fase="Act" aria-labelledby="fase-Act">
+        <h2 id="fase-Act">Actuar</h2>
+        <p>Correcciones, cambios y cierre</p>
+        <ul>
+          <li>
+            <div class="item-enlaces">
+              <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/gestion/reportes-avance/RA-01.md" target="_blank" rel="noreferrer"><span>RA-01</span> Reporte de avance</a>
+              <a class="local" href="../gestion/reportes-avance/RA-01.md">local</a>
+            </div>
+            <small class="estado estado-disponible">Disponible</small>
+            <p>Seguimiento de tareas e hitos.</p>
+          </li>
+          <li>
+            <div class="item-enlaces">
+              <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/gestion/acciones-correctivas.md" target="_blank" rel="noreferrer"><span>E11</span> Acciones correctivas</a>
+              <a class="local" href="../gestion/acciones-correctivas.md">local</a>
+            </div>
+            <small class="estado estado-revision">En revisión · En seguimiento</small>
+            <p>Acciones, responsables y verificación.</p>
+          </li>
+          <li>
+            <div class="item-enlaces">
+              <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/gestion/cambios/SC-01.md" target="_blank" rel="noreferrer"><span>SC-01</span> Filtro de brechas</a>
+              <a class="local" href="../gestion/cambios/SC-01.md">local</a>
+            </div>
+            <small class="estado estado-revision">En revisión · Aceptada en parte</small>
+            <p>El filtro se revisa en el PR #54 (con cambios solicitados). Excel queda diferido.</p>
+          </li>
+          <li>
+            <div class="item-enlaces">
+              <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/gestion/cambios/SC-02.md" target="_blank" rel="noreferrer"><span>SC-02</span> Inicio de sesión con Google</a>
+              <a class="local" href="../gestion/cambios/SC-02.md">local</a>
+            </div>
+            <small class="estado estado-rechazado">Rechazado</small>
+            <p>Decisión del cliente y motivo.</p>
+          </li>
+          <li>
+            <div class="item-enlaces">
+              <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/feature/julio-evidencias-ui/docs/gestion/cambios/propuesta-ui-evidencias.md" target="_blank" rel="noreferrer"><span>UI</span> Vista de evidencias</a>
+              <a class="local" href="../gestion/cambios/propuesta-ui-evidencias.md">local</a>
+            </div>
+            <small class="estado estado-revision">En revisión · Propuesta (PR #56)</small>
+            <p>Prototipo para revisión del equipo y del cliente.</p>
+          </li>
+          <li>
+            <div class="item-enlaces">
+              <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/gestion/acta-aceptacion.md" target="_blank" rel="noreferrer"><span>E20</span> Acta de aceptación</a>
+              <a class="local" href="../gestion/acta-aceptacion.md">local</a>
+            </div>
+            <small class="estado estado-pendiente">Pendiente · Cierre de entrega</small>
+            <p>Decisión que cierra la entrega.</p>
+          </li>
+        </ul>
+      </section>
     </div>
     <aside aria-labelledby="ejemplo">
-      <h2 id="ejemplo">Qué mostrar en la simulación</h2>
-      <p>Abre la planificación de E02, el <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/54">PR de implementación del filtro</a> y el caso CP-M5-17. Termina en SC-01 con la decisión del cliente y el registro de verificación y cierre cuando estén disponibles.</p>
+      <h2 id="ejemplo">Recorrido de simulación en la demo</h2>
+      <p>Sigue el caso de cambio del filtro de brechas de punta a punta:</p>
+      <ol class="recorrido">
+        <li><a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/gestion/02-plan-proyecto.md" target="_blank" rel="noreferrer">E02 · Plan del proyecto</a></li>
+        <li><a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/54" target="_blank" rel="noreferrer">PR #54 · Implementación del filtro</a></li>
+        <li><a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/change/SC-01-filtro-brechas/docs/pruebas/casos.md" target="_blank" rel="noreferrer">Caso CP-M5-17 (en rama del PR #54)</a></li>
+        <li><a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/gestion/cambios/SC-01.md" target="_blank" rel="noreferrer">Registro SC-01 · Aceptada en parte</a></li>
+      </ol>
+      <p class="nota-demo">Estado real: el PR #54 sigue abierto con cambios solicitados y <code>CP-M5-17</code> aún no está integrado en <code>develop</code>; verificación independiente y cierre de <code>SC-01</code> continúan pendientes.</p>
     </aside>
   </main>
   <script>
