@@ -6,8 +6,9 @@ secciones (@fig-admin-inicio):
 
 1. **Usuarios**: formulario para crear o editar cuentas y, debajo, la lista de usuarios registrados
    (@sec-usuarios).
-2. **Familias y fichas**: formularios para crear una familia de normas (@sec-familia-nueva) e importar sus fichas
-   (@sec-importar).
+2. **Familias y fichas**: formularios para crear, editar o eliminar una familia de normas (@sec-familia-nueva),
+   importar o actualizar fichas (@sec-importar) y gestionar el contenido de la familia seleccionada
+   (@sec-editar-contenido).
 
 ![Módulo Administración](capturas/08-01-admin-inicio.png){#fig-admin-inicio width=100%}
 
@@ -94,9 +95,10 @@ nueva queda elegida en el formulario de importación.
 
 ![Formulario para crear una familia de normas](capturas/08-07-crear-familia.png){#fig-crear-familia width=100%}
 
-::: {.callout-warning}
-**Atención.** Por ahora una familia no se puede eliminar ni renombrar desde el sistema. Revise bien el nombre
-antes de crearla. Si el nombre ya existe, se muestra «nombre: ya existe una familia con ese nombre».
+::: {.callout-note}
+**Nota.** Si el nombre ya pertenece a otra familia, el sistema muestra «nombre: ya existe una familia con ese
+nombre». Si necesita cambiar el nombre, actualizar la descripción o eliminar una familia sin evaluaciones, consulte
+@sec-editar-contenido.
 :::
 
 Una familia recién creada no tiene normas: en la Biblioteca muestra «Esta familia todavía no tiene normas.» hasta
@@ -142,15 +144,50 @@ mensaje en rojo (@tbl-errores-importar).
 responsable técnico del contenido.
 :::
 
-::: {.callout-warning title="Pendiente"}
-Las capturas de una importación exitosa y de su resultado en la Biblioteca se agregarán cuando estén disponibles
-las fichas restantes de la familia.
-:::
+## Edición y eliminación de familias y contenido {#sec-editar-contenido}
 
-## Edición y eliminación de contenido (pendiente) {#sec-editar-contenido}
+El administrador puede editar o eliminar familias, actualizar fichas existentes y retirar normas, apartados o
+ítems de la familia seleccionada en la sección **Familias y fichas**. Para proteger la trazabilidad, **ningún
+contenido que tenga evaluaciones registradas puede eliminarse**.
+
+### Editar o eliminar una familia {#sec-familia-editar}
+
+Cuando hay una familia seleccionada, el formulario **Editar familia seleccionada** muestra su nombre y su
+descripción actuales:
+
+1. **Nuevo nombre** y **Nueva descripción**: modifique los campos que necesite.
+2. **Guardar familia**: guarda los cambios y muestra «Familia actualizada; historial conservado.». Si se cambia el
+   nombre, el sistema actualiza las fichas de esa familia publicando nuevas versiones para mantener el historial.
+   Si el nombre está vacío o repetido, el sistema muestra «El nombre no puede estar vacío.» o «Ya existe una
+   familia con ese nombre.».
+3. **Eliminar familia**: pide confirmación con «¿Eliminar familia y todo su contenido no evaluado?». Al aceptar,
+   elimina la familia y sus normas si ninguna tiene evaluaciones y muestra «Familia eliminada.».
+
+### Editar o eliminar normas, apartados e ítems {#sec-contenido-gestion}
+
+Debajo del formulario de importación, la sección **Contenido de la familia seleccionada** lista todas las normas
+de la familia activa con dos acciones por norma:
+
+1. **Editar** *código*: carga el JSON vigente de la norma en el cuadro **Ficha** del formulario de importación y
+   muestra «Ficha cargada en el editor; modifica y publica una versión.». Además, despliega la sección
+   **Apartados e ítems de** *código*. Para modificar textos, apartados o ítems, edite la ficha en el editor y
+   seleccione **Validar y publicar ficha** (@sec-importar).
+2. **Eliminar** *código*: pide confirmación («¿Eliminar el contenido seleccionado? Se rechazará si tiene
+   evaluaciones o invalida la ficha.») y elimina la norma completa si no tiene evaluaciones, mostrando
+   «Contenido eliminado.».
+3. **Eliminar apartado** *código* y **Eliminar ítem** *código*: disponibles dentro de **Apartados e ítems de**
+   *código*. Al confirmar, retiran el apartado o el ítem publicando una nueva versión de la norma y muestran
+   «Contenido eliminado.».
+
+| Situación | Mensaje | Qué hacer |
+| --- | --- | --- |
+| La familia o norma ya tiene evaluaciones | «El contenido tiene evaluaciones; se conserva el historial.» | No elimine el contenido; para ajustar una norma evaluada, publique una nueva versión desde el editor |
+| Se intenta retirar un apartado o ítem de una norma evaluada | «La norma tiene evaluaciones; no se retira contenido utilizado.» | Conserve los ítems de la norma evaluada o publique una versión revisada sin eliminar evaluaciones previas |
+| Al retirar un apartado o ítem quedan menos de 5 ítems | «apartados: la norma tiene *n* ítems; se exigen al menos 5» | Conserve al menos cinco ítems en la lista de verificación de la norma |
+
+: Restricciones al editar o eliminar contenido {#tbl-errores-contenido}
 
 ::: {.callout-warning title="Pendiente"}
-La edición y eliminación de familias, normas e ítems desde el sistema está en desarrollo. Mientras tanto, para
-corregir una norma, importe su ficha corregida (@sec-importar). Esta sección se completará, con sus capturas,
-cuando la funcionalidad esté disponible.
+Las capturas de los formularios **Editar familia seleccionada**, **Contenido de la familia seleccionada** y
+**Apartados e ítems** se incorporarán en la captura final del manual.
 :::

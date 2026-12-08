@@ -1,9 +1,36 @@
 # Referencias {.unnumbered}
 
-::: {.callout-note appearance="minimal"}
-Capítulo en redacción.
-:::
-
 ## Documentación del proyecto
 
+Equipo Grupo 5. (2026a). *E01 · Enunciado del trabajo [revisado]* (Versión 1.0). Proyecto ISO-Guía 29110,
+Universidad de las Fuerzas Armadas ESPE.
+
+Equipo Grupo 5. (2026b). *E05 · Especificación de requisitos* (Versión 0.5). Proyecto ISO-Guía 29110, Universidad
+de las Fuerzas Armadas ESPE.
+
+Equipo Grupo 5. (2026c). *ADR 0002 · Reglas de cálculo del cumplimiento y estados de aplicación*. Proyecto
+ISO-Guía 29110, Universidad de las Fuerzas Armadas ESPE.
+
+Equipo Grupo 5. (2026d). *ADR 0003 · Librería y formato de exportación de reportes*. Proyecto ISO-Guía 29110,
+Universidad de las Fuerzas Armadas ESPE.
+
 ## Normas y guías citadas
+
+ISO/IEC. (2024a). *ISO/IEC 29110-1-1:2024. Systems and software engineering — Lifecycle profiles for very small
+entities (VSEs) — Part 1-1: Overview*. International Organization for Standardization.
+https://www.iso.org/standard/85337.html
+
+ISO/IEC. (2024b). *ISO/IEC 29110-1-2:2024. Systems and software engineering — Lifecycle profiles for very small
+entities (VSEs) — Part 1-2: Vocabulary*. International Organization for Standardization.
+https://www.iso.org/standard/85338.html
+
+ISO/IEC. (2025a). *ISO/IEC 29110-3-2:2018/Amd 1:2025. Systems and software engineering — Lifecycle profiles for
+very small entities (VSEs) — Part 3-2: Conformity certification scheme — Amendment 1*. International Organization
+for Standardization. https://www.iso.org/standard/62732.html
+
+ISO/IEC. (2025b). *ISO/IEC 29110-5-4:2025. Systems and software engineering — Life cycle profiles for very small
+entities (VSEs) — Part 5-4: Agile software development guidelines*. International Organization for
+Standardization. https://www.iso.org/standard/82668.html
+
+Laporte, C. Y. (2016). *ISO/IEC 29110: Normas y guías de ingeniería de software y sistemas para entidades muy
+pequeñas* [Presentación]. Convención Informática 2016, La Habana, Cuba.

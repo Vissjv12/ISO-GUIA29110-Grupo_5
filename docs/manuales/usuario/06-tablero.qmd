@@ -1,7 +1,7 @@
 # Tablero de estado de aplicación (M5) {#sec-tablero}
 
-El módulo **Tablero** presenta el resultado de las evaluaciones de una organización: su porcentaje de
-cumplimiento global, el de cada norma evaluada y el de cada apartado, el estado de aplicación, las brechas con
+El módulo **Tablero** presenta el resultado de las evaluaciones de una organización: el porcentaje de
+cumplimiento de la organización, el de cada norma evaluada y el de cada apartado, el estado de aplicación, las brechas con
 sus acciones de mejora y el historial de evaluaciones. Está disponible para todos los roles. Las cifras las
 calcula el sistema; el tablero solo las presenta.
 
@@ -14,7 +14,7 @@ La parte superior del tablero resume la organización (@fig-tablero-resumen):
 
 1. **Organización**: lista desplegable para elegir la organización. Si el sistema tiene más de una familia de
    normas, al lado aparece también el selector **Familia de normas**.
-2. **Cumplimiento de la organización**: porcentaje global de la organización.
+2. **Cumplimiento de la organización**: porcentaje de cumplimiento de la organización.
 3. **Estado de aplicación**: estado que corresponde al porcentaje, escrito y con un símbolo, por ejemplo
    «`◕`{=html}`\simb{◕}`{=latex} Casi conforme» (@sec-calculo).
 4. **Conteo de ítems**: barra de colores con el número de ítems Cumple, Parcial, No cumple, No aplica y Sin
