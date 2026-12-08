@@ -83,7 +83,7 @@ Volver a ejecutar `iniciar.bat` tras el respaldo. Conservar también el paquete/
 No usar `docker compose down -v`: elimina el volumen y los datos.
 
 Para restaurar en una instalación detenida, conservar una copia de los datos actuales, usar el paquete
-compatible del respaldo, reponer su `.env` y `acceso-local.txt`, ejecutar `docker compose create` y copiar:
+compatible del respaldo, reponer su `.env` y `acceso-local.txt`, ejecutar `docker compose build`, después `docker compose create` y copiar:
 `docker compose cp ./respaldo-2026-12-08/datos/. app:/data/`. Luego ejecutar `iniciar.bat` y comprobar
 login, evaluaciones y evidencias. La restauración se hace sobre una instalación propia, nunca sobre
 un volumen compartido con otra aplicación.

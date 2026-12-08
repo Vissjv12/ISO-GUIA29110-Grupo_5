@@ -15,7 +15,8 @@
 | Rama de preparación | feature/ricardo-instalador-d7, sobre develop fdaa351 |
 | Versión final / tag | Pendiente del cierre; no se declara v1.0 aún |
 | Modalidad | Instalador Docker: compose.yaml, iniciar.bat, detener.bat |
-| Paquete / commit de entrega | Pendiente de fijar tras revisión y consolidación del catálogo |
+| Paquete candidato | ISO-GUIA29110-instalador-candidato.zip, generado con git archive de esta rama |
+| Commit de entrega final | Pendiente de fijar tras revisión y consolidación del catálogo |
 | Dirección local | http://127.0.0.1:8080; sin URL pública |
 | Imagen / volumen | iso-guia:local / iso-guia_datos |
 | Cuenta de prueba | docente@iso-guia.local, evaluador; clave aleatoria en acceso-local.txt, fuera de Git |
