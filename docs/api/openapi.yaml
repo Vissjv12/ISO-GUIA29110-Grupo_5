@@ -338,8 +338,8 @@ paths:
       summary: Responder ítem
       operationId: put_evaluaciones_id_respuestas_item_
       description: 'item es id interno de la versión evaluada. Upsert conserva id de respuesta; null quita marca.
-        Ítem de otra norma/versión: 422; ítem inexistente: 404. Campos omitidos conservan el valor anterior; en alta usan texto vacío y
-        fecha del servidor.'
+        Ítem de otra norma/versión: 422; ítem inexistente: 404. Campos omitidos conservan el valor anterior; en
+        alta usan texto vacío y fecha del servidor.'
       security:
       - bearerAuth: []
       responses:
@@ -399,7 +399,8 @@ paths:
     post:
       summary: Registrar enlace de evidencia
       operationId: post_respuestas_id_evidencias
-      description: Validar http/https; no descargar URL automáticamente. La descripción es obligatoria y no puede estar vacía.
+      description: Validar http/https; no descargar URL automáticamente. La descripción es obligatoria y no puede
+        estar vacía.
       security:
       - bearerAuth: []
       responses:
@@ -504,9 +505,9 @@ paths:
       summary: Adjuntar archivo
       operationId: post_respuestas_id_archivos
       description: 'Multipart, máximo 10 MiB. El servidor guarda el archivo con un nombre interno generado (32 caracteres
-        hexadecimales) que devuelve en ruta; no usa el nombre original, no ejecuta ni sirve el archivo y no expone rutas
-        del disco. Sin descripción se usa el nombre original sin carpetas. Archivo vacío: 422. El contrato no incluye
-        una ruta para descargar los archivos adjuntos.'
+        hexadecimales) que devuelve en ruta; no usa el nombre original, no ejecuta ni sirve el archivo y no expone
+        rutas del disco. Sin descripción se usa el nombre original sin carpetas. Archivo vacío: 422. El contrato
+        no incluye una ruta para descargar los archivos adjuntos.'
       security:
       - bearerAuth: []
       responses:
@@ -625,7 +626,7 @@ paths:
     get:
       summary: Resumen de organización
       operationId: get_organizaciones_id_resumen
-      description: 'Propuesta pendiente CL: última evaluación de cada norma por fecha/id. Promediar exactos, excluir
+      description: 'Aprobado por CL el 2026-12-07: última evaluación de cada norma por fecha/id, aunque esté vacía. Promediar exactos, excluir
         No aplica. familia_id evita mezclar familias. Sin evaluaciones: 0/No iniciado; todas NA: null/No aplica.'
       security:
       - bearerAuth: []
@@ -676,7 +677,7 @@ paths:
       - admin
       - evaluador
       - consultor
-      x-revision: Selección última evaluación pendiente CL (CP-M5-07).
+      x-revision: Selección última evaluación aprobada por CL el 2026-12-07 (CP-M5-07).
   /evaluaciones/{id}/reporte:
     get:
       summary: Descargar PDF
@@ -1029,6 +1030,307 @@ paths:
         schema:
           type: integer
           minimum: 1
+  /admin/familias/{familia_id}:
+    put:
+      summary: Editar familia
+      operationId: put_contenido__admin_familias__familia_id_
+      security:
+      - bearerAuth: []
+      x-roles:
+      - admin
+      parameters:
+      - name: familia_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      responses:
+        '200':
+          description: Actualizado o eliminado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Familia'
+        '401':
+          description: Sin sesión
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: No administrador
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Recurso inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Duplicado o historial impide operación
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Datos inválidos o ficha con menos de cinco ítems
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FamiliaEntrada'
+    delete:
+      summary: Eliminar familia no evaluada
+      operationId: delete_contenido__admin_familias__familia_id_
+      security:
+      - bearerAuth: []
+      x-roles:
+      - admin
+      parameters:
+      - name: familia_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      responses:
+        '200':
+          description: Actualizado o eliminado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Sin sesión
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: No administrador
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Recurso inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Duplicado o historial impide operación
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Datos inválidos o ficha con menos de cinco ítems
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /admin/familias/{familia_id}/normas/{codigo}:
+    delete:
+      summary: Eliminar norma no evaluada
+      operationId: delete_contenido__admin_familias__familia_id__normas__codigo_
+      security:
+      - bearerAuth: []
+      x-roles:
+      - admin
+      parameters:
+      - name: familia_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      - name: codigo
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+      responses:
+        '200':
+          description: Actualizado o eliminado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Sin sesión
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: No administrador
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Recurso inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Duplicado o historial impide operación
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Datos inválidos o ficha con menos de cinco ítems
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /admin/familias/{familia_id}/normas/{codigo}/apartados/{apartado}:
+    delete:
+      summary: Retirar apartado no evaluado
+      operationId: delete_contenido__admin_familias__familia_id__normas__codigo__apartados__apartado_
+      security:
+      - bearerAuth: []
+      x-roles:
+      - admin
+      parameters:
+      - name: familia_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      - name: codigo
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+      - name: apartado
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+      responses:
+        '200':
+          description: Actualizado o eliminado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Sin sesión
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: No administrador
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Recurso inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Duplicado o historial impide operación
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Datos inválidos o ficha con menos de cinco ítems
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /admin/familias/{familia_id}/normas/{codigo}/apartados/{apartado}/items/{item}:
+    delete:
+      summary: Retirar ítem no evaluado
+      operationId: delete_contenido__admin_familias__familia_id__normas__codigo__apartados__apartado__items__item_
+      security:
+      - bearerAuth: []
+      x-roles:
+      - admin
+      parameters:
+      - name: familia_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      - name: codigo
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+      - name: apartado
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+      - name: item
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+      responses:
+        '200':
+          description: Actualizado o eliminado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Sin sesión
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: No administrador
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Recurso inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Duplicado o historial impide operación
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Datos inválidos o ficha con menos de cinco ítems
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
 components:
   schemas:
     Error:
@@ -1580,7 +1882,8 @@ components:
           type: integer
           minimum: 1
           nullable: true
-          description: Id de la respuesta del ítem; null si aún no se respondió. Sirve para consultar y registrar sus evidencias.
+          description: Id de la respuesta del ítem; null si aún no se respondió. Sirve para consultar y registrar
+            sus evidencias.
         codigo:
           type: string
         enunciado:
@@ -1846,4 +2149,4 @@ components:
 x-pendientes:
 - 'CRUD completo M7/usuarios se especificará con su implementación: estas rutas no completan RF-15.'
 - 'Normalizar errores FastAPI: el 422 nativo no tiene detail string.'
-- Revisar con CL última evaluación y tratamiento C sin evidencia.
+- Última evaluación aprobada el 2026-12-07; falta decidir indicador C sin evidencia.
