@@ -121,8 +121,11 @@ Para importar una ficha, use el formulario **Importar o actualizar una ficha** (
 ![Formulario para importar una ficha](capturas/08-08-importar-ficha.png){#fig-importar-ficha width=100%}
 
 Si la ficha es válida, aparece el mensaje «Ficha publicada. Puedes consultarla en Biblioteca.» y la norma se
-muestra en el índice y el mapa de su familia. Si la norma ya existía, se publica como una **versión nueva**: las
-versiones anteriores se conservan y las evaluaciones ya creadas mantienen la lista con la que se respondieron.
+muestra en el índice y el mapa de su familia, además de aparecer en **Contenido de la familia seleccionada**
+debajo del formulario (@fig-importacion-exitosa). Si la norma ya existía, se publica como una **versión nueva**:
+las versiones anteriores se conservan y las evaluaciones ya creadas mantienen la lista con la que se respondieron.
+
+![Norma publicada en la sección Contenido de la familia seleccionada](capturas/08-09-importacion-exitosa.png){#fig-importacion-exitosa width=100%}
 
 Antes de publicar, el sistema comprueba la ficha completa. Si encuentra un problema, no publica nada y muestra un
 mensaje en rojo (@tbl-errores-importar).
@@ -153,7 +156,7 @@ contenido que tenga evaluaciones registradas puede eliminarse**.
 ### Editar o eliminar una familia {#sec-familia-editar}
 
 Cuando hay una familia seleccionada, el formulario **Editar familia seleccionada** muestra su nombre y su
-descripción actuales:
+descripción actuales (@fig-editar-familia):
 
 1. **Nuevo nombre** y **Nueva descripción**: modifique los campos que necesite.
 2. **Guardar familia**: guarda los cambios y muestra «Familia actualizada; historial conservado.». Si se cambia el
@@ -163,21 +166,43 @@ descripción actuales:
 3. **Eliminar familia**: pide confirmación con «¿Eliminar familia y todo su contenido no evaluado?». Al aceptar,
    elimina la familia y sus normas si ninguna tiene evaluaciones y muestra «Familia eliminada.».
 
+![Formulario Editar familia seleccionada con el botón Eliminar familia señalado](capturas/08-16-eliminar-familia.png){#fig-editar-familia width=100%}
+
 ### Editar o eliminar normas, apartados e ítems {#sec-contenido-gestion}
 
 Debajo del formulario de importación, la sección **Contenido de la familia seleccionada** lista todas las normas
-de la familia activa con dos acciones por norma:
+de la familia activa con dos botones por norma (@fig-contenido-familia):
 
 1. **Editar** *código*: carga el JSON vigente de la norma en el cuadro **Ficha** del formulario de importación y
    muestra «Ficha cargada en el editor; modifica y publica una versión.». Además, despliega la sección
-   **Apartados e ítems de** *código*. Para modificar textos, apartados o ítems, edite la ficha en el editor y
-   seleccione **Validar y publicar ficha** (@sec-importar).
-2. **Eliminar** *código*: pide confirmación («¿Eliminar el contenido seleccionado? Se rechazará si tiene
-   evaluaciones o invalida la ficha.») y elimina la norma completa si no tiene evaluaciones, mostrando
+   **Apartados e ítems de** *código* (@fig-ficha-en-editor). Para modificar textos, apartados o ítems, edite el
+   JSON en el editor y seleccione **Validar y publicar ficha** (@sec-importar).
+2. **Eliminar** *código*: solicita confirmación y elimina la norma completa si no tiene evaluaciones, mostrando
    «Contenido eliminado.».
-3. **Eliminar apartado** *código* y **Eliminar ítem** *código*: disponibles dentro de **Apartados e ítems de**
-   *código*. Al confirmar, retiran el apartado o el ítem publicando una nueva versión de la norma y muestran
-   «Contenido eliminado.».
+
+![Contenido de la familia seleccionada y botones de edición y eliminación](capturas/08-11-contenido-familia.png){#fig-contenido-familia width=100%}
+
+![Ficha cargada en el editor junto con la sección Apartados e ítems](capturas/08-10-editar-familia.png){#fig-ficha-en-editor width=100%}
+
+Dentro de **Apartados e ítems de** *código*, cada apartado muestra un botón **Eliminar apartado** *código* y cada
+ítem muestra su botón **Eliminar ítem** *código* (@fig-eliminar-apartado-item). Para retirar un apartado o un
+ítem:
+
+1. Seleccione **Eliminar apartado** o **Eliminar ítem** en el elemento que desea retirar.
+2. El navegador solicita confirmación con el mensaje «¿Eliminar el contenido seleccionado? Se rechazará si tiene
+   evaluaciones o invalida la ficha.» (@fig-confirmar-eliminar-contenido). Seleccione **Aceptar** para continuar
+   o **Cancelar** para no hacer cambios.
+3. Si la norma no tiene evaluaciones y conserva al menos cinco ítems, el sistema publica una nueva versión sin el
+   elemento retirado y muestra «Contenido eliminado.».
+
+![Botones para eliminar un ítem o un apartado dentro de una ficha](capturas/08-12-ficha-en-editor.png){#fig-eliminar-apartado-item width=100%}
+
+![Ventana de confirmación al eliminar un ítem de la ficha](capturas/08-14-contenido-eliminado.png){#fig-confirmar-eliminar-contenido width=100%}
+
+Si la operación incumple alguna regla de integridad, el sistema la rechaza sin modificar la norma y muestra el
+motivo en rojo en la parte superior de **Administración** (@fig-eliminar-bloqueado y @tbl-errores-contenido).
+
+![Mensaje de rechazo al intentar dejar una norma con menos de cinco ítems](capturas/08-15-eliminar-bloqueado.png){#fig-eliminar-bloqueado width=100%}
 
 | Situación | Mensaje | Qué hacer |
 | --- | --- | --- |
@@ -186,8 +211,3 @@ de la familia activa con dos acciones por norma:
 | Al retirar un apartado o ítem quedan menos de 5 ítems | «apartados: la norma tiene *n* ítems; se exigen al menos 5» | Conserve al menos cinco ítems en la lista de verificación de la norma |
 
 : Restricciones al editar o eliminar contenido {#tbl-errores-contenido}
-
-::: {.callout-warning title="Pendiente"}
-Las capturas de los formularios **Editar familia seleccionada**, **Contenido de la familia seleccionada** y
-**Apartados e ítems** se incorporarán en la captura final del manual.
-:::
