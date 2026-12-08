@@ -1,0 +1,103 @@
+# Ficha de la norma y acceso al documento oficial (M2 y M3) {#sec-ficha}
+
+Cada norma de la Biblioteca tiene una **ficha**: una página con un resumen redactado por el equipo, sus datos
+de identificación, las normas con las que se relaciona, las fuentes consultadas y un botón para llegar al
+documento oficial. La ficha se abre al seleccionar una norma en el **Índice** o en el **Mapa**
+(@sec-biblioteca) y está disponible para todos los roles.
+
+## Contenido de la ficha {#sec-ficha-contenido}
+
+La ficha tiene dos partes. La **cabecera**, con fondo azul claro, identifica la norma; sus elementos se muestran
+en la @fig-ficha-portada:
+
+1. **Volver al catálogo**: regresa al Índice o al Mapa, con la búsqueda que estaba escrita.
+2. **Código oficial** de la norma, con su año, por ejemplo `ISO/IEC 29110-1-1:2024`.
+3. **Título resumido** en español, por ejemplo «Visión general».
+4. **Título oficial** completo, en inglés, tal como lo publica ISO.
+5. **Grupo** al que pertenece y **edición** vigente, por ejemplo «Visión general · Edición 2024».
+6. **Descargar o consultar norma**: botón que abre la página oficial de la norma (@sec-ficha-acceso).
+7. **Tipo de acceso**: etiqueta que indica si la norma es gratuita, de pago o institucional
+   (@sec-tipos-acceso).
+
+![Cabecera de la ficha de la norma 29110-1-1](capturas/04-01-ficha-portada.png){#fig-ficha-portada width=100%}
+
+Debajo de la cabecera está el **cuerpo** de la ficha. La @tbl-ficha-secciones describe sus
+secciones, que se observan en la @fig-ficha-contenido:
+
+| Sección | Qué contiene |
+| --- | --- |
+| **Propósito** | Para qué sirve la norma, en una o dos frases |
+| **Introducción** | Resumen propio del equipo: de qué trata la norma y cuándo conviene consultarla |
+| **Audiencia** | A quién está dirigida, por ejemplo entidades muy pequeñas, clientes o evaluadores |
+| **Perfiles relacionados** | Perfiles de ISO/IEC 29110 a los que aplica: Entrada, Básico, Intermedio o Avanzado |
+| **Contenido principal** | Temas centrales que trata la norma |
+| **Normas vinculadas** | Otras partes de la familia relacionadas con esta (@sec-ficha-vinculos) |
+| **Fuentes** | Referencias en formato APA 7 de los documentos consultados para redactar la ficha |
+
+: Secciones del cuerpo de la ficha {#tbl-ficha-secciones}
+
+![Cuerpo de la ficha: propósito, introducción, audiencia, perfiles y contenido principal](capturas/04-02-ficha-contenido.png){#fig-ficha-contenido width=100%}
+
+::: {.callout-note}
+**Nota.** Los textos de la ficha son **resúmenes propios** del equipo, con la cita de su fuente entre paréntesis,
+por ejemplo «(ISO/IEC, 2024a)». No reemplazan a la norma: para conocer sus requisitos exactos hay que consultar
+el documento oficial.
+:::
+
+## Normas vinculadas y fuentes {#sec-ficha-vinculos}
+
+Al final de la ficha están las **Normas vinculadas** y las **Fuentes**. Sus elementos se muestran en la
+@fig-ficha-vinculos:
+
+1. **Código de la norma vinculada**: los códigos **subrayados en azul** corresponden a normas disponibles en la
+   Biblioteca; al seleccionarlos se abre directamente su ficha (@fig-norma-vinculada). Un código en negrita, sin
+   subrayar, indica una norma relacionada que todavía no está en el catálogo.
+2. **Relación**: después del punto, explica cómo se relaciona esa parte con la norma actual, por ejemplo
+   «29110-1-2 · vocabulario común de la serie».
+3. **Fuentes**: referencias bibliográficas de la ficha, con el enlace a la publicación oficial.
+
+![Normas vinculadas y fuentes de la ficha 29110-1-1](capturas/04-03-ficha-vinculadas-fuentes.png){#fig-ficha-vinculos width=100%}
+
+![Ficha de 29110-1-2, abierta desde las normas vinculadas de 29110-1-1](capturas/04-04-norma-vinculada.png){#fig-norma-vinculada width=100%}
+
+Para regresar al listado desde una ficha abierta de esta manera, seleccione **Volver al catálogo**.
+
+## Botón «Descargar o consultar norma» {#sec-ficha-acceso}
+
+El sistema no almacena ni distribuye las normas, porque son documentos protegidos por derechos de autor. En su
+lugar, el botón **Descargar o consultar norma** lleva a la página oficial de la norma, donde se puede
+descargar, si es gratuita, o adquirir.
+
+1. En la cabecera de la ficha, seleccione **Descargar o consultar norma**.
+2. La página oficial se abre en una **pestaña nueva** del navegador; la ficha sigue abierta en la pestaña del
+   sistema.
+3. En la página oficial (@fig-pagina-oficial) se muestran el código, el título y la edición de la
+   norma y las opciones de descarga o compra, con su precio; una norma gratuita aparece con precio 0.
+4. Para volver al sistema, cambie a la pestaña de ISO-Guía 29110.
+
+![Página oficial de ISO/IEC 29110-1-1, abierta desde la ficha](capturas/04-05-pagina-oficial.png){#fig-pagina-oficial width=100%}
+
+::: {.callout-note}
+**Nota.** Los enlaces oficiales de cada ficha fueron verificados por el equipo, que registró la dirección, la
+fecha de la comprobación y su resultado. Si un enlace dejara de funcionar, comuníquelo al administrador.
+:::
+
+### Tipos de acceso: gratuito, de pago e institucional {#sec-tipos-acceso}
+
+Junto al botón **Descargar o consultar norma**, una etiqueta indica cómo se obtiene el documento
+oficial (@fig-acceso-pago):
+
+| Etiqueta | Significado | Ejemplo |
+| --- | --- | --- |
+| **Gratuito** | ISO publica la norma sin costo; se puede descargar desde la página oficial | `29110-1-1`, `29110-1-2`, `29110-5-4` (@fig-ficha-portada) |
+| **De pago** | La norma se adquiere en la tienda de ISO; la página oficial muestra su precio y una muestra de lectura | `29110-4-1` (@fig-acceso-pago) |
+| **Institucional** | El documento se consulta mediante un acceso de la institución, por ejemplo la biblioteca de la universidad | — |
+
+: Tipos de acceso al documento oficial {#tbl-tipos-acceso}
+
+![Ficha de 29110-4-1 con acceso de pago](capturas/04-06-ficha-acceso-pago.png){#fig-acceso-pago width=100%}
+
+::: {.callout-important}
+**Importante.** Las normas de pago tienen licencia de uso individual. No comparta ni suba al sistema copias de
+una norma adquirida; utilice siempre el enlace oficial.
+:::

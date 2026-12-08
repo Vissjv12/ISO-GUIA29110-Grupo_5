@@ -1,0 +1,105 @@
+# Acceso al sistema {#sec-acceso}
+
+Para utilizar el sistema es necesario iniciar sesión con una cuenta creada por el administrador. Este capítulo
+explica cómo ingresar, qué hacer si aparece un mensaje de error, cómo está organizada la pantalla principal y
+cómo cerrar la sesión.
+
+## Inicio de sesión {#sec-login}
+
+Abra el navegador e ingrese la dirección del sistema; en una instalación local es `http://localhost:5173`. Se
+muestra la pantalla **Iniciar sesión**: en la parte izquierda aparece el nombre del sistema y, en la derecha, el
+formulario de acceso, cuyas partes se muestran en la @fig-login:
+
+1. **Correo electrónico**: escriba el correo de su cuenta.
+2. **Contraseña**: escriba su contraseña. Por seguridad, los caracteres se muestran como puntos.
+3. **Entrar**: envía los datos. También se puede presionar la tecla `Enter`. Mientras se comprueban los datos,
+   el botón cambia a «Entrando…».
+
+![Pantalla de inicio de sesión](capturas/02-01-inicio-sesion.png){#fig-login width=100%}
+
+Si los datos son correctos, se abre la pantalla principal en el módulo **Biblioteca**
+(@sec-pantalla-principal).
+
+::: {.callout-note}
+**Nota.** El sistema no tiene registro libre de cuentas ni opción para recuperar la contraseña. Si no tiene
+cuenta o la olvidó, solicítela al administrador, quien puede asignarle una contraseña nueva
+(@sec-administracion).
+:::
+
+## Mensajes de error al iniciar sesión {#sec-login-errores}
+
+Si el correo o la contraseña no son correctos, el formulario muestra en rojo el mensaje «Correo o contraseña
+incorrectos.» debajo de la contraseña (@fig-login-error). Vuelva a escribir los datos y seleccione **Entrar**.
+
+![Mensaje de error por correo o contraseña incorrectos](capturas/02-02-error-credenciales.png){#fig-login-error width=100%}
+
+Por seguridad, el sistema muestra el mismo mensaje en todos los casos de rechazo: no indica si el correo existe
+o si lo incorrecto fue la contraseña. La @tbl-errores-login resume las situaciones posibles.
+
+| Situación | Qué muestra el sistema | Qué hacer |
+| --- | --- | --- |
+| Correo o contraseña mal escritos | «Correo o contraseña incorrectos.» | Revise los datos, por ejemplo, que la tecla Bloq Mayús no esté activa, e intente otra vez |
+| Cuenta deshabilitada por el administrador | «Correo o contraseña incorrectos.» | Solicite al administrador que vuelva a habilitar la cuenta |
+| Un campo vacío o un correo sin el signo `@` | El navegador señala el campo y no envía el formulario | Complete el campo indicado |
+| El servidor no responde | Un mensaje de error de conexión del navegador, por ejemplo «Failed to fetch» | Compruebe la conexión o avise al administrador de que el servidor no está disponible |
+
+: Mensajes al iniciar sesión {#tbl-errores-login}
+
+## Pantalla principal y barra de módulos {#sec-pantalla-principal}
+
+Después de iniciar sesión se muestra la pantalla principal. Sus partes se muestran en la @fig-principal-admin:
+
+1. **Nombre del sistema**: «ISO-Guía 29110», a la izquierda de la barra superior (franja oscura).
+2. **Usuario y cierre de sesión**: a la derecha de la barra superior, el nombre del usuario que inició sesión
+   y el botón **Cerrar sesión** (@sec-logout).
+3. **Barra de módulos**: un botón por cada módulo al que tiene acceso el usuario. El módulo abierto se muestra
+   resaltado en azul. Para cambiar de módulo, basta con seleccionar su botón.
+4. **Área de trabajo**: el contenido del módulo abierto. Al ingresar, siempre se abre la **Biblioteca de
+   normas**.
+
+![Pantalla principal con la sesión de un administrador](capturas/02-03-pantalla-principal-admin.png){#fig-principal-admin width=100%}
+
+### Módulos disponibles según el rol {#sec-modulos-rol}
+
+La barra de módulos cambia según el rol de la cuenta (@sec-roles):
+
+| Módulo | Para qué sirve | Administrador | Evaluador | Consultor |
+| --------------- | ---------------------------- | :-----------: | :---------: | :---------: |
+| **Biblioteca** | Consultar normas, fichas y documentos oficiales | Sí | Sí | Sí |
+| **Evaluaciones** | Organizaciones, evaluaciones y listas de verificación | Sí | Sí | Solo consulta |
+| **Tablero** | Resultados, brechas, historial y reporte en PDF | Sí | Sí | Sí |
+| **Administración** | Usuarios, familias e importación de fichas | Sí | No | No |
+
+: Módulos visibles por rol {#tbl-modulos-rol}
+
+El **administrador** ve los cuatro módulos (@fig-principal-admin). El **evaluador** y el **consultor** ven
+**Biblioteca**, **Evaluaciones** y **Tablero**, sin **Administración** (@fig-barra-evaluador y
+@fig-barra-consultor). Aunque el consultor ve el módulo **Evaluaciones**, solo puede consultarlo: no puede
+registrar organizaciones, crear evaluaciones ni cambiar respuestas. En ambas figuras se observan:
+
+1. **Barra de módulos**: solo con **Biblioteca**, **Evaluaciones** y **Tablero**.
+2. **Nombre del usuario**: indica con qué cuenta se inició la sesión.
+
+![Barra de módulos con la sesión de un evaluador](capturas/02-04-barra-evaluador.png){#fig-barra-evaluador width=100%}
+
+![Barra de módulos con la sesión de un consultor](capturas/02-05-barra-consultor.png){#fig-barra-consultor width=100%}
+
+## Cierre de sesión {#sec-logout}
+
+1. Seleccione **Cerrar sesión**, en el extremo derecho de la barra superior, junto a su nombre
+   (@fig-cerrar-sesion).
+2. El sistema vuelve a la pantalla **Iniciar sesión**. La siguiente vez que alguien ingrese, el sistema se abrirá
+   de nuevo en la **Biblioteca**.
+
+![Botón Cerrar sesión en la barra superior](capturas/02-06-cerrar-sesion.png){#fig-cerrar-sesion width=100%}
+
+::: {.callout-important}
+**Importante.** La sesión también termina si se **recarga la página** o se **cierra la pestaña** del
+navegador, y vence a las **8 horas** de haber ingresado. En esos casos hay que volver a iniciar sesión. Las
+respuestas, evidencias y evaluaciones ya guardadas **no se pierden**, porque se almacenan en el servidor en el
+momento de registrarlas.
+:::
+
+::: {.callout-note}
+**Nota.** Si utiliza un equipo compartido, cierre siempre la sesión al terminar.
+:::

@@ -1,0 +1,108 @@
+# Biblioteca de normas (M1) {#sec-biblioteca}
+
+La **Biblioteca** es el módulo que se abre al iniciar sesión y está disponible para todos los roles. Reúne las
+partes de una familia de normas y ofrece dos formas de recorrerlas: el **Índice**, una lista agrupada por tipo de
+documento, y el **Mapa**, una vista gráfica de la familia. Desde cualquiera de las dos se abre la ficha de cada
+norma (@sec-ficha).
+
+## Selección de la familia de normas {#sec-familia}
+
+En la esquina superior derecha de la Biblioteca está el selector **Familia de normas** (@fig-selector-familia).
+Al ingresar, el sistema muestra la primera familia registrada, ISO/IEC 29110.
+
+1. Abra la lista desplegable **Familia de normas**.
+2. Seleccione la familia que desea consultar.
+3. El índice, el buscador y el mapa se actualizan con las normas de esa familia.
+
+![Selector de la familia de normas abierto](capturas/03-03-selector-familia.png){#fig-selector-familia width=100%}
+
+::: {.callout-note}
+**Nota.** La lista solo muestra las familias que el administrador ha registrado (@sec-administracion). Si la
+familia elegida todavía no tiene normas cargadas, el sistema muestra el mensaje «Esta familia todavía no tiene
+normas.».
+:::
+
+## Índice de normas por tipo de documento {#sec-indice}
+
+La vista **Índice** es la que se muestra por defecto (@fig-indice-superior). Presenta las normas de la familia
+agrupadas por tipo de documento. En ISO/IEC 29110, los grupos son:
+
+| Grupo | Qué contiene |
+| --- | --- |
+| **Visión general** | Introducción a la familia y vocabulario común (partes 1-1 y 1-2) |
+| **Perfiles** | Marco de perfiles y especificación de los perfiles del grupo genérico (partes 2-1 y 4-1) |
+| **Evaluación y certificación** | Guía para evaluar y esquema para certificar la conformidad (partes 3-1 y 3-2) |
+| **Guías** | Guías de implementación para distintos tipos de organización (partes 5-x) |
+
+: Grupos del índice de ISO/IEC 29110 {#tbl-grupos}
+
+Las partes de la pantalla del índice se muestran en la @fig-indice-superior:
+
+1. **Familia de normas**: selector de la familia que se consulta (@sec-familia).
+2. **Buscar norma**: campo para filtrar el catálogo (@sec-buscador).
+3. **Índice** y **Mapa**: botones para cambiar de vista. La vista activa se muestra resaltada en azul
+   (@sec-mapa).
+4. **Contador**: indica cuántas normas se muestran del total, por ejemplo «8 de 8 normas».
+5. **Grupo**: título del tipo de documento que agrupa a las normas siguientes.
+6. **Fila de una norma**: muestra el **código** de la parte (por ejemplo, `29110-1-1`), su **título resumido**
+   en español y, a la derecha, su **edición** vigente, con notas como enmiendas o reemplazos.
+
+![Vista Índice de la Biblioteca, parte superior](capturas/03-01-indice-superior.png){#fig-indice-superior width=100%}
+
+Para ver el resto de los grupos, desplácese hacia abajo en la página (@fig-indice-inferior).
+
+![Vista Índice de la Biblioteca, parte inferior](capturas/03-01-indice-inferior.png){#fig-indice-inferior width=100%}
+
+Para abrir una norma, seleccione su fila. Se muestra la ficha de esa norma, que se explica en @sec-ficha.
+
+::: {.callout-warning title="Pendiente"}
+El catálogo muestra por ahora 8 partes de la familia. Las fichas restantes se están cargando; cuando estén
+disponibles se actualizarán las figuras de este capítulo con el catálogo completo.
+:::
+
+## Búsqueda de normas {#sec-buscador}
+
+El campo **Buscar norma** filtra el catálogo mientras se escribe; no es necesario presionar ningún botón.
+
+La @fig-busqueda muestra el resultado de buscar `perfil`:
+
+1. **Buscar norma**: escriba un código o una palabra del título.
+2. **Limpiar búsqueda**: aparece junto al campo mientras hay texto escrito; al seleccionarlo se borra la búsqueda
+   y vuelven a verse todas las normas.
+3. **Contador**: indica cuántas normas coinciden, por ejemplo «2 de 8 normas».
+4. **Resultados**: solo las normas que coinciden, dentro de su grupo. Seleccione una para abrir su ficha.
+
+![Resultado de buscar «perfil»](capturas/03-04-busqueda-resultados.png){#fig-busqueda width=100%}
+
+La búsqueda:
+
+- Compara el texto con el **código** de la parte (`29110-5-4`), su **código oficial** (`ISO/IEC 29110-5-4`) y
+  sus **títulos**.
+- No distingue mayúsculas de minúsculas ni tildes: `GUIA` y `guía` dan el mismo resultado.
+- Acepta fragmentos: `5-` muestra todas las guías de la parte 5.
+- Funciona igual en la vista **Índice** y en la vista **Mapa**.
+
+Si ninguna norma coincide (@fig-sin-resultados), el contador marca «0 de 8 normas» y aparece el mensaje
+«No hay coincidencias.». Revise lo escrito o seleccione **Limpiar búsqueda**.
+
+![Búsqueda sin coincidencias](capturas/03-05-busqueda-sin-resultados.png){#fig-sin-resultados width=100%}
+
+## Mapa de la familia {#sec-mapa}
+
+El **Mapa** presenta la misma información que el índice, pero como un diagrama de la familia: el nombre de la
+familia en la parte superior y, debajo, una columna por cada grupo con sus normas. Es útil para ver de un
+vistazo cómo está organizada la familia y qué partes la componen. Sus partes se muestran en la @fig-mapa:
+
+1. **Mapa**: botón, a la derecha del buscador, que abre esta vista. Para volver a la lista, seleccione
+   **Índice**.
+2. **Nombre de la familia**: raíz del diagrama, por ejemplo «ISO/IEC 29110».
+3. **Grupo**: una columna por cada tipo de documento.
+4. **Tarjeta de una norma**: muestra el código, el título resumido y la edición. Selecciónela para abrir la ficha
+   de esa norma (@sec-ficha).
+
+![Vista Mapa de la familia ISO/IEC 29110](capturas/03-06-mapa-familia.png){#fig-mapa width=100%}
+
+::: {.callout-note}
+**Nota.** El índice, el buscador y el mapa se pueden recorrer y utilizar solo con el teclado: la tecla `Tab`
+avanza entre los elementos y `Enter` abre la norma seleccionada.
+:::
