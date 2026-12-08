@@ -8,6 +8,8 @@ administrador inicial con ADMIN_CORREO y ADMIN_PASSWORD. Ejecutar desde ``backen
 from __future__ import annotations
 
 import logging
+import os
+from pathlib import Path
 from contextlib import asynccontextmanager
 from typing import Optional
 
@@ -15,6 +17,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import func, select
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
@@ -113,6 +116,9 @@ def crear_app(config: Optional[Configuracion] = None) -> FastAPI:
         """Comprobación rápida de que el servidor está arriba y cuánto contenido cargó."""
         return {"estado": "ok", "carga": app.state.informe_carga}
 
+    frontend = os.getenv("FRONTEND_DIST")
+    if frontend:
+        app.mount("/", StaticFiles(directory=Path(frontend), html=True), name="frontend")
     return app
 
 

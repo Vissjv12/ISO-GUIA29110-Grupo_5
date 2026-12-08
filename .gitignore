@@ -15,3 +15,6 @@ docs/EJEMPLO/
 # Datos locales del backend: base SQLite y evidencias adjuntas (privadas, fuera de Git)
 backend/datos/
 .pytest_cache/
+
+# Variables locales de despliegue (no versionar secretos)
+.env.despliegue

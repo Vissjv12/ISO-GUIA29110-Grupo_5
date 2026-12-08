@@ -132,3 +132,16 @@ Convención: `CP-<módulo>-NN`. Cada caso referencia su requisito.
 | CP-SEG-05 | RF-15, RNF-03 | Administrador actual | Retirar rol propio, deshabilitarse y operar sobre id inexistente | 409 protege acceso propio; 404 para inexistente | Ricardo |
 
 Automatización: `backend/tests/test_admin_usuarios.py` (6 pruebas con parametrización).
+
+
+## M7 contenido · Ricardo, 2026-12-07
+
+| ID | Requisito | Precondición | Procedimiento | Resultado esperado | Dueño |
+| --- | --- | --- | --- | --- | --- |
+| CP-ADM-01 | RF-15 | Admin, familia y ficha temporal | Renombrar familia y eliminarla sin evaluaciones | Ficha vigente con nombre nuevo; familia eliminada | Ricardo |
+| CP-ADM-02 | RF-14, RF-15 | Norma evaluada | Intentar borrar norma/familia y luego renombrar | 409 al borrar; renombrar conserva versión evaluada | Ricardo |
+| CP-ADM-03 | RF-15 | Norma no evaluada | Retirar un ítem; consultar apartado inexistente; borrar norma | Nueva versión válida; 404; eliminación sin historial | Ricardo |
+| CP-ADM-04 | RNF-03 | Consultor y sin sesión | Intentar borrar familia, norma y apartado | 403 o 401, sin cambios | Ricardo |
+
+Pruebas en backend/tests/test_admin_contenido.py. La revisión de la pantalla y de los casos completos
+sigue siendo necesaria para cerrar RF-15; los casos anteriores no acreditan despliegue ni E06.
