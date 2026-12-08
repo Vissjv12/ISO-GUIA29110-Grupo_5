@@ -36,6 +36,8 @@ export function Ficha({ norma, familiaId = null, normaId = null, sesion = null, 
   const habilitadoEvaluar = !esDemostracion && Boolean(sesion?.access_token) && puedeEscribir(sesion?.usuario?.rol) && Boolean(normaId) && Boolean(alAbrirEvaluacion);
   const api = useMemo(() => (habilitadoEvaluar ? crearCliente(solicitar, sesion) : null), [habilitadoEvaluar, sesion]);
   const [destino, cambiarDestino] = useState({ estado: "inactivo", organizacionId: null, evaluacionId: null, aviso: "", error: "" });
+  const [intento, cambiarIntento] = useState(0);
+  const consultando = destino.estado === "inactivo" || destino.estado === "cargando";
 
   useEffect(() => {
     if (!api || !normaId) return;
@@ -78,10 +80,15 @@ export function Ficha({ norma, familiaId = null, normaId = null, sesion = null, 
     })();
 
     return () => { activa = false; };
-  }, [api, normaId, foco?.organizacionId]);
+  }, [api, normaId, foco?.organizacionId, intento]);
 
   function abrirLista() {
-    if (!alAbrirEvaluacion || destino.estado === "cargando") return;
+    if (destino.estado === "error") {
+      cambiarDestino({ estado: "cargando", organizacionId: null, evaluacionId: null, aviso: "", error: "" });
+      cambiarIntento((anterior) => anterior + 1);
+      return;
+    }
+    if (!alAbrirEvaluacion || destino.estado !== "listo") return;
     alAbrirEvaluacion({
       organizacionId: destino.organizacionId,
       evaluacionId: destino.evaluacionId,
@@ -106,8 +113,9 @@ export function Ficha({ norma, familiaId = null, normaId = null, sesion = null, 
           )}
           <span className="acceso">{accesos[norma.tipo_acceso]}</span>
           {habilitadoEvaluar && (
-            <button type="button" onClick={abrirLista} disabled={destino.estado === "cargando"}>
-              {destino.estado === "cargando" ? "Comprobando evaluaciones…" : "Abrir lista de verificación"}
+            <button type="button" onClick={abrirLista} disabled={consultando}>
+              {consultando ? "Comprobando evaluaciones…"
+                : destino.estado === "error" ? "Reintentar consulta" : "Abrir lista de verificación"}
             </button>
           )}
         </div>
