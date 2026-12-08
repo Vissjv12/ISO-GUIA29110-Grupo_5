@@ -123,11 +123,28 @@ brechas: ningún ítem está en «Parcial» ni en «No cumple».».
 lista de verificación (@sec-detalle-item). Use **Abrir lista de verificación** para ir directamente.
 :::
 
-### Filtro de brechas por proceso y responsable (pendiente) {#sec-filtro-brechas}
+### Filtro de brechas por proceso y responsable {#sec-filtro-brechas}
 
-::: {.callout-warning title="Pendiente"}
-El filtro de la lista de brechas por proceso y por responsable está en desarrollo. Esta sección se completará,
-con sus capturas, cuando la funcionalidad esté disponible en el sistema.
+Cuando la norma tiene más de una brecha, la sección **Brechas** muestra dos filtros sobre la lista
+(@fig-filtro-brechas):
+
+- **Proceso (apartado)**: ofrece los apartados que tienen al menos una brecha, en el orden de la norma y con la
+  cantidad entre paréntesis, por ejemplo «E4 · Sprint (2)».
+- **Responsable**: ofrece las personas que figuran como responsables de alguna brecha, también con su cantidad, y
+  **Sin responsable** para las brechas cuyo ítem no tiene responsable registrado.
+- **Quitar filtros**: vuelve a mostrar todas las brechas. Está desactivado mientras no haya un filtro elegido.
+
+Los dos filtros se combinan: con un proceso y un responsable elegidos, la lista muestra solo las brechas que cumplen
+ambos. Mientras hay un filtro activo, el título indica cuántas brechas se ven del total, por ejemplo
+«Brechas (2 de 9)», y debajo aparece «Mostrando 2 de 9 brechas.». Si ninguna brecha cumple la combinación, se muestra
+«Ninguna brecha coincide con los filtros elegidos. Quita alguno para ver más.».
+
+![Brechas filtradas con la opción «Sin responsable»](capturas/06-06-filtro-brechas.png){#fig-filtro-brechas width=100%}
+
+::: {.callout-note}
+**Nota.** El filtro solo cambia lo que se ve en pantalla: no modifica las respuestas ni el porcentaje, y el reporte en
+PDF sigue incluyendo todas las brechas (@sec-reportes). Si pulsa **Actualizar** y una opción ya no tiene brechas, ese
+filtro vuelve a «Todos».
 :::
 
 ## Historial de evaluaciones {#sec-historial}

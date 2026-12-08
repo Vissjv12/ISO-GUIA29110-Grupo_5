@@ -1,0 +1,50 @@
+
+> iso-guia-29110-frontend@0.1.0 test
+> node --test
+
+✔ el índice incluye el identificador interno y permite abrir la ficha por familia y código (3.0193ms)
+✔ una familia existente sin normas devuelve un índice vacío (0.3103ms)
+✔ una familia inexistente devuelve 404 en el índice y el detalle (0.9703ms)
+✔ un código inexistente o de otra familia devuelve 404 (0.3397ms)
+✔ los parámetros inválidos devuelven 422 (0.5846ms)
+✔ toda petición lleva el token de la sesión (52.7587ms)
+✔ CP-EVAL-01: registrar una organización envía los tres campos del contrato (2.3578ms)
+✔ CP-EVAL-03: la evaluación se crea con la organización y la norma, nada más (0.8372ms)
+✔ CP-EVAL-04: responder usa PUT por ítem y null deja el ítem sin responder (0.6176ms)
+✔ CP-M5-09: el historial filtra por organización y norma y omite los filtros vacíos (1.2989ms)
+✔ CP-M5-15: el resumen de la organización admite la familia como filtro (0.6457ms)
+✔ CP-EVAL-08: el enlace de evidencia se envía como JSON con tipo enlace (0.5335ms)
+✔ CP-EVAL-16: el archivo se envía como formulario, sin forzar el Content-Type (1.8319ms)
+✔ CP-M5-11: el porcentaje se muestra tal como lo entrega la API, con un decimal y coma (3.6174ms)
+✔ CP-M5-03: un porcentaje nulo (No aplica) se muestra como «—», nunca como 0 (0.8955ms)
+✔ CP-M5-11: cada estado tiene texto y un símbolo propio, no solo color (0.5817ms)
+✔ CP-E2E-03: solo el administrador y el evaluador pueden escribir (0.3328ms)
+✔ las fechas sin hora no se mueven de día por la zona horaria (0.7538ms)
+✔ CP-EVAL-09: el enlace de evidencia debe ser http o https y sin espacios (0.5967ms)
+✔ CP-EVAL-16: el archivo no puede estar vacío ni pasar de 10 MiB (0.4026ms)
+✔ los conteos dan el total de ítems y los respondidos (0.3277ms)
+✔ CP-M5-04: las brechas completan enunciado, apartado y responsable y conservan el orden de la API (1.8652ms)
+✔ una brecha de un ítem desconocido no rompe la pantalla (0.5917ms)
+✔ CP-M5-17: las opciones del filtro solo ofrecen procesos y responsables con brechas, con su cantidad (4.8955ms)
+✔ CP-M5-17: filtrar por proceso deja solo las brechas de ese apartado y conserva el orden de la API (1.7219ms)
+✔ CP-M5-17: filtrar por responsable, incluida la opción «Sin responsable» (0.3609ms)
+✔ CP-M5-17: los dos filtros se combinan y «Todos» no excluye nada (0.3613ms)
+✔ CP-M5-17: una brecha de un ítem desconocido sin apartado ni responsable se filtra sin romper (0.5053ms)
+✔ el gráfico por apartado dibuja «No aplica» con la barra mínima pero lo rotula «—» (0.466ms)
+✔ un 0,0 % real también tiene barra mínima, para que su rótulo se vea, y conserva su valor real (0.3519ms)
+✔ CP-M5-06: el gráfico por norma usa el código del índice de la biblioteca (0.5655ms)
+✔ CP-M5-09: el historial se dibuja de la evaluación más antigua a la más reciente (0.4047ms)
+✔ CP-EVAL-13: marcar un ítem cambia solo ese ítem y no modifica el resumen original (0.3812ms)
+✔ si solo existe una organización se elige sola; con varias hay que elegir (0.3118ms)
+✔ CP-M6-06: descarga el PDF con el token y el nombre que define el backend (68.5469ms)
+✔ CP-M6-07: un error del backend se muestra con su detail y conserva el código (2.7181ms)
+✔ CP-M6-07: sin API, con id inválido o si la respuesta no es PDF, no descarga nada (0.8205ms)
+✔ el nombre del archivo se lee de filename* o filename y nunca incluye rutas (0.4174ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 314.38

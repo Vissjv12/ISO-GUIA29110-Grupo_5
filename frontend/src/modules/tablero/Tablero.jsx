@@ -7,9 +7,11 @@ import {
   datosHistorial,
   datosPorApartado,
   datosPorNorma,
+  filtrarBrechas,
   formatearFecha,
   formatearPorcentaje,
   nombreNorma,
+  opcionesDeFiltroBrechas,
   organizacionActiva,
 } from "../checklist/formato.mjs";
 import { cargarIndiceNormas } from "../checklist/indice.mjs";
@@ -170,7 +172,6 @@ function PanelEvaluacion({ api, sesion, organizacionId, evaluacionId, alElegir, 
   if (error) return <p className="error" role="alert">{error}</p>;
   if (!resumen) return <p role="status">Cargando el detalle de la norma…</p>;
 
-  const brechas = brechasConDetalle(resumen);
   return (
     <section className="tarjeta" aria-labelledby="titulo-detalle">
       <div className="detalle-cabecera">
@@ -203,35 +204,73 @@ function PanelEvaluacion({ api, sesion, organizacionId, evaluacionId, alElegir, 
         encabezadoCategoria="Apartado"
       />
 
-      <section aria-labelledby="titulo-brechas">
-        <h3 id="titulo-brechas">Brechas ({brechas.length})</h3>
-        <p className="ayuda">Ítems en «Parcial» o «No cumple», primero los no conformes. Los ítems sin responder no son brechas, pero en el porcentaje cuentan como no cumplidos.</p>
-        {resumen.conteos.sin_responder > 0 && (
-          <p className="nota" role="note">Quedan {resumen.conteos.sin_responder} ítems sin responder.</p>
-        )}
-        {brechas.length === 0 ? (
-          <p className="vacio">No hay brechas: ningún ítem está en «Parcial» ni en «No cumple».</p>
-        ) : (
-          <ol className="brechas">
-            {brechas.map((brecha) => (
-              <li key={brecha.item}>
-                <div className="brecha-cabecera">
-                  <span className="codigo">{brecha.item}</span>
-                  <span className={`etiqueta-valor valor-${brecha.valor.toLowerCase()}`}>{brecha.valor === "NC" ? "No cumple" : "Parcial"}</span>
-                </div>
-                <p>{brecha.enunciado}</p>
-                <p className="brecha-detalle">
-                  {brecha.apartado && <span>{brecha.apartado}</span>}
-                  {brecha.responsable && <span>Responsable: {brecha.responsable}</span>}
-                </p>
-                <p className="brecha-accion"><strong>Acción de mejora:</strong> {brecha.accion_mejora || "Sin acción registrada."}</p>
-              </li>
-            ))}
-          </ol>
-        )}
-      </section>
+      <SeccionBrechas resumen={resumen} />
 
       <Historial api={api} organizacionId={organizacionId} normaId={resumen.norma.id} actual={evaluacionId} alElegir={alElegir} />
+    </section>
+  );
+}
+
+/** Lista de brechas (RF-12) con filtro por proceso (apartado) y por responsable (SC-01). El filtro solo cambia lo que se ve. */
+function SeccionBrechas({ resumen }) {
+  const brechas = useMemo(() => brechasConDetalle(resumen), [resumen]);
+  const opciones = useMemo(() => opcionesDeFiltroBrechas(brechas), [brechas]);
+  const [apartado, cambiarApartado] = useState("");
+  const [responsable, cambiarResponsable] = useState("");
+  // Después de «Actualizar» una opción puede dejar de tener brechas: ese filtro vuelve a «Todos».
+  const apartadoActivo = opciones.apartados.some(({ valor }) => valor === apartado) ? apartado : "";
+  const responsableActivo = opciones.responsables.some(({ valor }) => valor === responsable) ? responsable : "";
+  const filtrando = Boolean(apartadoActivo || responsableActivo);
+  const visibles = filtrarBrechas(brechas, { apartado: apartadoActivo, responsable: responsableActivo });
+  const quitarFiltros = () => { cambiarApartado(""); cambiarResponsable(""); };
+
+  return (
+    <section aria-labelledby="titulo-brechas">
+      <h3 id="titulo-brechas">Brechas ({filtrando ? `${visibles.length} de ${brechas.length}` : brechas.length})</h3>
+      <p className="ayuda">Ítems en «Parcial» o «No cumple», primero los no conformes. Los ítems sin responder no son brechas, pero en el porcentaje cuentan como no cumplidos.</p>
+      {resumen.conteos.sin_responder > 0 && (
+        <p className="nota" role="note">Quedan {resumen.conteos.sin_responder} ítems sin responder.</p>
+      )}
+      {brechas.length > 1 && (
+        <div className="controles" role="group" aria-label="Filtrar las brechas">
+          <label>Proceso (apartado)
+            <select value={apartadoActivo} onChange={(evento) => cambiarApartado(evento.target.value)}>
+              <option value="">Todos los procesos</option>
+              {opciones.apartados.map(({ valor, texto, cantidad }) => <option key={valor} value={valor}>{texto} ({cantidad})</option>)}
+            </select>
+          </label>
+          <label>Responsable
+            <select value={responsableActivo} onChange={(evento) => cambiarResponsable(evento.target.value)}>
+              <option value="">Todos los responsables</option>
+              {opciones.responsables.map(({ valor, texto, cantidad }) => <option key={valor} value={valor}>{texto} ({cantidad})</option>)}
+            </select>
+          </label>
+          <button type="button" onClick={quitarFiltros} disabled={!filtrando}>Quitar filtros</button>
+        </div>
+      )}
+      {filtrando && <p className="ayuda" role="status">Mostrando {visibles.length} de {brechas.length} brechas.</p>}
+      {brechas.length === 0 ? (
+        <p className="vacio">No hay brechas: ningún ítem está en «Parcial» ni en «No cumple».</p>
+      ) : visibles.length === 0 ? (
+        <p className="vacio">Ninguna brecha coincide con los filtros elegidos. Quita alguno para ver más.</p>
+      ) : (
+        <ol className="brechas">
+          {visibles.map((brecha) => (
+            <li key={brecha.item}>
+              <div className="brecha-cabecera">
+                <span className="codigo">{brecha.item}</span>
+                <span className={`etiqueta-valor valor-${brecha.valor.toLowerCase()}`}>{brecha.valor === "NC" ? "No cumple" : "Parcial"}</span>
+              </div>
+              <p>{brecha.enunciado}</p>
+              <p className="brecha-detalle">
+                {brecha.apartado && <span>{brecha.apartado}</span>}
+                {brecha.responsable && <span>Responsable: {brecha.responsable}</span>}
+              </p>
+              <p className="brecha-accion"><strong>Acción de mejora:</strong> {brecha.accion_mejora || "Sin acción registrada."}</p>
+            </li>
+          ))}
+        </ol>
+      )}
     </section>
   );
 }
