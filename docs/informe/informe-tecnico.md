@@ -201,7 +201,9 @@ El flujo de una petición es: la interfaz llama a la API → la ruta valida la e
 la regla de negocio → el repositorio consulta la base de datos. La interfaz nunca consulta la base de datos ni
 calcula el cumplimiento; el cálculo vive solo en el servicio `cumplimiento.py`, independiente de FastAPI.
 
-[PENDIENTE: Figura 1, diagrama de componentes exportado desde el diagrama Mermaid de E07a §3].
+![Figura 1. Arquitectura por capas](figuras/figura-1-arquitectura.png)
+
+Nota. Elaboración propia a partir de E07a; fuente editable SVG en figuras/.
 
 ### 4.2 Componentes por módulo
 
@@ -274,7 +276,7 @@ La guía exige que se puedan agregar otras familias, como ISO 9001 o ISO/IEC 250
 El backend se configura con variables de entorno (`DATABASE_URL`, `JWT_SECRET`, `TOKEN_EXPIRE_MINUTES`,
 `EVIDENCE_DIR`, `CORS_ORIGINS`, `ADMIN_CORREO` y `ADMIN_PASSWORD`), documentadas en `backend/README.md`. Al
 iniciar, crea las tablas, carga las fichas de `contenido/normas/` y crea el administrador inicial si no hay
-usuarios. [PENDIENTE: alojamiento, URL pública y usuario de prueba para el docente (entregable 2 de la Tabla 9)].
+usuarios. Preparé un contenedor de mismo origen con volumen persistente (docs/entrega/despliegue.md). Alojamiento, URL y usuario docente siguen pendientes; el paquete no acredita despliegue ejecutado.
 
 ## 5. Modelo de datos
 
@@ -284,7 +286,9 @@ usuarios. [PENDIENTE: alojamiento, URL pública y usuario de prueba para el doce
 
 ### 5.1 Diagrama entidad-relación
 
-[PENDIENTE: Figura 2, diagrama ER exportado desde el diagrama Mermaid de E07b].
+![Figura 2. Relaciones principales del modelo](figuras/figura-2-er.png)
+
+Nota. Elaboración propia a partir de E07b; proyección de relaciones y claves principales. Diccionario completo en §5.2.
 
 Relaciones principales:
 
@@ -535,3 +539,6 @@ https://docs.sqlalchemy.org/
 SQLite. (s. f.). *SQLite documentation*. Recuperado el 6 de diciembre de 2026, de https://www.sqlite.org/docs.html
 
 [PENDIENTE: agregar las referencias de cada norma citada en las fichas (`docs/fuentes/`) si el informe las cita].
+
+
+**Revisión de Ricardo (§§4–6), 2026-12-07:** incorporé figuras editables y confirmé el diseño contra los modelos y servicios integrados. La entrega de nuevas operaciones M7 y cuatro fichas requiere integración del PR de cierre. No atribuyo URL, pruebas de instalación externa ni catálogo completo a esta revisión.

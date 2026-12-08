@@ -1,8 +1,9 @@
 import * as mock from "./mocks/biblioteca.mjs";
 
-const base = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, "");
-export const urlApi = base;
-export const esDemostracion = !base;
+const configurada = import.meta.env.VITE_API_URL?.trim();
+const base = configurada?.replace(/\/+$/, "");
+export const urlApi = configurada === "/" ? globalThis.location?.origin : base;
+export const esDemostracion = !configurada;
 
 export async function solicitar(ruta, opciones) {
   const respuesta = await fetch(base + ruta, opciones);
@@ -47,6 +48,9 @@ export function administracion(sesion) {
     guardarUsuario: (datos, id) => enviar(`/admin/usuarios${id ? `/${id}` : ""}`, id ? "PUT" : "POST", datos),
     deshabilitarUsuario: (id) => enviar(`/admin/usuarios/${id}`, "DELETE"),
     crearFamilia: (datos) => enviar("/admin/familias", "POST", datos),
+    editarFamilia: (id, datos) => enviar(`/admin/familias/${id}`, "PUT", datos),
+    eliminarFamilia: (id) => enviar(`/admin/familias/${id}`, "DELETE"),
+    eliminarContenido: (id, codigo, apartado, item) => enviar(`/admin/familias/${id}/normas/${encodeURIComponent(codigo)}${apartado ? `/apartados/${encodeURIComponent(apartado)}` : ""}${item ? `/items/${encodeURIComponent(item)}` : ""}`, "DELETE"),
     importar: (id, texto, tipo) => enviar(`/admin/familias/${id}/normas/importar`, "POST", texto, tipo),
   };
 }
