@@ -1,35 +1,36 @@
-# Preparación del despliegue · Ricardo
+# Entrega e instalación · Ricardo
 
-Fecha: 2026-12-07. Estado: paquete preparado; URL pública pendiente de cuenta/plataforma.
+Fecha: 2026-12-08. Modalidad: instalador Docker; revisión cruzada y prueba en otro equipo pendientes.
 
-Preparé un Dockerfile con React/Vite compilado y FastAPI en un mismo origen. VITE_API_URL=/ activa
-la API del mismo servidor, sin usar mocks. FRONTEND_DIST habilita la entrega de archivos estáticos;
-las rutas API se registran antes y conservan sus permisos.
+Como líder técnico, adopto la entrega mediante instalador que permite la Tabla 9 de la guía
+(«URL o instalador»). Preparé `compose.yaml`, `iniciar.bat`, `detener.bat` y el manual técnico E18.
+La instalación usa Docker Desktop y no requiere contratar alojamiento. No se ha creado una URL pública.
+Si el docente solicita una URL, coordinaré con Jordy una plataforma con almacenamiento persistente
+antes de publicar; esa actividad no forma parte de esta comprobación local.
 
-## Ejecución prevista
+## Comportamiento de la instalación
 
-```sh
-docker build -t iso-guia .
-docker run --env-file .env.despliegue -p 8000:8000 -v iso-guia-datos:/data iso-guia
-```
+- React compilado y FastAPI se entregan en el mismo contenedor y origen; no se usan mocks.
+- `iniciar.bat` comprueba Docker, genera secretos exclusivos si falta `.env`, construye la imagen,
+  espera `/salud` y crea una cuenta de evaluador para el docente. Guarda las cuentas en `acceso-local.txt`.
+- La aplicación se publica en http://127.0.0.1:8080, accesible desde el equipo instalado.
+- El volumen `iso-guia_datos` conserva SQLite y archivos de evidencia; `.env` conserva la clave JWT.
+  Detener e iniciar no elimina los datos. Con los mismos archivos de normas, las huellas SHA-256
+  evitan que la carga semilla sobrescriba los cambios realizados desde M7.
+- Docker e Internet son necesarios en la primera construcción. Las fichas oficiales enlazadas requieren
+  conexión para abrir el catálogo de ISO. El instalador no incluye los documentos ISO protegidos.
 
-Crear .env.despliegue fuera de Git con JWT_SECRET estable (aleatorio y al menos 32 caracteres),
-ADMIN_CORREO y ADMIN_PASSWORD exclusivos del administrador. El volumen /data conserva SQLite y
-evidencias. No publicar la contraseña inicial predeterminada. Crear cuenta consultor/evaluador para
-el docente desde Administración, según el alcance de su prueba, y comunicarla por el canal acordado.
+El costo previsto de esta modalidad es $0 con Docker Desktop ya disponible; no hay contratación de servicios.
+Las instrucciones completas y el respaldo están en [E18](../manuales/manual-tecnico.md).
+La cuenta del docente se comparte por el canal de entrega; no se publica ninguna contraseña en Git.
 
-La plataforma debe ejecutar contenedores y ofrecer almacenamiento persistente para /data y HTTPS.
-No elegir un servicio con disco efímero como si garantizara RNF-02. PORT lo puede definir el proveedor.
-No se ha contratado alojamiento ni creado cuenta remota. Falta confirmar la cuenta disponible con el equipo.
+## Evidencia y pendientes
 
-## Verificación para E16/RNF-06
+El 2026-12-07 comprobé la imagen Docker local: interfaz, login, catálogo de 12 fichas, evaluación,
+PDF, persistencia de una evaluación y validez del token tras reiniciar. El instalador del 2026-12-08
+se registra por separado en [resultados](../pruebas/resultados/2026-12-08-instalador-ricardo.md).
 
-Registrar URL, commit e imagen; comprobar /salud, login docente, catálogo, evaluación, PDF y acceso por rol.
-Reiniciar conservando volumen y JWT_SECRET y confirmar evaluaciones/evidencias. Instalar en otro equipo
-siguiendo el manual y registrar resultado. El Dockerfile no acredita estas comprobaciones como ejecutadas.
-
-
-**Actualización 2026-12-07:** construí la imagen con Docker Desktop y comprobé su ejecución en localhost:8088: interfaz, login, catálogo de 12 fichas, evaluación y PDF.
-Tras reiniciar el contenedor, la evaluación persistió y el mismo token siguió válido.
-El contenedor local no equivale a una URL pública ni a la prueba RNF-06 en otro equipo.
-La carga semilla usa huellas SHA-256 para conservar cambios de M7 al reiniciar con los mismos archivos.
+Para cerrar E16 y RNF-06 falta que una persona ajena a la implementación instale el paquete en otro
+equipo siguiendo solo E18 y registre: equipo/SO, commit, tiempos, `/salud`, login del docente,
+catálogo, evaluación, PDF, permisos y conservación de datos tras reiniciar. La prueba local no
+sustituye esa evidencia ni firma la aceptación E20.

@@ -18,3 +18,4 @@ backend/datos/
 
 # Variables locales de despliegue (no versionar secretos)
 .env.despliegue
+acceso-local.txt

@@ -13,14 +13,15 @@ export function Admin({ sesion }) {
   const [texto, setTexto] = useState("");
   const [tipo, setTipo] = useState("application/json");
   const [normas, setNormas] = useState([]);
+  const [revisionNormas, setRevisionNormas] = useState(0);
   const [fichaEditada, setFichaEditada] = useState(null);
   const [estado, setEstado] = useState({ ocupado: true, mensaje: "", error: "" });
 
   async function cargar() {
     const [us, fs] = await Promise.all([api.listarUsuarios(), biblioteca.listarFamilias()]);
     setUsuarios(us); setFamilias(fs);
-    if (familia && fs.some(f => String(f.id) === familia)) setNormas(await biblioteca.listarNormas(Number(familia)));
     setFamilia(anterior => fs.some(f => String(f.id) === anterior) ? anterior : String(fs[0]?.id || ""));
+    setRevisionNormas(anterior => anterior + 1);
   }
   useEffect(() => { let activo = true;
     Promise.all([api.listarUsuarios(), biblioteca.listarFamilias()]).then(([us, fs]) => {
@@ -30,11 +31,12 @@ export function Admin({ sesion }) {
   }, [api]);
 
   useEffect(() => {
-    let activo = true; setNormas([]); setFichaEditada(null);
+    let activo = true; setNormas([]);
     if (familia) biblioteca.listarNormas(Number(familia)).then(ns => { if (activo) setNormas(ns); })
       .catch(e => { if (activo) setEstado({ ocupado: false, mensaje: "", error: e.message }); });
     return () => { activo = false; };
-  }, [familia]);
+  }, [familia, revisionNormas]);
+  useEffect(() => { setFichaEditada(null); setTexto(""); }, [familia]);
 
   async function abrirFicha(codigo) {
     const ficha = await biblioteca.obtenerNorma(Number(familia), codigo);
