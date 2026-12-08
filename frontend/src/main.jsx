@@ -51,12 +51,20 @@ function App() {
   const [vista, cambiarVista] = useState("biblioteca");
   // Organización y evaluación en las que se está trabajando; se comparten entre Evaluaciones y Tablero.
   const [foco, cambiarFoco] = useState({ organizacionId: null, evaluacionId: null });
+  const [preseleccion, cambiarPreseleccion] = useState(null);
   if (!sesion) return <Login alEntrar={cambiarSesion} />;
 
   function salir() {
     cambiarSesion(null);
     cambiarVista("biblioteca");
     cambiarFoco({ organizacionId: null, evaluacionId: null });
+    cambiarPreseleccion(null);
+  }
+
+  function abrirEvaluacionDesdeFicha({ organizacionId = null, evaluacionId = null, familiaId = null, normaId = null, aviso = "" }) {
+    cambiarFoco({ organizacionId, evaluacionId });
+    cambiarPreseleccion(evaluacionId ? null : { familiaId, normaId, aviso });
+    cambiarVista("evaluaciones");
   }
 
   return (
@@ -72,11 +80,18 @@ function App() {
       </header>
       <nav className="modulos-nav" aria-label="Módulos">
         {[...MODULOS, ...(sesion.usuario.rol === "admin" ? [{ clave: "admin", nombre: "Administración" }] : [])].map(({ clave, nombre }) => (
-          <button type="button" key={clave} aria-pressed={vista === clave} onClick={() => cambiarVista(clave)}>{nombre}</button>
+          <button type="button" key={clave} aria-pressed={vista === clave} onClick={() => { if (clave !== "evaluaciones") cambiarPreseleccion(null); cambiarVista(clave); }}>{nombre}</button>
         ))}
       </nav>
       {vista === "evaluaciones" && (
-        <Evaluaciones sesion={sesion} foco={foco} alCambiarFoco={cambiarFoco} alVerTablero={() => cambiarVista("tablero")} />
+        <Evaluaciones
+          sesion={sesion}
+          foco={foco}
+          preseleccion={preseleccion}
+          alLimpiarPreseleccion={() => cambiarPreseleccion(null)}
+          alCambiarFoco={cambiarFoco}
+          alVerTablero={() => cambiarVista("tablero")}
+        />
       )}
       {vista === "tablero" && (
         <Tablero
@@ -87,7 +102,7 @@ function App() {
         />
       )}
       {vista === "admin" && sesion.usuario.rol === "admin" && <Admin sesion={sesion} />}
-      {vista === "biblioteca" && <Biblioteca />}
+      {vista === "biblioteca" && <Biblioteca sesion={sesion} foco={foco} alAbrirEvaluacion={abrirEvaluacionDesdeFicha} />}
     </>
   );
 }
