@@ -1,0 +1,159 @@
+# Tablero de estado de aplicación (M5) {#sec-tablero}
+
+El módulo **Tablero** presenta el resultado de las evaluaciones de una organización: el porcentaje de
+cumplimiento de la organización, el de cada norma evaluada y el de cada apartado, el estado de aplicación, las brechas con
+sus acciones de mejora y el historial de evaluaciones. Está disponible para todos los roles. Las cifras las
+calcula el sistema; el tablero solo las presenta.
+
+Al tablero se llega desde la barra de módulos o con el botón **Ver tablero** de una lista de verificación
+(@sec-lista).
+
+## Resumen de la organización {#sec-resumen-organizacion}
+
+La parte superior del tablero resume la organización (@fig-tablero-resumen):
+
+1. **Organización**: lista desplegable para elegir la organización. Si el sistema tiene más de una familia de
+   normas, al lado aparece también el selector **Familia de normas**.
+2. **Cumplimiento de la organización**: porcentaje de cumplimiento de la organización.
+3. **Estado de aplicación**: estado que corresponde al porcentaje, escrito y con un símbolo, por ejemplo
+   «`◕`{=html}`\simb{◕}`{=latex} Casi conforme» (@sec-calculo).
+4. **Conteo de ítems**: barra de colores con el número de ítems Cumple, Parcial, No cumple, No aplica y Sin
+   responder de las evaluaciones que forman el resultado.
+
+Debajo del nombre de la organización se muestran su número de personas, su perfil objetivo y la familia de
+normas.
+
+![Resumen de la organización en el tablero](capturas/06-01-tablero-resumen.png){#fig-tablero-resumen width=100%}
+
+::: {.callout-note}
+**Nota.** El cumplimiento de la organización es el **promedio simple** de las normas evaluadas, tomando de cada
+norma su **evaluación más reciente**. Por ejemplo, con 29110-4-1 al 80,0 % y 29110-5-4 al 82,3 %, la
+organización queda en 81,1 %. Una norma «No aplica» no entra en el promedio y una norma sin respuestas cuenta
+como 0 %.
+:::
+
+Más abajo, la sección **Cumplimiento por norma** compara las normas evaluadas (@fig-cumplimiento-norma):
+
+1. **Gráfico «Cumplimiento por norma»**: una barra por norma con su porcentaje. Al seleccionar una barra se abre
+   el detalle de esa norma.
+2. **Ver detalle**: en la tabla de normas evaluadas, abre el detalle de la norma (@sec-detalle-norma). La norma
+   que se está mostrando aparece con el botón resaltado en azul. La tabla indica además la fecha de la
+   evaluación, su cumplimiento y su estado.
+3. **Datos del gráfico**: al seleccionar «Ver los datos del gráfico en una tabla», se despliega una tabla con los
+   mismos valores del gráfico (norma, cumplimiento y estado).
+
+![Cumplimiento por norma y tabla de normas evaluadas](capturas/06-02-cumplimiento-por-norma.png){#fig-cumplimiento-norma width=100%}
+
+Todos los gráficos del tablero tienen esta opción. La tabla presenta los mismos datos en forma de texto, lo que
+facilita leerlos con un lector de pantalla o copiarlos (@fig-tabla-datos).
+
+![Datos del gráfico «Cumplimiento por norma» en una tabla](capturas/06-03-tabla-datos.png){#fig-tabla-datos width=100%}
+
+## Cálculo del porcentaje y estados de aplicación {#sec-calculo}
+
+El porcentaje de cumplimiento de una norma se calcula sobre todos sus ítems con esta fórmula:
+
+$$
+\text{Cumplimiento (\%)} = \frac{C + 0{,}5 \times P}{T - NA} \times 100
+$$
+
+donde *C*, *P* y *NA* son los ítems marcados como Cumple, Parcial y No aplica, y *T* es el total de ítems de la
+norma. Los ítems **sin responder** forman parte de *T*, así que cuentan como no cumplidos. La misma fórmula se
+aplica a cada apartado.
+
+El estado de aplicación se asigna automáticamente, sin intervención del evaluador, según el porcentaje:
+
+| Símbolo | Estado | Condición |
+| :-: | --- | --- |
+| `○`{=html}`\simb{○}`{=latex} | **No iniciado** | Ningún ítem tiene respuesta |
+| `◔`{=html}`\simb{◔}`{=latex} | **En inicio** | Desde 0 % hasta menos de 40 % |
+| `◑`{=html}`\simb{◑}`{=latex} | **En progreso** | Desde 40 % hasta menos de 80 % |
+| `◕`{=html}`\simb{◕}`{=latex} | **Casi conforme** | Desde 80 % hasta menos de 100 % |
+| `●`{=html}`\simb{●}`{=latex} | **Conforme** | Exactamente 100 % |
+| — | **No aplica** | Todos los ítems están marcados como No aplica; no se calcula porcentaje |
+
+: Estados de aplicación {#tbl-estados}
+
+::: {.callout-important}
+**Importante.** El porcentaje se muestra **truncado** a un decimal, no redondeado. Así, un 39,96 % se muestra
+como 39,9 % y conserva el estado «En inicio»: el valor mostrado nunca sugiere un estado que la evaluación no
+alcanzó. Cuando la norma es «No aplica», en lugar del porcentaje se muestra «—».
+:::
+
+## Detalle de la norma y cumplimiento por apartado {#sec-detalle-norma}
+
+Debajo del resumen se muestra el detalle de una norma evaluada. Al abrir el tablero aparece la primera norma de
+la lista; para ver otra, use **Ver detalle** o seleccione su barra en el gráfico. Sus partes se señalan en la
+@fig-detalle-norma:
+
+1. **Norma**: código y título de la norma, fecha de la evaluación y nombre del evaluador.
+2. **Actualizar**: vuelve a cargar los datos, por ejemplo después de cambiar respuestas en la lista de
+   verificación desde otra pestaña.
+3. **Abrir lista de verificación**: abre esta evaluación en el módulo **Evaluaciones** para corregir o completar
+   respuestas (@sec-lista).
+4. **Descargar reporte PDF**: genera el reporte de esta evaluación (@sec-reportes).
+5. **Cumplimiento por apartado**: gráfico con una barra por apartado de la norma, por ejemplo «GP» (Gestión del
+   proyecto) e «IS» (Implementación de software), con su porcentaje.
+
+Entre los botones y el gráfico se muestran el **cumplimiento de la norma**, su estado y el conteo de ítems por
+respuesta, igual que en la lista de verificación.
+
+![Detalle de la norma 29110-4-1](capturas/06-04-detalle-norma.png){#fig-detalle-norma width=100%}
+
+## Brechas y acciones de mejora {#sec-brechas}
+
+Una **brecha** es un ítem respondido como **Parcial** o **No cumple**: una práctica que la organización todavía
+no aplica por completo. La sección **Brechas** las lista para planificar las mejoras (@fig-brechas):
+
+- El recuadro **(1)** señala el título, que indica entre paréntesis cuántas brechas hay, por ejemplo
+  «Brechas (2)», y la primera brecha de la lista. Cada brecha muestra el **código** del ítem, una etiqueta con su
+  respuesta («Parcial» o «No cumple»), el **enunciado**, el **apartado** al que pertenece y, si se registró, el
+  **responsable**.
+- El recuadro **(3)** señala la **acción de mejora** registrada en el detalle del ítem (@sec-detalle-item).
+  Cuando no se registró ninguna, se muestra «Sin acción registrada.».
+
+![Lista de brechas de la norma 29110-4-1](capturas/06-05-brechas.png){#fig-brechas width=100%}
+
+La lista muestra primero los ítems **No cumple** y después los **Parcial**. Los ítems sin responder no son
+brechas; si quedan, aparece el aviso «Quedan *n* ítems sin responder.». Si no hay brechas, se muestra «No hay
+brechas: ningún ítem está en «Parcial» ni en «No cumple».».
+
+::: {.callout-note}
+**Nota.** Para que una brecha tenga su acción de mejora, regístrela en **Detalle y evidencias** del ítem, en la
+lista de verificación (@sec-detalle-item). Use **Abrir lista de verificación** para ir directamente.
+:::
+
+### Filtro de brechas por proceso y responsable (pendiente) {#sec-filtro-brechas}
+
+::: {.callout-warning title="Pendiente"}
+El filtro de la lista de brechas por proceso y por responsable está en desarrollo. Esta sección se completará,
+con sus capturas, cuando la funcionalidad esté disponible en el sistema.
+:::
+
+## Historial de evaluaciones {#sec-historial}
+
+Cada vez que se crea una evaluación nueva de la misma organización y norma, las anteriores se conservan. La
+sección **Historial de esta norma**, al final del detalle, permite compararlas (@fig-historial):
+
+1. **Cumplimiento en el tiempo**: gráfico con una barra por evaluación, de la más antigua a la más reciente.
+   Cada barra se rotula con la fecha y el número de la evaluación, por ejemplo «(n.º 1)». Al seleccionar una
+   barra se abre esa evaluación.
+2. **Datos del gráfico**: la misma información en una tabla, con la evaluación, su cumplimiento y su estado.
+3. **Mostrando**: indica la evaluación que se está viendo en el detalle.
+4. **Ver este resultado**: abre otra evaluación de la norma. El detalle, las brechas y el botón del reporte pasan
+   a corresponder a esa evaluación.
+
+La tabla del historial lista las evaluaciones de la más reciente a la más antigua.
+
+![Historial de la norma 29110-5-4 con dos evaluaciones](capturas/06-06-historial.png){#fig-historial width=100%}
+
+Si la norma tiene una sola evaluación, el historial muestra el mensaje «Es la única evaluación de esta norma.
+Cuando haya otra, aquí se verá la comparación.» y un gráfico con una sola barra (@fig-historial-unica).
+
+![Historial de una norma con una sola evaluación](capturas/06-07-historial-unica.png){#fig-historial-unica width=100%}
+
+::: {.callout-important}
+**Importante.** El resumen de la organización siempre toma la **evaluación más reciente** de cada norma. Si se
+crea una evaluación nueva y todavía no se responde, esa norma pasa a contar como 0 % en el resumen hasta que se
+completen sus respuestas. Las evaluaciones anteriores no se pierden y siguen visibles en el historial.
+:::

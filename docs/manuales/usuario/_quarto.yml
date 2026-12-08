@@ -1,0 +1,86 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Manual de usuario del sistema ISO-Guía 29110"
+  subtitle: "Biblioteca digital, listas de verificación y tablero de estado de aplicación de la familia ISO/IEC 29110"
+  author:
+    - name: "Jordy Viscaino"
+    - name: "Andrés Cedeño"
+    - name: "Ricardo Lainez"
+    - name: "Julio Blacio"
+  date: today
+  date-format: "D [de] MMMM [de] YYYY"
+  repo-url: https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5
+
+  chapters:
+    - index.qmd
+    - 02-acceso.qmd
+    - 03-biblioteca.qmd
+    - 04-ficha.qmd
+    - 05-evaluaciones.qmd
+    - 06-tablero.qmd
+    - 07-reportes.qmd
+    - 08-administracion.qmd
+    - 09-problemas-glosario.qmd
+    - referencias.qmd
+
+lang: es
+
+crossref:
+  fig-title: Figura
+  tbl-title: Tabla
+  fig-prefix: Figura
+  tbl-prefix: Tabla
+
+format:
+  html:
+    theme:
+      light: [cosmo, custom.scss]
+    page-layout: article
+    toc: true
+    toc-depth: 3
+    toc-location: right
+    toc-title: "En esta página"
+    number-sections: true
+    code-fold: false
+    fig-cap-location: bottom
+    include-after-body:
+      text: |
+        <div style="position: fixed; bottom: 60px; right: 270px; z-index: 50;">
+          <img src="imagenes/espe-logo.png" alt="Universidad de las Fuerzas Armadas ESPE" style="height: 50px; opacity: 0.8; max-width: 100%;">
+        </div>
+  pdf:
+    documentclass: book
+    classoption:
+      - letterpaper
+      - 12pt
+      - oneside
+    toc: true
+    toc-depth: 3
+    toc-title: "TABLA DE CONTENIDOS"
+    number-sections: true
+    title-page: false
+    colorlinks: true
+    linkcolor: black
+    urlcolor: espeblue
+    citecolor: espeblue
+    fig-pos: 'H'
+    fig-cap-location: bottom
+    pdf-engine: xelatex
+    geometry:
+      - top=3.2cm
+      - bottom=2.54cm
+      - left=2.54cm
+      - right=2.54cm
+      - headheight=50pt
+      - headsep=25pt
+      - includehead
+      - includefoot
+    include-in-header:
+      - preamble.tex
+    include-before-body:
+      - before-body.tex
+    template-partials:
+      - title.tex
