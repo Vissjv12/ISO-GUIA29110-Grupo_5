@@ -5,6 +5,11 @@
 **/__pycache__
 **/.pytest_cache
 **/.env
+**/.env.*
+acceso-local.txt
+instalador
+iniciar.bat
+detener.bat
 **/*.db
 backend/datos
 docs
