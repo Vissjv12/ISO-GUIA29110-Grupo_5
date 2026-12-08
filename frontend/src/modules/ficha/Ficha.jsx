@@ -1,4 +1,7 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { esDemostracion, solicitar } from "../../api.mjs";
+import { crearCliente } from "../checklist/cliente.mjs";
+import { puedeEscribir } from "../checklist/formato.mjs";
 
 const accesos = { gratuito: "Gratuito", pago: "De pago", institucional: "Institucional" };
 
@@ -26,10 +29,67 @@ function Lista({ titulo, valores }) {
   );
 }
 
-export function Ficha({ norma, codigosDisponibles, alAbrir }) {
+export function Ficha({ norma, familiaId = null, normaId = null, sesion = null, foco = null, codigosDisponibles, alAbrir, alAbrirEvaluacion = null }) {
   const titulo = useRef(null);
   useEffect(() => { titulo.current?.focus(); }, []);
   const enlace = analizarEnlace(norma.enlace_oficial);
+  const habilitadoEvaluar = !esDemostracion && Boolean(sesion?.access_token) && puedeEscribir(sesion?.usuario?.rol) && Boolean(normaId) && Boolean(alAbrirEvaluacion);
+  const api = useMemo(() => (habilitadoEvaluar ? crearCliente(solicitar, sesion) : null), [habilitadoEvaluar, sesion]);
+  const [destino, cambiarDestino] = useState({ estado: "inactivo", organizacionId: null, evaluacionId: null, aviso: "", error: "" });
+
+  useEffect(() => {
+    if (!api || !normaId) return;
+    let activa = true;
+    cambiarDestino({ estado: "cargando", organizacionId: null, evaluacionId: null, aviso: "", error: "" });
+
+    (async () => {
+      try {
+        const organizaciones = await api.listarOrganizaciones();
+        if (!activa) return;
+        const orgFoco = foco?.organizacionId && organizaciones.some((o) => o.id === foco.organizacionId) ? foco.organizacionId : null;
+        const orgObjetivo = orgFoco ?? (organizaciones.length === 1 ? organizaciones[0].id : null);
+
+        if (!orgObjetivo) {
+          cambiarDestino({
+            estado: "listo",
+            organizacionId: null,
+            evaluacionId: null,
+            aviso: organizaciones.length === 0
+              ? "Todavía no hay organizaciones registradas. Crea una organización y una evaluación para esta norma."
+              : "Hay varias organizaciones posibles. Elige una para abrir o crear la evaluación de esta norma.",
+            error: "",
+          });
+          return;
+        }
+
+        const evaluaciones = await api.listarEvaluaciones({ organizacionId: orgObjetivo, normaId });
+        if (!activa) return;
+        const masReciente = evaluaciones[0] ?? null;
+        cambiarDestino({
+          estado: "listo",
+          organizacionId: orgObjetivo,
+          evaluacionId: masReciente?.id ?? null,
+          aviso: masReciente ? "" : "No hay evaluación abierta para esta norma. Créala para comenzar.",
+          error: "",
+        });
+      } catch (error) {
+        if (activa) cambiarDestino({ estado: "error", organizacionId: null, evaluacionId: null, aviso: "", error: error.message });
+      }
+    })();
+
+    return () => { activa = false; };
+  }, [api, normaId, foco?.organizacionId]);
+
+  function abrirLista() {
+    if (!alAbrirEvaluacion || destino.estado === "cargando") return;
+    alAbrirEvaluacion({
+      organizacionId: destino.organizacionId,
+      evaluacionId: destino.evaluacionId,
+      familiaId,
+      normaId,
+      aviso: destino.aviso,
+    });
+  }
 
   return (
     <article className="ficha">
@@ -45,7 +105,13 @@ export function Ficha({ norma, codigosDisponibles, alAbrir }) {
             <span className="aviso-enlace" role="status">Enlace oficial no disponible o no válido.</span>
           )}
           <span className="acceso">{accesos[norma.tipo_acceso]}</span>
+          {habilitadoEvaluar && (
+            <button type="button" onClick={abrirLista} disabled={destino.estado === "cargando"}>
+              {destino.estado === "cargando" ? "Comprobando evaluaciones…" : "Abrir lista de verificación"}
+            </button>
+          )}
         </div>
+        {destino.error && <p className="error" role="alert">{destino.error}</p>}
       </div>
       <div className="ficha-contenido">
         <section><h3>Propósito</h3><p>{norma.proposito}</p></section>
