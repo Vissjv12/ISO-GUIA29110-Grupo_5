@@ -18,6 +18,7 @@
 | 0.1 | AAAA-MM-DD | | Creación |
 | 0.2 | 2026-12-06 | Jordy | Filas del backend base (RF-01, RF-02, RF-04, RF-13, RF-15, RF-16, RNF-03) |
 | 0.3 | 2026-12-06 | Andrés | Filas de M4 y M5 (RF-05 a RF-12 y RF-14) con la API y las pantallas implementadas; casos aprobados en Pytest y comprobados a mano |
+| 0.4 | 2026-12-07 | Andrés | RNF-05 y RNF-06 con su caso (CP-RNF-05 y CP-RNF-06), sin ejecutar |
 
 ---
 
@@ -40,10 +41,12 @@
 | RF-14 | M5 | Andrés | E07a §2–3; E07b §1–2 | `backend/app/api/evaluaciones.py`, `backend/app/services/evaluaciones.py`, `frontend/src/modules/tablero/` | CP-M5-09, CP-M5-10, CP-E2E-01 | Historial por API aprobado en Pytest: CP-M5-09 y 10. Gráfico y tabla del historial comprobados a mano (CP-M5-09). Falta CP-E2E-01 completo | `backend/tests/test_evaluaciones.py`, [prueba manual](resultados/2026-12-06-m4-m5-pantallas.md), [Pytest](resultados/2026-12-06-m4-m5-pytest.txt) |
 | RF-15 | M7 | Ricardo | E07a §2–3; E07b §1–2 | `backend/app/api/admin.py`, `backend/app/services/importacion.py` | CP-SEG-01, CP-FAM-01, CP-BASE-11 a CP-BASE-15 | Backend de contenido probado; revisión de pantalla pendiente; no acredita cierre completo | `backend/tests/test_api_base.py`; backend/tests/test_admin_usuarios.py; backend/tests/test_admin_contenido.py |
 | RF-16 | M1/M7 | Ricardo | E07a §2–3; E07b §1–2 | `backend/app/api/biblioteca.py`, `frontend/src/modules/biblioteca/Biblioteca.jsx` | CP-BASE-02, CP-BASE-05, CP-BASE-12, CP-BASE-19 | Parcial: API por familia aprobada en Pytest (2026-12-06); falta el selector conectado a la API | `backend/tests/test_api_base.py` |
+| RF-15 | M7 | Ricardo | E07a §2–3; E07b §1–2 | `backend/app/api/admin.py`, `backend/app/services/importacion.py` | CP-SEG-01, CP-FAM-01, CP-BASE-11 a CP-BASE-15 | Parcial: familia/importación y usuarios verificados; CP-SEG-02 a 05 en backend/tests/test_admin_usuarios.py; pantalla frontend/src/modules/admin/Admin.jsx. Falta edición/eliminación de familias y borrado de contenido | `backend/tests/test_api_base.py` |
+| RF-16 | M1/M7 | Ricardo | E07a §2–3; E07b §1–2 | `backend/app/api/biblioteca.py`, `frontend/src/modules/biblioteca/Biblioteca.jsx` | CP-FAM-01, CP-BASE-02, CP-BASE-05, CP-BASE-12, CP-BASE-19 | Flujo de Biblioteca comprobado en Chrome con API real y SQLite temporal (2026-12-07): cambio de familia, limpieza de ficha y filtros, familia vacía y ficha importada visible sin reiniciar. El recorrido de CP-FAM-01 hasta Tablero queda pendiente | [Captura con datos sintéticos](../evidencias/2026-12-07-selector-familia.png) |
 | RNF-01 | —; M2/M4 | Julio | E07a §4–7; E07b §2 |  | CP-M4-01 | Pendiente de integración |  |
 | RNF-02 | — | Ricardo | E07a §4–7; E07b §2 |  | CP-EVAL-12 | Caso escrito; pendiente de implementación |  |
 | RNF-03 | — | Ricardo | E07a §4–7; E07b §2 | `backend/app/auth/seguridad.py`, `backend/app/api/auth.py` | CP-BASE-08 a CP-BASE-11 | Aprobados en Pytest (2026-12-06): contraseña con bcrypt, JWT y permisos por rol | `backend/tests/test_api_base.py` |
 | RNF-04 | — | Andrés | E07a §4–7; E07b §2 |  | CP-RNF-04 | Caso escrito; sin ejecutar |  |
-| RNF-05 | — | Todos | E07a §4–7; E07b §2 |  |  |  |  |
-| RNF-06 | — | Ricardo / Jordy | E07a §4–7; E07b §2 |  |  |  |  |
+| RNF-05 | — | Todos | E07a §4–7; E07b §2 |  | CP-RNF-05 | Caso escrito el 2026-12-07; sin ejecutar |  |
+| RNF-06 | — | Ricardo / Jordy | E07a §4–7; E07b §2 |  | CP-RNF-06 | Caso escrito el 2026-12-07; sin ejecutar (depende del manual técnico) |  |
 | RNF-07 | —; M1–M3 | Julio | E07a §4–7; E07b §2 | `frontend/src/styles.css` | CP-M1-03 | Parcial: activación por teclado, foco en ficha y ancho móvil comprobados | [Captura](../evidencias/m1-mapa-demo.png) |
