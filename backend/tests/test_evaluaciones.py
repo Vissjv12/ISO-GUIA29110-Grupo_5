@@ -605,6 +605,28 @@ def test_cp_m5_16_la_evaluacion_mas_reciente_cuenta_aunque_este_vacia(cliente, d
     assert [e["porcentaje"] for e in historial] == [0.0, 80.0]
 
 
+def test_cp_m5_13_la_evidencia_no_cambia_el_porcentaje_y_el_resumen_deja_ver_los_c_sin_ella(cliente, db, evaluador):
+    # Dos ítems en C y una sola evidencia. La fórmula de la guía (§4.5) no pide evidencia: el aviso «Cumple sin
+    # evidencia» de la pantalla se calcula con el número de evidencias de cada ítem, que el resumen ya trae.
+    _, evaluacion, _ = evaluacion_lista(cliente, db, evaluador, [2], ["C", "C"])
+    antes = resumen(cliente, evaluador, evaluacion)
+    assert antes["porcentaje"] == 100.0 and antes["estado"] == "Conforme"
+    assert [(i["valor"], i["evidencias"]) for i in antes["apartados"][0]["items"]] == [("C", 0), ("C", 0)]
+
+    primero = antes["apartados"][0]["items"][0]["respuesta_id"]
+    nueva = cliente.post(
+        f"/respuestas/{primero}/evidencias",
+        json={"tipo": "enlace", "ruta": "https://ejemplo.org/acta", "descripcion": "Acta"},
+        headers=evaluador,
+    )
+    assert nueva.status_code == 201
+
+    despues = resumen(cliente, evaluador, evaluacion)
+    assert [(i["valor"], i["evidencias"]) for i in despues["apartados"][0]["items"]] == [("C", 1), ("C", 0)]
+    for campo in ("porcentaje", "estado", "conteos"):  # la evidencia no cuenta en el cálculo
+        assert despues[campo] == antes[campo]
+
+
 def test_cp_m5_08_organizacion_sin_evaluaciones_es_cero_no_iniciado(cliente, evaluador):
     organizacion = crear_organizacion(cliente, evaluador)
     vista = cliente.get(f"/organizaciones/{organizacion}/resumen", headers=evaluador).json()

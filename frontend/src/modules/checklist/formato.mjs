@@ -143,6 +143,22 @@ export function filtrarBrechas(brechas, { apartado = "", responsable = "" } = {}
     (!apartado || brecha.apartado_codigo === apartado) && (!responsable || responsableDe(brecha) === responsable));
 }
 
+/**
+ * Ítems en «Cumple» sin ninguna evidencia adjunta (CP-M5-13). Es solo un aviso: la fórmula de la guía (§4.5) no pide
+ * evidencia, así que el porcentaje y el estado no cambian. Los datos salen del resumen, que ya trae `evidencias` por ítem.
+ */
+export function cumpleSinEvidencia(resumen) {
+  return resumen.apartados.flatMap((apartado) =>
+    apartado.items
+      .filter((item) => item.valor === "C" && !item.evidencias)
+      .map((item) => ({
+        item: item.codigo,
+        enunciado: item.enunciado,
+        apartado: `${apartado.codigo} · ${apartado.nombre}`,
+        responsable: item.responsable ?? "",
+      })));
+}
+
 // Recharts no dibuja la barra ni su rótulo cuando el valor es 0. Se usa una barra mínima para que «0,0 %» y «—» se vean
 // escritos; el rótulo y la tabla siempre muestran el valor real.
 export const BARRA_MINIMA = 0.5;
