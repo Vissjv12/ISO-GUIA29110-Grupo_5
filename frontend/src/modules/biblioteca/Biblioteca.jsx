@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useRef, useState, useCallback } from "react";
 import { biblioteca } from "../../api.mjs";
 import { Ficha } from "../ficha/Ficha.jsx";
 
@@ -49,6 +49,26 @@ function Catalogo({ familia }) {
   const [busqueda, cambiarBusqueda] = useState("");
   const [vista, cambiarVista] = useState("Índice");
   const [codigo, cambiarCodigo] = useState(null);
+  const busquedaRef = useRef(null);
+  const catalogoRef = useRef(null);
+  const retornoCodigoRef = useRef(null);
+
+  useEffect(() => {
+    if (codigo !== null || retornoCodigoRef.current === null) return;
+    const codigoObjetivo = retornoCodigoRef.current;
+    retornoCodigoRef.current = null;
+    const botonNorma = catalogoRef.current?.querySelector(`button.parte[data-codigo="${CSS.escape(codigoObjetivo)}"]`);
+    if (botonNorma) {
+      botonNorma.focus();
+    } else {
+      busquedaRef.current?.focus();
+    }
+  }, [codigo, normas, busqueda, vista]);
+
+  function abrirDesdeCatalogo(parteCodigo) {
+    retornoCodigoRef.current = parteCodigo;
+    cambiarCodigo(parteCodigo);
+  }
 
   if (codigo) return <Detalle key={codigo} familiaId={familia.id} codigo={codigo} alVolver={() => cambiarCodigo(null)} alAbrir={cambiarCodigo} codigosDisponibles={new Set((normas ?? []).map((norma) => norma.codigo))} />;
   if (error) return <p className="error" role="alert">{error}</p>;
@@ -61,12 +81,16 @@ function Catalogo({ familia }) {
   const grupos = Map.groupBy(visibles, ({ grupo }) => grupo);
 
   return (
-    <>
+    <div ref={catalogoRef}>
       <div className="controles">
         <label htmlFor="busqueda">Buscar norma
-          <input id="busqueda" type="search" value={busqueda} placeholder="Código o título" onChange={(e) => cambiarBusqueda(e.target.value)} />
+          <input ref={busquedaRef} id="busqueda" type="search" value={busqueda} placeholder="Código o título" onChange={(e) => cambiarBusqueda(e.target.value)} />
         </label>
-        {busqueda && <button type="button" onClick={() => cambiarBusqueda("")}>Limpiar búsqueda</button>}
+        {busqueda && (
+          <button type="button" onClick={() => { cambiarBusqueda(""); busquedaRef.current?.focus(); }}>
+            Limpiar búsqueda
+          </button>
+        )}
         <div className="vistas" role="group" aria-label="Vista del catálogo">
           {["Índice", "Mapa"].map((opcion) => (
             <button type="button" key={opcion} aria-pressed={vista === opcion} onClick={() => cambiarVista(opcion)}>{opcion}</button>
@@ -84,7 +108,7 @@ function Catalogo({ familia }) {
                 <ul>
                   {partes.map((parte) => (
                     <li key={parte.id}>
-                      <button className="parte" type="button" onClick={() => cambiarCodigo(parte.codigo)}>
+                      <button className="parte" data-codigo={parte.codigo} type="button" onClick={() => abrirDesdeCatalogo(parte.codigo)}>
                         <span className="codigo">{parte.codigo}</span>
                         <strong>{parte.titulo_resumido}</strong>
                         <span className="edicion">{parte.edicion}</span>
@@ -97,7 +121,7 @@ function Catalogo({ familia }) {
           </div>
         </div>
       )}
-    </>
+    </div>
   );
 }
 
