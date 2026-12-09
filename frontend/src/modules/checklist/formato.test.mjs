@@ -7,12 +7,16 @@ import {
   datosHistorial,
   datosPorApartado,
   datosPorNorma,
+  filtrarBrechas,
+  filtrosVigentes,
   formatearFecha,
   formatearPorcentaje,
   infoEstado,
   itemsRespondidos,
+  opcionesDeFiltroBrechas,
   organizacionActiva,
   puedeEscribir,
+  SIN_RESPONSABLE,
   totalDeItems,
   validarArchivo,
   validarEnlace,
@@ -102,6 +106,111 @@ test("una brecha de un ítem desconocido no rompe la pantalla", () => {
   const [brecha] = brechasConDetalle({ ...resumen, brechas: [{ item: "X.9", valor: "NC", accion_mejora: "" }] });
   assert.equal(brecha.enunciado, "");
   assert.equal(brecha.apartado, "");
+});
+
+// SC-01 (RF-12): filtro de la lista de brechas por proceso (apartado) y por responsable.
+const resumenFiltro = {
+  apartados: [
+    { codigo: "GP.1", nombre: "Planificación", items: [
+      { codigo: "GP.1.1", enunciado: "Plan", valor: "NC", responsable: "Ana" },
+      { codigo: "GP.1.2", enunciado: "Riesgos", valor: "P", responsable: "Luis" },
+      { codigo: "GP.1.3", enunciado: "Cronograma", valor: "C", responsable: "Ana" },
+    ] },
+    { codigo: "GP.2", nombre: "Ejecución", items: [
+      { codigo: "GP.2.1", enunciado: "Avance", valor: "P", responsable: "" },
+      { codigo: "GP.2.2", enunciado: "Actas", valor: "NC", responsable: "   " },
+    ] },
+    { codigo: "IS.1", nombre: "Inicio", items: [
+      { codigo: "IS.1.1", enunciado: "Entorno", valor: "NC", responsable: "Ana" },
+      { codigo: "IS.1.2", enunciado: "Revisión", valor: "P", responsable: "Álvaro" },
+      { codigo: "IS.1.3", enunciado: "Entrega", valor: "C", responsable: "Zoe" },
+    ] },
+  ],
+  // Primero las no conformes, como las entrega la API.
+  brechas: [
+    { item: "GP.1.1", valor: "NC", accion_mejora: "" },
+    { item: "GP.2.2", valor: "NC", accion_mejora: "" },
+    { item: "IS.1.1", valor: "NC", accion_mejora: "" },
+    { item: "GP.1.2", valor: "P", accion_mejora: "" },
+    { item: "GP.2.1", valor: "P", accion_mejora: "" },
+    { item: "IS.1.2", valor: "P", accion_mejora: "" },
+  ],
+};
+const codigosDe = (brechas) => brechas.map((b) => b.item);
+
+test("CP-M5-17: las opciones del filtro solo ofrecen procesos y responsables con brechas, con su cantidad", () => {
+  const opciones = opcionesDeFiltroBrechas(brechasConDetalle(resumenFiltro));
+  // Los apartados siguen el orden de la norma; el responsable «Zoe» solo tiene un ítem en C y no aparece.
+  assert.deepEqual(opciones.apartados.map(({ valor, cantidad }) => [valor, cantidad]), [["GP.1", 2], ["GP.2", 2], ["IS.1", 2]]);
+  assert.equal(opciones.apartados[0].texto, "GP.1 · Planificación");
+  // Orden alfabético en español («Álvaro» antes que «Ana») y «Sin responsable» al final; los espacios no cuentan como nombre.
+  assert.deepEqual(
+    opciones.responsables.map(({ texto, cantidad }) => [texto, cantidad]),
+    [["Álvaro", 1], ["Ana", 2], ["Luis", 1], ["Sin responsable", 2]],
+  );
+  assert.equal(opciones.responsables.at(-1).valor, SIN_RESPONSABLE);
+});
+
+test("CP-M5-17: filtrar por proceso deja solo las brechas de ese apartado y conserva el orden de la API", () => {
+  const brechas = brechasConDetalle(resumenFiltro);
+  assert.deepEqual(codigosDe(filtrarBrechas(brechas, { apartado: "GP.2" })), ["GP.2.2", "GP.2.1"]);
+  assert.deepEqual(codigosDe(filtrarBrechas(brechas, { apartado: "IS.1" })), ["IS.1.1", "IS.1.2"]);
+  assert.deepEqual(codigosDe(filtrarBrechas(brechas, { apartado: "GP.9" })), []);
+});
+
+test("CP-M5-17: filtrar por responsable, incluida la opción «Sin responsable»", () => {
+  const brechas = brechasConDetalle(resumenFiltro);
+  assert.deepEqual(codigosDe(filtrarBrechas(brechas, { responsable: "Ana" })), ["GP.1.1", "IS.1.1"]);
+  assert.deepEqual(codigosDe(filtrarBrechas(brechas, { responsable: "Luis" })), ["GP.1.2"]);
+  // «Zoe» tiene un ítem en C: no es brecha, así que no hay nada que mostrar para ese nombre.
+  assert.deepEqual(codigosDe(filtrarBrechas(brechas, { responsable: "Zoe" })), []);
+  assert.deepEqual(codigosDe(filtrarBrechas(brechas, { responsable: SIN_RESPONSABLE })), ["GP.2.2", "GP.2.1"]);
+});
+
+test("CP-M5-17: los dos filtros se combinan y «Todos» no excluye nada", () => {
+  const brechas = brechasConDetalle(resumenFiltro);
+  assert.deepEqual(codigosDe(filtrarBrechas(brechas, { apartado: "GP.1", responsable: "Ana" })), ["GP.1.1"]);
+  assert.deepEqual(codigosDe(filtrarBrechas(brechas, { apartado: "GP.2", responsable: "Ana" })), []); // sin coincidencias
+  assert.deepEqual(codigosDe(filtrarBrechas(brechas, { apartado: "", responsable: "" })), codigosDe(brechas));
+  assert.deepEqual(codigosDe(filtrarBrechas(brechas)), codigosDe(brechas));
+  assert.equal(brechas.length, 6); // el filtro no modifica la lista original
+});
+
+test("CP-M5-17: un filtro cuya opción desaparece tras «Actualizar» no se reactiva cuando la brecha vuelve", () => {
+  // Secuencia de la revisión del #54: se filtra por «Sin responsable»; otra sesión pasa esos ítems a C; se pulsa «Actualizar»;
+  // se restauran a NC y se pulsa «Actualizar» otra vez. Cada paso guarda lo que devuelve filtrosVigentes, como hace la pantalla.
+  const conSinResponsable = brechasConDetalle(resumenFiltro);
+  const sinBrechasSinResponsable = brechasConDetalle({ ...resumenFiltro, brechas: resumenFiltro.brechas.filter((b) => !["GP.2.1", "GP.2.2"].includes(b.item)) });
+  const opcionesDe = (brechas) => opcionesDeFiltroBrechas(brechas);
+
+  let elegido = { apartado: "GP.2", responsable: SIN_RESPONSABLE };
+  elegido = filtrosVigentes(opcionesDe(conSinResponsable), elegido);
+  assert.deepEqual(elegido, { apartado: "GP.2", responsable: SIN_RESPONSABLE }); // las opciones siguen: se conserva la selección
+
+  elegido = filtrosVigentes(opcionesDe(sinBrechasSinResponsable), elegido);
+  assert.deepEqual(elegido, { apartado: "", responsable: "" }); // desaparecieron: vuelve a «Todos»
+
+  elegido = filtrosVigentes(opcionesDe(conSinResponsable), elegido);
+  assert.deepEqual(elegido, { apartado: "", responsable: "" }); // reaparecieron, pero nadie las eligió otra vez
+  assert.equal(filtrarBrechas(conSinResponsable, elegido).length, conSinResponsable.length);
+});
+
+test("CP-M5-17: filtrosVigentes limpia solo el filtro que ya no existe y acepta los valores vacíos", () => {
+  const opciones = opcionesDeFiltroBrechas(brechasConDetalle(resumenFiltro));
+  assert.deepEqual(filtrosVigentes(opciones, { apartado: "GP.1", responsable: "Zoe" }), { apartado: "GP.1", responsable: "" });
+  assert.deepEqual(filtrosVigentes(opciones, { apartado: "GP.9", responsable: "Ana" }), { apartado: "", responsable: "Ana" });
+  assert.deepEqual(filtrosVigentes(opciones, {}), { apartado: "", responsable: "" });
+  assert.deepEqual(filtrosVigentes(opciones), { apartado: "", responsable: "" });
+  assert.deepEqual(filtrosVigentes({ apartados: [], responsables: [] }, { apartado: "GP.1", responsable: "Ana" }), { apartado: "", responsable: "" });
+});
+
+test("CP-M5-17: una brecha de un ítem desconocido sin apartado ni responsable se filtra sin romper", () => {
+  const brechas = brechasConDetalle({ ...resumenFiltro, brechas: [...resumenFiltro.brechas, { item: "X.9", valor: "NC", accion_mejora: "" }] });
+  const opciones = opcionesDeFiltroBrechas(brechas);
+  assert.equal(opciones.apartados.length, 3); // sin apartado conocido no hay opción de proceso
+  assert.equal(opciones.responsables.find(({ valor }) => valor === SIN_RESPONSABLE).cantidad, 3);
+  assert.equal(filtrarBrechas(brechas, { apartado: "GP.1" }).some((b) => b.item === "X.9"), false);
+  assert.equal(filtrarBrechas(brechas).length, 7);
 });
 
 test("el gráfico por apartado dibuja «No aplica» con la barra mínima pero lo rotula «—»", () => {
