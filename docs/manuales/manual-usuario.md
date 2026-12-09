@@ -3,31 +3,40 @@
 | Campo | Valor |
 | --- | --- |
 | ID | E17 |
-| Versión | 0.1 |
+| Versión | 0.2 |
 | Elabora | Cada dueño escribe la sección de su módulo |
 | Revisa | Jordy consolida |
-| Aprueba | — |
-| Estado | Borrador |
-| Fecha | AAAA-MM-DD |
+| Aprueba | Jordy (GP) |
+| Estado | Consolidado (edición completa ilustrada en Quarto: [`docs/manuales/usuario/`](usuario/index.qmd)) |
+| Fecha | 2026-12-09 |
 | Base en la guía | Tabla 7 (IS: guía de usuario); Tabla 9 |
 
 **Historial de versiones**
 
 | Versión | Fecha | Autor | Cambio |
 | --- | --- | --- | --- |
-| 0.1 | AAAA-MM-DD | | Creación |
+| 0.1 | 2026-12-01 | Equipo | Borradores iniciales por módulo (M1–M7) |
+| 0.2 | 2026-12-09 | Jordy (GP) | Enlace a la edición completa en Quarto (9 capítulos, 58 capturas, SC-01, SC-03 y ejemplo E19 de SoftAndes S.A.S.) y actualización del resumen rápido |
 
 ---
 
+> **Edición completa ilustrada (Quarto).** El manual de usuario completo, con 9 capítulos numerados, referencias APA 7 y **58 capturas de pantalla** de todos los módulos (`M1` a `M7`), se encuentra en [`docs/manuales/usuario/`](usuario/index.qmd) (`_quarto.yml`). Este archivo conserva la guía rápida integrada por módulo.
 
-## 1. Ingreso al sistema y roles *(Ricardo)*
+## 1. Ingreso al sistema y roles *(Ricardo / Jordy)*
+
+1. Abre la dirección del sistema en el navegador e ingresa tu **Correo electrónico** y **Contraseña**, luego selecciona **Entrar** ([capítulo 2 del manual Quarto](usuario/02-acceso-y-roles.qmd)).
+2. El sistema admite tres roles con control de acceso en interfaz y servidor (`RF-15`):
+   - **Administrador (`admin`):** consulta toda la biblioteca, crea organizaciones y evaluaciones, adjunta evidencias, descarga reportes PDF y gestiona cuentas, familias y fichas en **Administración**.
+   - **Evaluador (`evaluador`):** consulta la biblioteca, registra organizaciones, crea y responde evaluaciones (incluyendo **Evaluar esta norma** desde la ficha), adjunta evidencias y descarga reportes PDF.
+   - **Consultor (`consultor`):** acceso de solo lectura a **Biblioteca**, **Evaluaciones** y **Tablero**, con descarga de reportes PDF habilitada.
+3. Para finalizar la sesión en cualquier momento, selecciona **Cerrar sesión** en la barra superior.
 ## 2. Biblioteca, fichas y acceso a documentos (M1–M3) *(Julio)*
 
 1. Ingresa con el correo y la contraseña de tu cuenta. Para la demostración local, usa `demo@example.com` y `iso-demo`.
 2. Selecciona una familia de normas. En **Índice**, busca por código o título y abre una parte desde su grupo. Usa **Limpiar búsqueda** para volver a ver todas las partes.
 3. En **Mapa**, selecciona una parte dentro de su grupo para abrir la misma ficha.
 4. En la ficha, consulta el propósito, la introducción, el contenido, las relaciones y las fuentes. Los códigos de las partes disponibles dentro de la familia abren sus fichas.
-5. Selecciona **Descargar o consultar norma** para abrir el catálogo oficial. La etiqueta junto al enlace indica el tipo de acceso. Para volver, usa **Volver al catálogo**.
+5. Selecciona **Descargar o consultar norma** para abrir el catálogo oficial. La etiqueta junto al enlace indica el tipo de acceso. Los usuarios con rol administrador o evaluador también disponen del botón **Evaluar esta norma** (`SC-03`, `RNF-01`), que abre directamente la lista de verificación cuando existe una evaluación identificada. Para volver, usa **Volver al catálogo**.
 ## 3. Organizaciones y listas de verificación (M4) *(Andrés)*
 
 Esta sección y el tablero necesitan el backend. Para evaluar hay que ingresar con una cuenta de **evaluador** o **administrador**; el **consultor** puede ver todo, pero no cambiar nada.
@@ -45,7 +54,7 @@ Cómo se interpretan las cifras: el porcentaje y el estado los calcula el sistem
 1. Abre **Tablero** y elige la organización (y la familia de normas, si hay más de una).
 2. En la parte superior ves el **cumplimiento de la organización**: es el promedio simple de las normas evaluadas, tomando la evaluación más reciente de cada una. Una norma «No aplica» no entra al promedio y una norma sin respuestas cuenta como 0. Junto al porcentaje, el estado se escribe con un símbolo y su nombre (por ejemplo, «◑ En progreso»), y debajo se cuentan los ítems por respuesta.
 3. El gráfico **Cumplimiento por norma** y su tabla muestran cada norma evaluada. Selecciona **Ver detalle**, o una barra del gráfico, para ver esa norma.
-4. En el detalle de la norma ves su porcentaje y su estado, el gráfico **Cumplimiento por apartado** y la lista de **brechas**: los ítems en «Parcial» o «No cumple», primero los no conformes, con su responsable y su acción de mejora. Si no hay brechas, el tablero lo dice.
+4. En el detalle de la norma ves su porcentaje y su estado, el gráfico **Cumplimiento por apartado** y la lista de **brechas**: los ítems en «Parcial» o «No cumple», primero los no conformes, con su responsable y su acción de mejora, filtrables por **Proceso** y por **Responsable** (`SC-01`). Si no hay brechas, el tablero lo dice.
 5. El **historial de la norma** compara sus evaluaciones, de la más antigua a la más reciente, con un gráfico y una tabla. Selecciona **Ver este resultado** para abrir otra evaluación.
 6. **Abrir lista de verificación** lleva a esa evaluación para corregir respuestas. Cada gráfico tiene una tabla con los mismos datos en **Ver los datos del gráfico en una tabla**.
 
@@ -67,7 +76,7 @@ El módulo **M6 (Reportes)** permite exportar el resultado de una evaluación a 
 - Cuando todos los ítems de la norma son **No aplica (`NA`)**, el campo de cumplimiento se muestra como **—** (sin porcentaje) y el estado como **No aplica**.
 - Si una evaluación no tiene respuestas registradas, se muestra `0,0 %` y estado **No iniciado**.
 
-*Nota de integración:* los pasos de pantalla del botón **Exportar PDF** en el tablero de M5 y las capturas de uso se completarán cuando M5 y la ruta `GET /evaluaciones/{id}/reporte` se integren en `develop`.
+Para descargarlo, abre **Tablero**, pulsa **Ver detalle** en la norma evaluada y selecciona **Descargar reporte PDF** ([capítulo 7 del manual Quarto](usuario/07-reportes.qmd)). El reporte completo de demostración generado para **SoftAndes S.A.S.** sobre `29110-5-1-2` (72 ítems: `59 C`, `8 P`, `3 NC`, `2 NA` → `90,0 %`, **Casi conforme**) se entrega en [`docs/entrega/reporte-softandes-29110-5-1-2.pdf`](../entrega/reporte-softandes-29110-5-1-2.pdf).
 
 ## 6. Administración y familias de normas (M7) *(Ricardo)*
 

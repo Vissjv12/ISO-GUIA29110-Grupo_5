@@ -47,7 +47,11 @@ function plantillaFichaV1(nombreFamilia) {
   );
 }
 
-/** M7: administración de cuentas, familias y fichas de normas con pestañas, tablas y carga guiada. */
+/**
+ * Administración (M7, RF-15): crea y edita usuarios con su rol (administrador, evaluador o consultor), crea y edita
+ * familias de normas, importa o actualiza una ficha desde JSON o YAML y muestra los apartados e ítems de la familia
+ * elegida, organizados por pestañas y tablas. Los permisos los vuelve a comprobar el backend en cada operación (RNF-03).
+ */
 export function Admin({ sesion }) {
   const api = useMemo(() => administracion(sesion), [sesion]);
   const [pestana, setPestana] = useState("usuarios");

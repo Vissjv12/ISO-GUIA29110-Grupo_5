@@ -1,6 +1,6 @@
 # ADR 0003 · Librerías de exportación de M6 (PDF y hoja de cálculo)
 
-- **Estado:** propuesto · **Autor:** Jordy · **Actualizado:** 2026-11-30
+- **Estado:** aceptado (implementado en M6 e integrado en PR #9, #37 y #42) · **Autor:** Jordy · **Actualizado:** 2026-12-09
 - **Alcance ya fijado:** el E02 v0.2 (§5.4) y el E01 v0.2 (§3) planifican M6 **solo en PDF**. La hoja de cálculo
   queda fuera del plan y solo entra con una solicitud de cambio si sobra tiempo después de H3.
 
@@ -46,7 +46,7 @@ evaluación y del reporte, evaluador o responsable, porcentaje y estado calculad
 **Datos de entrada.** M6 no recalcula nada: lee `GET /evaluaciones/{id}/resumen` (Andrés). Mientras no exista,
 se programa contra una evaluación simulada con la misma forma.
 
-Decisión: [PENDIENTE: revisión del equipo en el PR; Ricardo (LT) confirma la librería].
+Decisión: **Aceptada**. Se adoptó `reportlab` en `backend/requirements.txt`, implementada en `backend/app/services/reportes.py` y `backend/app/api/reportes.py` (PR #9 y #37), conectada al frontend en `frontend/src/modules/reportes/` (PR #42) y utilizada para generar el reporte definitivo E19 (`docs/entrega/reporte-softandes-29110-5-1-2.pdf`). La exportación a hoja de cálculo quedó diferida formalmente al resolverse `SC-01` (2026-12-07).
 
 ## Consecuencias
 Las dependencias que se elijan se agregan a `backend/requirements` y se documentan en el README y en el manual

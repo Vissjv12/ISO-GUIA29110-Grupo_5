@@ -85,9 +85,46 @@ tablero, truncados a un decimal y con coma decimal (por ejemplo, 39,9 %). Si tod
 respuestas, aparece «0,0 %» y «No iniciado».
 :::
 
-## Ejemplo: reporte de SoftAndes S.A.S. (pendiente) {#sec-ejemplo-softandes}
+## Ejemplo: reporte de SoftAndes S.A.S. {#sec-ejemplo-softandes}
 
-::: {.callout-warning title="Pendiente"}
-Esta sección presentará el reporte completo de la evaluación de ejemplo de la organización ficticia SoftAndes
-S.A.S. Se completará cuando esa evaluación esté terminada.
-:::
+Como caso completo de demostración del sistema, se evaluó a la organización ficticia **SoftAndes S.A.S.** (entidad muy
+pequeña de 4 personas con perfil objetivo **Básico**) sobre la norma `29110-5-1-2` (*Guía del Perfil Básico*, edición
+2025), cuya lista de verificación reúne las **72 tareas** de Gestión del Proyecto (`GP.1` a `GP.4`) e Implementación de
+Software (`IS.1` a `IS.6`).
+
+La @tbl-softandes-resumen muestra los datos de cabecera y los conteos obtenidos al exportar el archivo
+`reporte-29110-5-1-2-2026-12-09.pdf` (archivado en el paquete de entrega como
+`docs/entrega/reporte-softandes-29110-5-1-2.pdf`):
+
+| Campo del reporte | Valor registrado |
+| --- | --- |
+| **Organización** | SoftAndes S.A.S. (4 personas · Perfil objetivo: Básico) |
+| **Norma** | `29110-5-1-2 — Guía del Perfil Básico` |
+| **Fecha de evaluación / reporte** | `2026-12-09` |
+| **Responsable** | Jordy Viscaino |
+| **Respuestas registradas** | 72 de 72 ítems: **59 C**, **8 P**, **3 NC** y **2 NA** (`IS.5.7` e `IS.5.8`) |
+| **Cumplimiento** | `90,0 %` — resultado de `[(59 + 0,5 × 8) / (72 − 2)] × 100 = (63 / 70) × 100` |
+| **Estado** | **Casi conforme** |
+
+: Resumen del reporte PDF generado para SoftAndes S.A.S. {#tbl-softandes-resumen}
+
+Los dos ítems marcados como **NA** (`IS.5.7` e `IS.5.8`) corresponden a la guía de operación independiente, que la
+propia norma condiciona a las instrucciones de entrega acordadas con el cliente. Al final del PDF, la sección
+**Brechas y acciones de mejora** agrupa las **11 brechas** detectadas —primero las 3 respuestas **NC** y luego las 8
+respuestas **P**—, resumidas en la @tbl-softandes-brechas:
+
+| Código | Respuesta | Proceso | Síntesis de la acción de mejora registrada |
+| --- | :-: | --- | --- |
+| `GP.2.7` | NC | Ejecución del plan (`GP.2`) | Programar una restauración de verificación en contenedor limpio al cierre de cada iteración y archivar la evidencia |
+| `IS.2.6` | NC | Análisis de requisitos (`IS.2`) | Incorporar un esquema preliminar del manual de usuario junto con los prototipos validados con el cliente |
+| `IS.2.7` | NC | Análisis de requisitos (`IS.2`) | Incluir la verificación del borrador de usuario en la lista de cotejo de la línea base de especificación |
+| `GP.1.8` | P | Planificación (`GP.1`) | Añadir la tabla de costos directos por rol y de infraestructura nube a la plantilla del plan |
+| `GP.2.1` | P | Ejecución del plan (`GP.2`) | Integrar el indicador quincenal de defectos detectados y cerrados en el registro de avance |
+| `GP.3.2` | P | Evaluación y control (`GP.3`) | Centralizar las acciones correctivas en una matriz única con fecha compromiso y verificación de cierre |
+| `IS.3.4` | P | Diseño (`IS.3`) | Completar las entidades del modelo relacional y rutas REST para el 100 % de los requisitos en trazabilidad |
+| `IS.3.8` | P | Diseño (`IS.3`) | Registrar la aprobación formal del analista mediante revisión en Pull Request sobre los casos de integración |
+| `IS.4.6` | P | Construcción (`IS.4`) | Incorporar el reporte automatizado de pruebas unitarias de frontend en la matriz de trazabilidad |
+| `IS.5.4` | P | Integración y pruebas (`IS.5`) | Estandarizar el informe de pruebas de integración con descripción del entorno, versión y resumen consolidado |
+| `IS.6.3` | P | Ensamblaje (`IS.6`) | Ejecutar una corrida cruzada del manual técnico en otro equipo antes de la aprobación del líder técnico |
+
+: Brechas y acciones de mejora del reporte de SoftAndes S.A.S. {#tbl-softandes-brechas}
