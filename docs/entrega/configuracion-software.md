@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| ID / versión | E16 / 0.2 |
+| ID / versión | E16 / 0.3 |
 | Elabora | Ricardo (LT) |
 | Revisa | Jordy (GP) |
 | Estado / fecha | Preparado para revisión; no aceptado aún / 2026-12-08 |
@@ -31,10 +31,12 @@ Los JSON de normas y el esquema v1.0 acompañan al código. No se incluyen los P
 
 ## Alcance y problemas conocidos
 
-M1–M7 están integrados en la base de esta candidata. El catálogo contiene 12 de las 14 fichas:
-faltan las dos asignadas a Andrés. Las cuatro fichas de Ricardo requieren revisión cruzada de contenido.
-SC-01 conserva pendiente el filtro a implementar/verificar por Andrés; Excel está diferido y SC-02
-Google rechazada. E06, prueba RNF-06 en otro equipo, catálogo completo y aceptación E20 siguen pendientes.
+M1–M7 están integrados en la base de esta candidata (`develop` `c1f88ca`) con **las 14 de 14 fichas** de la
+familia ISO/IEC 29110 validadas contra el esquema v1.0 y con revisión cruzada registrada. SC-01 (filtro de brechas)
+quedó implementada, verificada independientemente y cerrada (PR #54); Excel está diferido y SC-02 (Google) rechazada.
+E05 v0.5 quedó validada con observaciones por el CL en E06 (PR #57). Continúan pendientes el cierre de SC-03 y B1,
+el informe E15, el reporte E19 definitivo, la prueba independiente RNF-06 en otro equipo (y/o URL pública en Railway
+Free según `hosting-gratuito.md`) y la aceptación final E20.
 Las horas individuales pendientes no se estiman ni se sustituyen por tiempos de ejecución automática.
 
 ## Documentos y verificaciones
