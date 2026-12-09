@@ -17,3 +17,5 @@ Abre la [vista de evidencias](../../evidencias/estado-pdca.html). Filtra por «V
 ## Decisión y cierre
 
 Pendiente de decisión del CL, revisión del GP, validación con el equipo y registro de la versión aceptada. La vista ya sirve como propuesta para la simulación; una demostración no acredita el cierre de los cambios que aparecen en ella.
+
+El alcance del acceso directo a Evaluaciones y la unificación visual se presenta en [SC-03](SC-03.md).
