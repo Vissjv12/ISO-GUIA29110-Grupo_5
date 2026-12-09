@@ -21,7 +21,6 @@
 | 0.2 | 2026-12-05 | Julio (AN), con apoyo de Codex | Prepara los puntos de revisión y la evidencia esperada |
 | 0.3 | 2026-12-07 | Julio (AN), con apoyo de Codex | Referencia el dictamen de QA y prepara la sesión con el CL |
 | 0.4 | 2026-12-07 | Julio (AN), con apoyo de Codex | Prepara la sesión sobre E05 v0.5 y actualiza la agenda con las decisiones registradas en el PR #45 |
-
 | 0.5 | 2026-12-08 | Ricardo (CL simulado) | Valido E05 v0.5 con observaciones mediante aprobación expresa; registra B1, SC-03 y acciones posteriores |
 
 ---
