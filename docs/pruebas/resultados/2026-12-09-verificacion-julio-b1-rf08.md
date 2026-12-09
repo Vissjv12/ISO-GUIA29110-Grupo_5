@@ -22,4 +22,4 @@ Se abrió el detalle de la norma en el tablero. Se adjuntaron evidencias mediant
 | CP-EVAL-09 · enlace HTTPS con descripción omitida o compuesta por espacios | HTTP 422 en ambos casos. La lista de evidencias siguió vacía. |
 | CP-EVAL-16 · archivo válido con descripción omitida o compuesta por espacios | HTTP 201 en ambos casos. La descripción guardada fue el nombre `acta.txt`. |
 
-Estos resultados respaldan la propuesta de RF-08 en E05 v0.6. Queda pendiente la confirmación de Andrés (QA).
+También se ejecutó CP-EVAL-19 en el [PR #64](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/64), commit `5b92b5e`: las dos pruebas pasaron. Su criterio se incorporó a E05 v0.6 (propuesta), pendiente de revisión de QA de la versión consolidada.
