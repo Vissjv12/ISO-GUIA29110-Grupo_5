@@ -36,7 +36,7 @@ aprobación · *Plantilla* = solo el formato, sin contenido · *Falta* = el arch
 | Arquitectura y diseño detallado trazables | Diseño; contrato; matriz | diseno/arquitectura.md, diseno/modelo-er.md, api/openapi.yaml, pruebas/trazabilidad.md | Avanzado (v0.2 + figuras SVG/PNG + E08 v0.9 con `SC-01`, `SC-03`, `CP-EVAL-14` y `E19`) | Actualizar filas de `B1`, `RNF-04` y `RNF-06` al cerrar E15 | Ricardo; Andrés; Julio |
 | Componentes con pruebas unitarias | Código; resultados | `backend/`, `frontend/`; pruebas/resultados/ | **Lista** (**174 pruebas automatizadas** en verde: 134 backend + 40 frontend, más `2026-12-09-verificacion-gp-sc03-e19.md`) | Caso de `B1` (`CP-M5-13`) | Cada dueño |
 | Pruebas de integración documentadas | Plan, casos, informe de pruebas | pruebas/plan-pruebas.md, pruebas/casos.md, pruebas/informe-pruebas.md | En curso (E09a y E09b al día); **E15 sigue en Plantilla** | Redactar **E15** consolidando pruebas, RNF y cambios | Andrés |
-| Configuración entregada con guías | Configuración; manuales | entrega/configuracion-software.md, despliegue.md, hosting-gratuito.md; manuales/usuario/ (E17); manuales/manual-tecnico.md (E18) | Avanzado (E16 v0.4, E17 Quarto 100 % completo con 58 capturas y ejemplo SoftAndes, E18 v0.2 y README §8) | Prueba RNF-06 en otro equipo (y/o URL en Railway Free), tag `v1.0` y exportar E17/E18 a **PDF** | Ricardo; Jordy |
+| Configuración entregada con guías | Configuración; manuales | entrega/configuracion-software.md, despliegue.md, hosting-gratuito.md; manuales/usuario/ (E17); manuales/manual-tecnico.md (E18) | Avanzado (E16 v0.4, E17 Quarto 100 % completo con 58 capturas y ejemplo SoftAndes, E18 v0.2 y README §8) | Registrar prueba RNF-06 en otro equipo y modalidad final de entrega (URL o instalador), crear tag `v1.0` y exportar E17/E18 a **PDF** | Ricardo; Jordy |
 
 ## 3. Otros entregables que se adjuntan
 
@@ -47,12 +47,12 @@ aprobación · *Plantilla* = solo el formato, sin contenido · *Falta* = el arch
 | Fichas de las normas | fuentes/ y `contenido/normas/` | **Lista (14 de 14 integradas y validadas en `develop`)** | Apertura manual rápida de enlaces antes de la demo (`T-J08`) |
 | Decisiones de arquitectura | adr/ | **ADR 0002 y ADR 0003 aceptados**; ADR 0001 implementado en código | Confirmar estado de ADR 0001 por LT/equipo |
 | Reporte de evaluación de la organización de ejemplo (E19) | entrega/reporte-softandes-29110-5-1-2.pdf | **Lista** (SoftAndes S.A.S. evaluada sobre `29110-5-1-2`, 72 ítems: `59 C`, `8 P`, `3 NC`, `2 NA` → `90,0 %`, `Casi conforme`) | — |
-| Presentación (D04) | presentacion/presentacion.html, guion-demo.md | Borrador funcional (6 diapositivas + guion 10 min + `estado-pdca.html`) | Actualizar datos finales (14 normas, E19 `90,0 %`, URL/instalador) y ensayar |
+| Presentación (D04) | presentacion/presentacion.html, guion-demo.md | 6 diapositivas y guion de 10 min actualizados con 14 fichas, E19 (`90,0 %`) y el instalador candidato; recorrido PDCA en `estado-pdca.html` | Confirmar la modalidad de entrega y ensayar |
 
 ## 4. Faltantes prioritarios para el cierre (D9–D10)
 
 1. **Andrés (QA / M4–M5):** implementar el aviso visual `B1` (`CP-M5-13`), redactar el **Informe de pruebas (E15)** y completar `equipo/andres/bitacora.md`.
-2. **Portabilidad y demostración (`RNF-06`):** ejecutar la prueba de instalación independiente en otro equipo y/o publicar la instancia de demostración en **Railway Free** (`entrega/hosting-gratuito.md`).
+2. **Portabilidad y demostración.** Ejecutar y registrar la instalación independiente en otro equipo (`RNF-06`). Si la entrega usa una instancia pública, registrar su URL y comprobar el acceso docente (`entrega/hosting-gratuito.md`).
 3. **Consolidación y exportación final a PDF:** Informe técnico **D01** (APA 7), renderizado PDF de **E17** (`quarto render --to pdf`) y **E18**, carpeta `docs/` en PDF, acta de aceptación firmada (**E20**), 2.º respaldo (**E13**) y fusión `develop` → `main` (`v1.0`).
 
 ## 5. Cómo se arma la entrega
