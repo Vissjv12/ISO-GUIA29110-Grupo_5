@@ -1,6 +1,6 @@
 # Verificación de enlaces oficiales · Tabla 6
 
-Comprobación del 7 de diciembre de 2026 para M3, RF-04 y T-J08. Se cotejaron los códigos y las ediciones de la guía de actividad (§4.7 y Tabla 6, pp. 8–9) con el catálogo público de ISO. La columna «Ficha en `develop`» se refiere al JSON versionado en el commit `9c33a1f`.
+Comprobación del 7 y 8 de diciembre de 2026 para M3, RF-04 y T-J08. Se cotejaron los códigos y las ediciones de la guía de actividad (§4.7 y Tabla 6, pp. 8–9) con el catálogo público de ISO. La columna «Ficha en `develop`» refleja el catálogo completo versionado tras la fusión de los PR #45 y #53 (`c1f88ca`).
 
 En las 14 páginas consultadas se leyó el código, la edición y el precio mostrado por el catálogo oficial. Una solicitud HTTP directa adicional a cada URL desde el entorno de trabajo devolvió 403. El contraste con el catálogo se completó mediante consulta web asistida. La apertura manual desde el navegador de entrega y las capturas del 7 de diciembre quedan pendientes. «Gratuito» indica un precio de 0 CHF en la ficha pública. No se comprobó el proceso de descarga ni el acceso institucional.
 
@@ -16,11 +16,11 @@ La página histórica indicada por la guía informa que el sitio ITTF cerró y r
 | 29110-4-1 | 2018 | [ISO 67223](https://www.iso.org/standard/67223.html) | 2026-12-07 | Edición 2018 localizada. De pago (100 CHF). | Sí, misma URL y tipo de acceso |
 | 29110-5-1-1 | 2012 | [ISO 85420](https://www.iso.org/standard/85420.html) | 2026-12-07 | Edición publicada de 2025, gratuita (0 CHF). El catálogo marca [el TR de 2012](https://www.iso.org/standard/60389.html) como retirado. | Sí (2026-12-08), misma URL y tipo de acceso; incorpora la edición 2025 |
 | 29110-5-1-2 | 2011 | [ISO 82669](https://www.iso.org/standard/82669.html) | 2026-12-07 | Edición publicada de 2025, gratuita (0 CHF). El catálogo marca [el TR de 2011](https://www.iso.org/standard/51153.html) como retirado. | Sí (2026-12-08), misma URL y tipo de acceso; incorpora la edición 2025 |
-| 29110-5-1-3 | 2017 | [ISO 69603](https://www.iso.org/standard/69603.html) | 2026-12-07 | TR 2017 localizado. De pago (204 CHF). | Pendiente de integrar |
-| 29110-5-1-4 | 2018 | [ISO 72898](https://www.iso.org/standard/72898.html) | 2026-12-07 | TR 2018 localizado. De pago (227 CHF). | Pendiente de integrar |
+| 29110-5-1-3 | 2017 | [ISO 69603](https://www.iso.org/standard/69603.html) | 2026-12-07 | TR 2017 localizado. De pago (204 CHF). | Sí (PR #45), misma URL y tipo de acceso |
+| 29110-5-1-4 | 2018 | [ISO 72898](https://www.iso.org/standard/72898.html) | 2026-12-07 | TR 2018 localizado. De pago (227 CHF). | Sí (PR #45), misma URL y tipo de acceso |
 | 29110-5-3 | 2018 | [ISO 69049](https://www.iso.org/standard/69049.html) | 2026-12-07 | TR 2018 localizado. De pago (159 CHF). | Sí, misma URL y tipo de acceso |
 | 29110-5-4 | 2025 | [ISO 82668](https://www.iso.org/standard/82668.html) | 2026-12-07 | Edición 2025 localizada. Gratuito (0 CHF). | Sí, misma URL y tipo de acceso |
-| 29110-5-6-1 | 2015 | [ISO 66342](https://www.iso.org/standard/66342.html) | 2026-12-07 | TR 2015 localizado. Gratuito (0 CHF). | Pendiente de integrar |
-| 29110-5-6-2 | 2014 | [ISO 63371](https://www.iso.org/standard/63371.html) | 2026-12-07 | TR 2014 localizado. Gratuito (0 CHF). | Pendiente de integrar |
+| 29110-5-6-1 | 2015 | [ISO 66342](https://www.iso.org/standard/66342.html) | 2026-12-07 | TR 2015 localizado. Gratuito (0 CHF). | Sí (PR #45), misma URL y tipo de acceso |
+| 29110-5-6-2 | 2014 | [ISO 63371](https://www.iso.org/standard/63371.html) | 2026-12-07 | TR 2014 localizado. Gratuito (0 CHF). | Sí (PR #45), misma URL y tipo de acceso |
 
-**Resultado:** 14 de 14 referencias localizadas. Las 8 fichas integradas coinciden en URL y tipo de acceso. Las otras 6 referencias quedan identificadas para cotejarlas con su JSON y su botón al incorporarlas. Para 5-1-1 y 5-1-2, este registro conserva la edición que pide la guía y la edición publicada por ISO. Queda por acordar qué edición se incorpora al catálogo de la entrega, especialmente para mantener la trazabilidad de GP e IS en 5-1-2. Actualización del 2026-12-08: las fichas de 5-1-1 y 5-1-2 se redactaron sobre la edición 2025 (la vigente y gratuita), que en la 5-1-2 conserva las actividades GP.1 a GP.4 e IS.1 a IS.6 de la Tabla 7; la elección queda por confirmar con el CL.
+**Resultado:** **14 de 14 referencias localizadas e integradas en `develop`**, todas coincidentes en URL oficial y tipo de acceso (`gratuito` o `pago`). Para `29110-5-1-1` y `29110-5-1-2`, las fichas incorporan la edición 2025 (vigente y gratuita en ISO, tras el retiro de los TR 2012 y 2011), manteniendo en `5-1-2` las actividades `GP.1` a `GP.4` e `IS.1` a `IS.6` de la Tabla 7; decisión confirmada por el CL en el PR #57 (`2026-12-08`).
