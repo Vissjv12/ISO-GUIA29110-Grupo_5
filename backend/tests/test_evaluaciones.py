@@ -422,6 +422,41 @@ def test_cp_eval_16_archivo_vacio_ausente_o_en_respuesta_inexistente(cliente, db
     assert not config.evidence_dir.exists() or list(config.evidence_dir.iterdir()) == []
 
 
+def test_cp_eval_19_enlace_exige_descripcion_con_texto_y_la_guarda_sin_espacios_sobrantes(cliente, db, evaluador):
+    # RF-08: un enlace sin descripción se rechaza. Vacía y con solo espacios también; con texto se guarda recortada.
+    _, evaluacion, ids = evaluacion_lista(cliente, db, evaluador, [2], [])
+    respuesta = responder(cliente, evaluador, evaluacion, ids[0], "C").json()
+    url = f"/respuestas/{respuesta['id']}/evidencias"
+    enlace = {"tipo": "enlace", "ruta": "https://ejemplo.org/acta"}
+    assert cliente.post(url, json=enlace, headers=evaluador).status_code == 422  # sin el campo
+    assert cliente.post(url, json={**enlace, "descripcion": ""}, headers=evaluador).status_code == 422
+    assert cliente.post(url, json={**enlace, "descripcion": " \t "}, headers=evaluador).status_code == 422
+    assert db.scalar(select(func.count(Evidencia.id))) == 0
+
+    guardada = cliente.post(url, json={**enlace, "descripcion": "  Acta  "}, headers=evaluador)
+    assert guardada.status_code == 201 and guardada.json()["descripcion"] == "Acta"
+    assert db.scalar(select(func.count(Evidencia.id))) == 1
+
+
+def test_cp_eval_19_archivo_sin_descripcion_se_guarda_con_su_nombre_o_con_archivo_adjunto(cliente, db, evaluador):
+    # RF-08: a diferencia del enlace, un archivo sin descripción NO se rechaza. Se usa el nombre del archivo sin carpetas
+    # y, si ese nombre queda vacío, «Archivo adjunto». Cubre el campo omitido, vacío y con solo espacios.
+    _, evaluacion, ids = evaluacion_lista(cliente, db, evaluador, [2], [])
+    respuesta = responder(cliente, evaluador, evaluacion, ids[0], "C").json()
+    url = f"/respuestas/{respuesta['id']}/archivos"
+
+    omitido = cliente.post(url, files={"archivo": ("carpeta/informe.pdf", b"a", "application/pdf")}, headers=evaluador)
+    en_blanco = cliente.post(url, files={"archivo": ("otro.txt", b"b", "text/plain")}, data={"descripcion": "   "}, headers=evaluador)
+    sin_nombre = cliente.post(url, files={"archivo": ("/", b"c", "application/octet-stream")}, headers=evaluador)
+
+    assert [r.status_code for r in (omitido, en_blanco, sin_nombre)] == [201, 201, 201]
+    assert omitido.json()["descripcion"] == "informe.pdf"  # sin la carpeta
+    assert en_blanco.json()["descripcion"] == "otro.txt"
+    assert sin_nombre.json()["descripcion"] == "Archivo adjunto"
+    assert db.scalar(select(func.count(Evidencia.id))) == 3
+    assert resumen(cliente, evaluador, evaluacion)["apartados"][0]["items"][0]["evidencias"] == 3
+
+
 # ---------------------------------------------------------------- M4: permisos y persistencia
 
 
