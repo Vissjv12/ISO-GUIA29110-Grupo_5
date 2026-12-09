@@ -21,7 +21,7 @@ Duración total de 10 minutos. Versión de trabajo del 7 de diciembre de 2026.
 
 **0:00–0:40.** «ISO-Guía 29110 reúne las fichas de los documentos de la familia y permite aplicar listas de verificación a una organización. La demostración recorre la consulta de una ficha, una evaluación y la administración del contenido».
 
-**0:40–2:00.** Abrir la diapositiva 2. Mostrar cómo el enunciado, el plan y el acta sustentan GP. En IS, explicar que los requisitos se contrastan con la matriz, los casos de prueba y la evidencia. Distinguir la verificación de la especificación, a cargo de QA, de la validación con el cliente simulado. Indicar el estado vigente de E06 según el registro al momento de exponer.
+**0:40–2:00.** Abrir la diapositiva 2 y la [vista PDCA](../evidencias/estado-pdca.html). Mostrar E02 (Planificar), el PR del filtro de brechas (Hacer), el caso CP-M5-17 (Verificar) y la decisión de SC-01 (Actuar). Si SC-01 sigue abierta, mostrar su revisión y explicar el siguiente paso de corrección y comprobación. Indicar el estado vigente de E06 según el registro.
 
 ## 2:00–4:00 · Julio
 

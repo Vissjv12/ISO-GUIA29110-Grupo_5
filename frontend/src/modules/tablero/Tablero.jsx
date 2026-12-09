@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { esDemostracion, solicitar } from "../../api.mjs";
 import { crearCliente } from "../checklist/cliente.mjs";
 import { AvisoDemostracion, BarraConteos, Cifra, Estado } from "../checklist/componentes.jsx";
@@ -9,6 +9,7 @@ import {
   datosPorApartado,
   datosPorNorma,
   filtrarBrechas,
+  filtrosVigentes,
   formatearFecha,
   formatearPorcentaje,
   nombreNorma,
@@ -226,7 +227,7 @@ function AvisoSinEvidencia({ resumen }) {
         {sinEvidencia.length === 1
           ? "1 ítem en «Cumple» no tiene evidencia adjunta."
           : `${sinEvidencia.length} ítems en «Cumple» no tienen evidencia adjunta.`}
-        {" "}El porcentaje los cuenta como cumplidos; este aviso no lo cambia.
+        {" "}El porcentaje {sinEvidencia.length === 1 ? "lo cuenta como cumplido" : "los cuenta como cumplidos"}; este aviso no lo cambia.
       </p>
       <details>
         <summary>Ver cuáles</summary>
@@ -240,15 +241,22 @@ function AvisoSinEvidencia({ resumen }) {
   );
 }
 
+const OPCIONES_VACIAS = { apartados: [], responsables: [] };
+
 /** Lista de brechas (RF-12) con filtro por proceso (apartado) y por responsable (SC-01). El filtro solo cambia lo que se ve. */
 function SeccionBrechas({ resumen }) {
   const brechas = useMemo(() => brechasConDetalle(resumen), [resumen]);
-  const opciones = useMemo(() => opcionesDeFiltroBrechas(brechas), [brechas]);
+  const hayControles = brechas.length > 1; // con una sola brecha no hay nada que filtrar
+  const opciones = useMemo(() => (hayControles ? opcionesDeFiltroBrechas(brechas) : OPCIONES_VACIAS), [brechas, hayControles]);
   const [apartado, cambiarApartado] = useState("");
   const [responsable, cambiarResponsable] = useState("");
-  // Después de «Actualizar» una opción puede dejar de tener brechas: ese filtro vuelve a «Todos».
-  const apartadoActivo = opciones.apartados.some(({ valor }) => valor === apartado) ? apartado : "";
-  const responsableActivo = opciones.responsables.some(({ valor }) => valor === responsable) ? responsable : "";
+  // Después de «Actualizar» una opción puede dejar de tener brechas: ese filtro vuelve a «Todos» en pantalla y también
+  // en el estado guardado, para que no se reactive solo si la brecha reaparece más tarde.
+  const { apartado: apartadoActivo, responsable: responsableActivo } = filtrosVigentes(opciones, { apartado, responsable });
+  useEffect(() => {
+    if (apartadoActivo !== apartado) cambiarApartado(apartadoActivo);
+    if (responsableActivo !== responsable) cambiarResponsable(responsableActivo);
+  }, [apartado, apartadoActivo, responsable, responsableActivo]);
   const filtrando = Boolean(apartadoActivo || responsableActivo);
   const visibles = filtrarBrechas(brechas, { apartado: apartadoActivo, responsable: responsableActivo });
   const quitarFiltros = () => { cambiarApartado(""); cambiarResponsable(""); };
@@ -260,7 +268,7 @@ function SeccionBrechas({ resumen }) {
       {resumen.conteos.sin_responder > 0 && (
         <p className="nota" role="note">Quedan {resumen.conteos.sin_responder} ítems sin responder.</p>
       )}
-      {brechas.length > 1 && (
+      {hayControles && (
         <div className="controles" role="group" aria-label="Filtrar las brechas">
           <label>Proceso (apartado)
             <select value={apartadoActivo} onChange={(evento) => cambiarApartado(evento.target.value)}>

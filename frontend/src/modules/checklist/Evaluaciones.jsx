@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { esDemostracion, solicitar } from "../../api.mjs";
 import { crearCliente } from "./cliente.mjs";
 import { AvisoDemostracion, Estado } from "./componentes.jsx";
@@ -16,7 +16,7 @@ export function Evaluaciones(propiedades) {
   return <Pantalla {...propiedades} />;
 }
 
-function Pantalla({ sesion, foco, alCambiarFoco, alVerTablero }) {
+function Pantalla({ sesion, foco, preseleccion = null, alLimpiarPreseleccion = null, alCambiarFoco, alVerTablero }) {
   const api = useMemo(() => crearCliente(solicitar, sesion), [sesion]);
   const escribe = puedeEscribir(sesion.usuario.rol);
   const cargarOrganizaciones = useCallback(() => api.listarOrganizaciones(), [api]);
@@ -37,6 +37,7 @@ function Pantalla({ sesion, foco, alCambiarFoco, alVerTablero }) {
 
       <section className="tarjeta" aria-labelledby="titulo-organizacion">
         <h2 id="titulo-organizacion">Organización</h2>
+        {preseleccion?.aviso && !organizacion && <p className="nota" role="status">{preseleccion.aviso}</p>}
         {organizaciones.error && <p className="error" role="alert">{organizaciones.error}</p>}
         {!organizaciones.datos && !organizaciones.error && <p role="status">Cargando organizaciones…</p>}
         {organizaciones.datos && (
@@ -86,7 +87,8 @@ function Pantalla({ sesion, foco, alCambiarFoco, alVerTablero }) {
           errorIndice={indice.error}
           escribe={escribe}
           evaluacionId={foco.evaluacionId}
-          alAbrir={(evaluacionId) => alCambiarFoco({ organizacionId: organizacion.id, evaluacionId })}
+          preseleccion={preseleccion}
+          alAbrir={(evaluacionId) => { alLimpiarPreseleccion?.(); alCambiarFoco({ organizacionId: organizacion.id, evaluacionId }); }}
           alVerTablero={alVerTablero}
           alCerrar={() => alCambiarFoco({ organizacionId: organizacion.id, evaluacionId: null })}
         />
@@ -131,7 +133,7 @@ function FormularioOrganizacion({ api, alCrear }) {
   );
 }
 
-function EvaluacionesDeOrganizacion({ api, organizacion, indice, errorIndice, escribe, evaluacionId, alAbrir, alVerTablero, alCerrar }) {
+function EvaluacionesDeOrganizacion({ api, organizacion, indice, errorIndice, escribe, evaluacionId, preseleccion, alAbrir, alVerTablero, alCerrar }) {
   const cargar = useCallback(() => api.listarEvaluaciones({ organizacionId: organizacion.id }), [api, organizacion.id]);
   const historial = usarCarga(cargar);
   const porId = useMemo(() => new Map((indice?.normas ?? []).map((norma) => [norma.id, norma])), [indice]);
@@ -177,6 +179,7 @@ function EvaluacionesDeOrganizacion({ api, organizacion, indice, errorIndice, es
             organizacion={organizacion}
             indice={indice}
             errorIndice={errorIndice}
+            preseleccion={preseleccion}
             alCrear={(creada) => { historial.recargar(); alAbrir(creada.id); }}
           />
         )}
@@ -197,10 +200,16 @@ function EvaluacionesDeOrganizacion({ api, organizacion, indice, errorIndice, es
   );
 }
 
-function NuevaEvaluacion({ api, organizacion, indice, errorIndice, alCrear }) {
-  const [familiaId, cambiarFamiliaId] = useState(null);
-  const [normaId, cambiarNormaId] = useState("");
+function NuevaEvaluacion({ api, organizacion, indice, errorIndice, preseleccion, alCrear }) {
+  const [familiaId, cambiarFamiliaId] = useState(preseleccion?.familiaId ?? null);
+  const [normaId, cambiarNormaId] = useState(preseleccion?.normaId ? String(preseleccion.normaId) : "");
   const [estado, cambiarEstado] = useState({ enviando: false, error: "" });
+
+  useEffect(() => {
+    if (!preseleccion) return;
+    if (preseleccion.familiaId) cambiarFamiliaId(preseleccion.familiaId);
+    if (preseleccion.normaId) cambiarNormaId(String(preseleccion.normaId));
+  }, [preseleccion]);
 
   if (errorIndice) return <p className="error" role="alert">{errorIndice}</p>;
   if (!indice) return <p role="status">Cargando normas…</p>;
@@ -226,6 +235,7 @@ function NuevaEvaluacion({ api, organizacion, indice, errorIndice, alCrear }) {
   return (
     <form className="formulario" onSubmit={enviar} noValidate>
       <h3>Nueva evaluación</h3>
+      {preseleccion?.aviso && <p className="nota" role="status">{preseleccion.aviso}</p>}
       <p className="ayuda">Cada evaluación es nueva y las anteriores no cambian: así queda el historial.</p>
       <div className="campos">
         {indice.familias.length > 1 && (

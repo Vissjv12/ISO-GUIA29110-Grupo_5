@@ -124,3 +124,15 @@ Jordy coordina la instalación en otro equipo por alguien ajeno a la implementac
 SO, versión de Docker, paquete/commit, pasos, tiempos y resultados de login, catálogo, evaluación,
 PDF y reinicio. Adjuntar evidencia y observaciones en E16. Este manual y las pruebas locales no
 representan por sí solos un resultado conforme de RNF-06.
+
+## 10. Puerto e identidad de instalación
+
+ISO_GUIA_PUERTO es la entrada desde el navegador; Docker la dirige al puerto 8000 del contenedor.
+Puede usarse 8080 si está libre. COMPOSE_PROJECT_NAME identifica también el volumen: conservar el
+mismo nombre mantiene los datos. Cambiar solo el puerto no cambia contraseñas ni crea una base nueva.
+Un 401 tras arrancar puede indicar que .env no coincide con cuentas de un volumen anterior. Conservar
+la configuración original o recuperar acceso desde el administrador; no eliminar el volumen para probar.
+Para una copia nueva e independiente se puede elegir otro nombre de proyecto, dejando claro que empieza
+con datos separados. No regenerar .env de una instalación existente como si cambiase sus contraseñas.
+Con cuentas ya creadas se puede iniciar desde VS Code con docker compose up --build -d --wait y detener
+con docker compose stop. Estos comandos no ejecutan el alta inicial del docente de iniciar.bat.

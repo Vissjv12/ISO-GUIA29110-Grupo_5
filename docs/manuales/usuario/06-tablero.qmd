@@ -100,6 +100,21 @@ respuesta, igual que en la lista de verificación.
 
 ![Detalle de la norma 29110-4-1](capturas/06-04-detalle-norma.png){#fig-detalle-norma width=100%}
 
+### Aviso de ítems «Cumple» sin evidencia {#sec-aviso-sin-evidencia}
+
+Si algún ítem está respondido como **Cumple** y no tiene ninguna evidencia adjunta, el detalle muestra, debajo del
+cumplimiento, un aviso como «3 ítems en «Cumple» no tienen evidencia adjunta» (@fig-aviso-sin-evidencia). **Ver
+cuáles** despliega el código, el enunciado y el apartado de cada uno, para que su responsable adjunte la evidencia
+(@sec-detalle-item).
+
+![Aviso de tres ítems en «Cumple» sin evidencia](capturas/06-07-aviso-sin-evidencia.png){#fig-aviso-sin-evidencia width=100%}
+
+::: {.callout-note}
+**Nota.** Es solo un aviso: no cambia el porcentaje, el estado ni el reporte en PDF, y no impide marcar un ítem
+como «Cumple». Esos ítems siguen contando como cumplidos en el cálculo. Cuando adjunte la evidencia y pulse
+**Actualizar**, el aviso se reduce o desaparece.
+:::
+
 ## Brechas y acciones de mejora {#sec-brechas}
 
 Una **brecha** es un ítem respondido como **Parcial** o **No cumple**: una práctica que la organización todavía
@@ -144,7 +159,7 @@ ambos. Mientras hay un filtro activo, el título indica cuántas brechas se ven 
 ::: {.callout-note}
 **Nota.** El filtro solo cambia lo que se ve en pantalla: no modifica las respuestas ni el porcentaje, y el reporte en
 PDF sigue incluyendo todas las brechas (@sec-reportes). Si pulsa **Actualizar** y una opción ya no tiene brechas, ese
-filtro vuelve a «Todos».
+filtro vuelve a «Todos» y no se aplica de nuevo por sí solo si esa brecha reaparece: hay que elegirlo otra vez.
 :::
 
 ## Historial de evaluaciones {#sec-historial}

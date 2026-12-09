@@ -64,62 +64,66 @@ export function Admin({ sesion }) {
     await ejecutar(async () => { const nueva = await api.crearFamilia(datos); setFamilia(String(nueva.id)); form.reset(); }, "Familia creada; puede importar sus fichas.");
   }
   const campo = (nombre, valor) => setUsuario(actual => ({ ...actual, [nombre]: valor }));
-  return <main className="admin-modulo">
-    <h1>Administración</h1>
-    <p>Gestiona cuentas y publica fichas de normas. Las importaciones conservan las versiones anteriores.</p>
+  return <main className="modulo admin-modulo">
+    <div className="encabezado"><h1>Administración</h1></div>
+    <p className="introduccion-modulo">Gestiona cuentas y publica fichas de normas. Las importaciones conservan las versiones anteriores.</p>
     {estado.error && <p role="alert" className="error">{estado.error}</p>}
-    {estado.mensaje && <p role="status">{estado.mensaje}</p>}
-    <fieldset disabled={estado.ocupado}>
+    {estado.mensaje && <p className="exito" role="status">{estado.mensaje}</p>}
+    <fieldset className="tarjeta" disabled={estado.ocupado}>
       <legend>Usuarios</legend>
-      <form onSubmit={guardar} className="admin-form">
+      <form onSubmit={guardar} className="formulario admin-form">
         <h2>{id ? "Editar usuario" : "Crear usuario"}</h2>
         <label>Nombre<input required value={usuario.nombre} onChange={e => campo("nombre", e.target.value)} /></label>
         <label>Correo<input required type="email" value={usuario.correo} onChange={e => campo("correo", e.target.value)} /></label>
         <label>Contraseña {id && "(vacía para conservarla)"}<input type="password" autoComplete="new-password" minLength={8} required={!id} value={usuario.password} onChange={e => campo("password", e.target.value)} /></label>
         <label>Rol<select aria-label="Rol" value={usuario.rol} onChange={e => campo("rol", e.target.value)}><option value="admin">Administrador</option><option value="evaluador">Evaluador</option><option value="consultor">Consultor</option></select></label>
-        <label><input type="checkbox" checked={usuario.habilitado} onChange={e => campo("habilitado", e.target.checked)} /> Cuenta habilitada</label>
-        <button type="submit">Guardar usuario</button>
-        {id && <button type="button" onClick={() => { setId(null); setUsuario(vacio); }}>Cancelar edición</button>}
+        <label className="admin-casilla"><input type="checkbox" checked={usuario.habilitado} onChange={e => campo("habilitado", e.target.checked)} /> Cuenta habilitada</label>
+        <div className="acciones">
+          <button className="primario" type="submit">Guardar usuario</button>
+          {id && <button type="button" onClick={() => { setId(null); setUsuario(vacio); }}>Cancelar edición</button>}
+        </div>
       </form>
-      <ul>{usuarios.map(u => <li key={u.id} className="admin-usuario"><span>{u.nombre} · {u.correo} · {u.rol} · {u.habilitado ? "Habilitado" : "Deshabilitado"}</span>
+      <ul className="admin-lista">{usuarios.map(u => <li key={u.id} className="admin-fila"><span>{u.nombre} · {u.correo} · {u.rol} · {u.habilitado ? "Habilitado" : "Deshabilitado"}</span>
         <button type="button" onClick={() => { setId(u.id); setUsuario({ ...u, password: "" }); }}>Editar {u.nombre}</button>
-        {u.id !== sesion.usuario.id && u.habilitado && <button type="button" onClick={() => {
+        {u.id !== sesion.usuario.id && u.habilitado && <button type="button" className="peligro" onClick={() => {
           if (window.confirm(`¿Deshabilitar el acceso de ${u.nombre}?`)) ejecutar(() => api.deshabilitarUsuario(u.id), "Acceso deshabilitado; se conserva el historial.");
         }}>Deshabilitar {u.nombre}</button>}
       </li>)}</ul>
     </fieldset>
-    <fieldset disabled={estado.ocupado}><legend>Familias y fichas</legend>
-      {familia && <form key={`${familia}-${familias.find(f => String(f.id) === familia)?.nombre}`} className="admin-form" onSubmit={e => {
+    <fieldset className="tarjeta" disabled={estado.ocupado}><legend>Familias y fichas</legend>
+      {familia && <form key={`${familia}-${familias.find(f => String(f.id) === familia)?.nombre}`} className="formulario admin-form" onSubmit={e => {
         e.preventDefault(); const datos = Object.fromEntries(new FormData(e.currentTarget));
         ejecutar(async () => { await api.editarFamilia(familia, datos); setFichaEditada(null); setTexto(""); }, "Familia actualizada; historial conservado.");
       }}><h2>Editar familia seleccionada</h2>
         <label>Nuevo nombre<input name="nombre" required defaultValue={familias.find(f => String(f.id) === familia)?.nombre} /></label>
         <label>Nueva descripción<input name="descripcion" defaultValue={familias.find(f => String(f.id) === familia)?.descripcion} /></label>
-        <button type="submit">Guardar familia</button>
-        <button type="button" onClick={() => { if (window.confirm("¿Eliminar familia y todo su contenido no evaluado?")) ejecutar(() => api.eliminarFamilia(familia), "Familia eliminada."); }}>Eliminar familia</button>
+        <div className="acciones">
+          <button className="primario" type="submit">Guardar familia</button>
+          <button className="peligro" type="button" onClick={() => { if (window.confirm("¿Eliminar familia y todo su contenido no evaluado?")) ejecutar(() => api.eliminarFamilia(familia), "Familia eliminada."); }}>Eliminar familia</button>
+        </div>
       </form>}
-      <form onSubmit={crearFamilia} className="admin-form"><h2>Crear familia</h2>
+      <form onSubmit={crearFamilia} className="formulario admin-form"><h2>Crear familia</h2>
         <label>Nombre de familia<input name="nombre" required /></label>
-        <label>Descripción<input name="descripcion" /></label><button type="submit">Crear familia</button>
+        <label>Descripción<input name="descripcion" /></label><button className="primario" type="submit">Crear familia</button>
       </form>
-      <form className="admin-form" onSubmit={e => { e.preventDefault(); ejecutar(() => api.importar(familia, texto, tipo), "Ficha publicada. Puedes consultarla en Biblioteca."); }}>
+      <form className="formulario admin-form" onSubmit={e => { e.preventDefault(); ejecutar(() => api.importar(familia, texto, tipo), "Ficha publicada. Puedes consultarla en Biblioteca."); }}>
         <h2>Importar o actualizar una ficha</h2>
         <label>Familia<select aria-label="Familia" required value={familia} onChange={e => setFamilia(e.target.value)}><option value="">Seleccione una familia</option>{familias.map(f => <option key={f.id} value={f.id}>{f.nombre}</option>)}</select></label>
         <label>Formato<select aria-label="Formato" value={tipo} onChange={e => setTipo(e.target.value)}><option value="application/json">JSON</option><option value="application/yaml">YAML</option></select></label>
         <label>Ficha<textarea aria-label="Ficha" rows={12} required value={texto} onChange={e => setTexto(e.target.value)} spellCheck={false} /></label>
         <p>La ficha debe cumplir el esquema v1.0 e incluir al menos cinco ítems. Su familia debe coincidir con la seleccionada.</p>
-        <button type="submit">Validar y publicar ficha</button>
+        <button className="primario" type="submit">Validar y publicar ficha</button>
       </form>
       <h2>Contenido de la familia seleccionada</h2>
-      <ul>{normas.map(n => <li key={n.codigo}>{n.codigo} · {n.titulo_resumido}
+      <ul className="admin-lista">{normas.map(n => <li key={n.codigo} className="admin-fila"><span>{n.codigo} · {n.titulo_resumido}</span>
         <button type="button" onClick={() => ejecutar(() => abrirFicha(n.codigo), "Ficha cargada en el editor; modifica y publica una versión.")}>Editar {n.codigo}</button>
-        <button type="button" onClick={() => retirar(n.codigo)}>Eliminar {n.codigo}</button>
+        <button type="button" className="peligro" onClick={() => retirar(n.codigo)}>Eliminar {n.codigo}</button>
       </li>)}</ul>
       {fichaEditada && <section><h3>Apartados e ítems de {fichaEditada.codigo}</h3>
         <p>Para editarlos, cambia la ficha del editor y publica una nueva versión.</p>
         {fichaEditada.apartados.map(a => <div key={a.codigo}><strong>{a.codigo} · {a.nombre}</strong>
-          <button type="button" onClick={() => retirar(fichaEditada.codigo, a.codigo)}>Eliminar apartado {a.codigo}</button>
-          <ul>{a.items.map(i => <li key={i.codigo}>{i.codigo} · {i.enunciado}<button type="button" onClick={() => retirar(fichaEditada.codigo, a.codigo, i.codigo)}>Eliminar ítem {i.codigo}</button></li>)}</ul>
+          <button type="button" className="peligro" onClick={() => retirar(fichaEditada.codigo, a.codigo)}>Eliminar apartado {a.codigo}</button>
+          <ul className="admin-lista">{a.items.map(i => <li className="admin-fila" key={i.codigo}><span>{i.codigo} · {i.enunciado}</span><button type="button" className="peligro" onClick={() => retirar(fichaEditada.codigo, a.codigo, i.codigo)}>Eliminar ítem {i.codigo}</button></li>)}</ul>
         </div>)}
       </section>}
     </fieldset>
