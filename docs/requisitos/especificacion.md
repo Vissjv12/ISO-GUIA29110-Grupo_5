@@ -85,7 +85,7 @@ confirma o ajusta como responsable de esos requisitos y luego verifica la especi
 
 **Medición de RNF-07.** El contraste mínimo del texto es 4,5:1 para texto normal y 3:1 para texto grande, conforme al [criterio 1.4.3 de WCAG 2.2 AA](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
 
-**Seguimiento de RF-08.** Andrés propone y comprueba el criterio y caso para descripción vacía según el tipo de evidencia. El archivo y el enlace deben probarse por separado. Julio incorpora el texto al recibir la confirmación de QA. Véase el [dictamen E06 del PR #57](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/57).
+**Seguimiento de RF-08.** Se propone exigir una descripción no vacía para los enlaces. Si se omite o solo contiene espacios, la API devuelve 422 y no guarda la evidencia (CP-EVAL-09). Para los archivos válidos se propone que la descripción sea opcional. Si se omite o queda vacía, se usa el nombre de archivo para mostrarlo o «Archivo adjunto» si el nombre no está disponible (CP-EVAL-16). El criterio de aceptación se actualizará cuando QA confirme la propuesta. [Verificación independiente](../pruebas/resultados/2026-12-09-verificacion-julio-b1-rf08.md) · [Dictamen E06](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/57).
 
 ## 5. Reglas de negocio
 - Cumplimiento (%) = (C + 0,5·P) / (T − NA) × 100. Casos límite y redondeo: `docs/adr/0002-reglas-calculo.md`.
