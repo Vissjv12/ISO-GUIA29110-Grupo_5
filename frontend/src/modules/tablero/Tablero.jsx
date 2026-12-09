@@ -4,6 +4,7 @@ import { crearCliente } from "../checklist/cliente.mjs";
 import { AvisoDemostracion, BarraConteos, Cifra, Estado } from "../checklist/componentes.jsx";
 import {
   brechasConDetalle,
+  cumpleSinEvidencia,
   datosHistorial,
   datosPorApartado,
   datosPorNorma,
@@ -197,6 +198,7 @@ function PanelEvaluacion({ api, sesion, organizacionId, evaluacionId, alElegir, 
       {resumen.porcentaje === null && (
         <p className="ayuda">Todos los ítems de esta norma están marcados como «No aplica», así que no se calcula un porcentaje.</p>
       )}
+      <AvisoSinEvidencia resumen={resumen} />
 
       <GraficoBarras
         titulo="Cumplimiento por apartado"
@@ -209,6 +211,33 @@ function PanelEvaluacion({ api, sesion, organizacionId, evaluacionId, alElegir, 
 
       <Historial api={api} organizacionId={organizacionId} normaId={resumen.norma.id} actual={evaluacionId} alElegir={alElegir} />
     </section>
+  );
+}
+
+/**
+ * Aviso de los ítems en «Cumple» sin ninguna evidencia (CP-M5-13). No cambia el porcentaje ni el estado: la fórmula de la
+ * guía (§4.5) no pide evidencia. Solo deja ver qué ítems conviene respaldar.
+ */
+function AvisoSinEvidencia({ resumen }) {
+  const sinEvidencia = useMemo(() => cumpleSinEvidencia(resumen), [resumen]);
+  if (sinEvidencia.length === 0) return null;
+  return (
+    <div className="nota" role="note">
+      <p>
+        {sinEvidencia.length === 1
+          ? "1 ítem en «Cumple» no tiene evidencia adjunta."
+          : `${sinEvidencia.length} ítems en «Cumple» no tienen evidencia adjunta.`}
+        {" "}El porcentaje {sinEvidencia.length === 1 ? "lo cuenta como cumplido" : "los cuenta como cumplidos"}; este aviso no lo cambia.
+      </p>
+      <details>
+        <summary>Ver cuáles</summary>
+        <ul>
+          {sinEvidencia.map(({ item, enunciado, apartado }) => (
+            <li key={item}><span className="codigo">{item}</span> {enunciado} <span className="ayuda">({apartado})</span></li>
+          ))}
+        </ul>
+      </details>
+    </div>
   );
 }
 
