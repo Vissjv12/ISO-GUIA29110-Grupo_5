@@ -10,12 +10,17 @@
   --papel: #fff;
 }
 
-.admin-modulo, .admin-nav { max-width: 1100px; margin: 1rem auto; padding: 1rem; }
-.admin-form { display: grid; gap: .8rem; max-width: 760px; margin-bottom: 1.5rem; }
-.admin-modulo fieldset { margin: 1rem 0; border: 1px solid #a8bcd4; padding: 1rem; min-width: 0; }
-.admin-modulo textarea { width: 100%; font: .9rem/1.5 monospace; resize: vertical; }
-.admin-usuario { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .7rem 0; }
-.admin-usuario span { flex: 1 1 280px; overflow-wrap: anywhere; }
+.admin-form { max-width: 760px; margin-bottom: 1.5rem; }
+.admin-modulo fieldset { min-inline-size: 0; }
+.admin-modulo legend { font-weight: 700; padding: 0 .35rem; }
+.admin-modulo textarea { border-color: var(--borde-control); font: .9rem/1.5 monospace; }
+.admin-casilla { display: flex; align-items: center; }
+.admin-casilla input { width: auto; }
+.admin-lista { list-style: none; padding: 0; }
+.admin-fila { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .7rem 0; border-bottom: 1px solid var(--linea); }
+.admin-fila span { flex: 1 1 250px; min-width: 0; overflow-wrap: anywhere; }
+.admin-modulo .peligro { color: #912920; border-color: #912920; }
+.admin-modulo .peligro:hover { background: #fbeceb; }
 .admin-nav { display: flex; gap: .5rem; }
 
 * { box-sizing: border-box; }

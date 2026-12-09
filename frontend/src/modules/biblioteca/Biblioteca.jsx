@@ -25,7 +25,7 @@ export function Biblioteca({ sesion = null, foco = null, alAbrirEvaluacion = nul
   const activa = familias?.find(({ id }) => id === familiaId) ?? familias?.[0];
 
   return (
-    <main className="biblioteca">
+    <main className="biblioteca modulo">
       <div className="encabezado">
         <h1>Biblioteca de normas</h1>
         {activa && (
