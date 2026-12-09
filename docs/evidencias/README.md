@@ -1,5 +1,8 @@
 # Carpeta de evidencias del Perfil Básico — índice
 
+Para la demostración, abre la [vista navegable de evidencias por fase PDCA](estado-pdca.html)
+desde una copia local de `docs/`. Permite filtrar por fase, buscar evidencias y abrir sus fuentes.
+
 Entregable 4 de la Tabla 9 («enunciado, plan, actas, solicitudes de cambio, informe de pruebas y acta de
 aceptación»). Se entrega `docs/` exportada a PDF. Este índice relaciona cada ítem de la Tabla 7 con su archivo
 y registra qué tan lista está cada evidencia.

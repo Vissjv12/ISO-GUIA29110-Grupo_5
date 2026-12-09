@@ -51,4 +51,4 @@
 | RNF-04 | — | Andrés | E07a §4–7; E07b §2 |  | CP-RNF-04 | Caso escrito; sin ejecutar |  |
 | RNF-05 | — | Todos | E07a §4–7; E07b §2 |  | CP-RNF-05 | Caso escrito el 2026-12-07; sin ejecutar |  |
 | RNF-06 | — | Ricardo / Jordy | E07a §4–7; E07b §2 |  | CP-RNF-06, CP-BASE-18 | Caso escrito el 2026-12-07; sin ejecutar (depende del manual técnico) |  |
-| RNF-07 | —; M1–M3 | Julio | E07a §4–7; E07b §2 | `frontend/src/styles.css` | CP-M1-03 | Parcial: activación por teclado, foco en ficha y ancho móvil comprobados | [Captura](../evidencias/m1-mapa-demo.png) |
+| RNF-07 | —; M1–M3 | Julio | E07a §4–7; E07b §2 | `frontend/src/styles.css` | CP-M1-03 | Contraste y foco comprobados en modo demo con Chrome, en escritorio y móvil. Mínimo medido: 4,6075:1 en los estados probados. | [Procedimiento y resultados](resultados/2026-12-08-contraste-m1-m3.md) |
