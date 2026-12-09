@@ -120,15 +120,25 @@ function Catalogo({ familia, sesion, foco, alAbrirEvaluacion }) {
               <section key={grupo}>
                 <h3>{grupo}</h3>
                 <ul>
-                  {partes.map((parte) => (
-                    <li key={parte.id}>
-                      <button className="parte" data-codigo={parte.codigo} type="button" onClick={() => abrirDesdeCatalogo(parte.codigo)}>
-                        <span className="codigo">{parte.codigo}</span>
-                        <strong>{parte.titulo_resumido}</strong>
-                        <span className="edicion">{parte.edicion}</span>
-                      </button>
-                    </li>
-                  ))}
+                  {partes.map((parte) => {
+                    const matchNota = typeof parte.edicion === "string" ? parte.edicion.match(/^([^(]+?)\s*(\(.+\))$/) : null;
+                    const edicionCorta = matchNota ? matchNota[1].trim() : parte.edicion;
+                    const notaEdicion = matchNota ? matchNota[2].slice(1, -1) : "";
+                    return (
+                      <li key={parte.id}>
+                        <button className="parte" data-codigo={parte.codigo} type="button" onClick={() => abrirDesdeCatalogo(parte.codigo)}>
+                          <span className="codigo">{parte.codigo}</span>
+                          <strong className="parte-titulo">{parte.titulo_resumido}</strong>
+                          <span className="edicion">
+                            {edicionCorta}
+                            {notaEdicion && (
+                              <span className="info-edicion" title={notaEdicion} aria-label={notaEdicion}>ⓘ</span>
+                            )}
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
                 </ul>
               </section>
             ))}

@@ -12,6 +12,7 @@ export function ListaVerificacion({ api, evaluacionId, escribe, alActualizar, al
   const [errorGeneral, cambiarErrorGeneral] = useState("");
   const [errores, cambiarErrores] = useState({});
   const [soloPendientes, cambiarSoloPendientes] = useState(false);
+  const [abiertos, cambiarAbiertos] = useState(null);
   const titulo = useRef(null);
   const listaCargada = Boolean(resumen);
   const secuencia = useRef(0);
@@ -34,9 +35,18 @@ export function ListaVerificacion({ api, evaluacionId, escribe, alActualizar, al
   useEffect(() => {
     cambiarResumen(null);
     cambiarErrores({});
+    cambiarAbiertos(null);
     refrescar();
     return () => { secuencia.current++; };
   }, [refrescar]);
+
+  useEffect(() => {
+    if (resumen && abiertos === null) {
+      // Abre el primer apartado con pendientes (o el primero) para evitar fatiga de scroll en normas largas.
+      const primeroConPendientes = resumen.apartados.find((a) => a.items.some((i) => i.valor === null)) ?? resumen.apartados[0];
+      cambiarAbiertos(new Set(primeroConPendientes ? [primeroConPendientes.codigo] : []));
+    }
+  }, [resumen, abiertos]);
 
   useEffect(() => {
     if (listaCargada) titulo.current?.focus();
@@ -64,6 +74,19 @@ export function ListaVerificacion({ api, evaluacionId, escribe, alActualizar, al
   const respondidos = itemsRespondidos(conteos);
   const total = totalDeItems(conteos);
 
+  const todosAbiertos = Boolean(abiertos && resumen.apartados.length > 0 && resumen.apartados.every((a) => abiertos.has(a.codigo)));
+  function alternarTodos() {
+    cambiarAbiertos(todosAbiertos ? new Set() : new Set(resumen.apartados.map((a) => a.codigo)));
+  }
+  function alternarApartado(codigo, estaAbierto) {
+    cambiarAbiertos((prev) => {
+      const siguiente = new Set(prev ?? []);
+      if (estaAbierto) siguiente.add(codigo);
+      else siguiente.delete(codigo);
+      return siguiente;
+    });
+  }
+
   return (
     <section className="lista" aria-labelledby="titulo-lista">
       <div className="lista-resumen">
@@ -82,6 +105,9 @@ export function ListaVerificacion({ api, evaluacionId, escribe, alActualizar, al
           <button type="button" aria-pressed={soloPendientes} onClick={() => cambiarSoloPendientes(!soloPendientes)}>
             Solo pendientes
           </button>
+          <button type="button" onClick={alternarTodos}>
+            {todosAbiertos ? "Contraer procesos" : "Expandir todos"}
+          </button>
           <button type="button" onClick={alVerTablero}>Ver tablero</button>
           <button type="button" onClick={alCerrar}>Cerrar lista</button>
         </div>
@@ -94,11 +120,22 @@ export function ListaVerificacion({ api, evaluacionId, escribe, alActualizar, al
 
       {resumen.apartados.map((apartado) => {
         const visibles = soloPendientes ? apartado.items.filter((item) => item.valor === null) : apartado.items;
+        const contestadosApartado = apartado.items.filter((item) => item.valor !== null).length;
+        const estaAbierto = soloPendientes ? visibles.length > 0 : Boolean(abiertos?.has(apartado.codigo));
         return (
-          <details className="apartado" key={apartado.codigo} open>
+          <details
+            className="apartado"
+            key={apartado.codigo}
+            open={estaAbierto}
+            onToggle={(e) => { if (!soloPendientes) alternarApartado(apartado.codigo, e.currentTarget.open); }}
+          >
             <summary>
-              <span className="codigo">{apartado.codigo}</span> {apartado.nombre}
-              <span className="apartado-porcentaje">{formatearPorcentaje(apartado.porcentaje)}</span>
+              <span className="codigo">{apartado.codigo}</span>
+              <span className="apartado-titulo">{apartado.nombre}</span>
+              <span className="apartado-meta">
+                <span className="apartado-progreso">{contestadosApartado}/{apartado.items.length} respondidos</span>
+                <span className="apartado-porcentaje">{formatearPorcentaje(apartado.porcentaje)}</span>
+              </span>
             </summary>
             {visibles.length === 0 ? (
               <p className="ayuda">No hay ítems pendientes en este apartado.</p>
@@ -135,18 +172,21 @@ function Item({ item, api, escribe, error, alGuardar, alCambiarEvidencias }) {
       </div>
       <fieldset className="respuesta" disabled={!escribe}>
         <legend className="solo-lectores">Respuesta del ítem {item.codigo}</legend>
-        {VALORES.map(({ valor, etiqueta }) => (
-          <label className="opcion" key={valor}>
-            <input
-              type="radio"
-              name={nombre}
-              value={valor}
-              checked={item.valor === valor}
-              onChange={() => alGuardar(item, valor)}
-            />
-            <span>{etiqueta}</span>
-          </label>
-        ))}
+        <div className="segmentado" role="radiogroup" aria-label={`Respuesta del ítem ${item.codigo}`}>
+          {VALORES.map(({ valor, etiqueta }) => (
+            <label className={`opcion opcion-${valor.toLowerCase()}`} key={valor}>
+              <input
+                type="radio"
+                name={nombre}
+                value={valor}
+                checked={item.valor === valor}
+                onChange={() => alGuardar(item, valor)}
+              />
+              <span className="radio-indicador" aria-hidden="true" />
+              <span>{etiqueta}</span>
+            </label>
+          ))}
+        </div>
         {escribe && item.valor && (
           <button type="button" className="enlace" onClick={() => alGuardar(item, null)}>Quitar respuesta</button>
         )}

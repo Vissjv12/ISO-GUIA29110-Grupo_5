@@ -42,8 +42,16 @@ function Pantalla({ sesion, foco, alCambiarFoco, alAbrirLista }) {
         <h1>Tablero de cumplimiento</h1>
       </div>
       <p className="introduccion-modulo">
-        Resultado de la aplicación de las normas en una organización. Las cifras vienen del sistema y siguen las reglas del ADR 0002.
+        Resultado de la aplicación de las normas en una organización. Las cifras se calculan automáticamente a partir de las respuestas registradas.
       </p>
+      <details className="ayuda-calculo">
+        <summary>¿Cómo se calcula el cumplimiento?</summary>
+        <p>
+          Por norma: <strong>[(Cumple + 0,5 × Parcial) / (Total − No aplica)] × 100</strong>, truncado a un decimal.
+          Los ítems sin responder cuentan como no cumplidos. Estados: 0 % (sin respuestas) <em>No iniciado</em>, &lt; 40 % <em>En inicio</em>,
+          40–79,9 % <em>En progreso</em>, 80–99,9 % <em>Casi conforme</em> y 100 % <em>Conforme</em>.
+        </p>
+      </details>
 
       <section className="tarjeta" aria-label="Qué mostrar">
         {(organizaciones.error || indice.error) && <p className="error" role="alert">{organizaciones.error ?? indice.error}</p>}
@@ -292,39 +300,44 @@ function Historial({ api, organizacionId, normaId, actual, alElegir }) {
       <h3 id="titulo-historial">Historial de esta norma</h3>
       {error && <p className="error" role="alert">{error}</p>}
       {!datos && !error && <p role="status">Cargando el historial…</p>}
-      {datos?.length === 1 && <p className="ayuda">Es la única evaluación de esta norma. Cuando haya otra, aquí se verá la comparación.</p>}
+      {datos?.length === 1 && (
+        <p className="vacio historial-unico">
+          Solo existe una evaluación registrada para esta norma ({formatearFecha(datos[0].fecha)} · {formatearPorcentaje(datos[0].porcentaje)}).
+          Cuando registres una nueva evaluación, aquí aparecerá el gráfico comparativo en el tiempo.
+        </p>
+      )}
+      {datos?.length > 1 && (
+        <GraficoBarras
+          titulo="Cumplimiento en el tiempo"
+          descripcion="De la evaluación más antigua a la más reciente."
+          datos={datosHistorial(datos).map((d, posicion) => ({ ...d, nombre: `${d.fecha} (n.º ${posicion + 1})` }))}
+          categoria="nombre"
+          encabezadoCategoria="Evaluación"
+          horizontal={false}
+          alElegir={(dato) => alElegir(dato.evaluacionId)}
+        />
+      )}
       {datos?.length > 0 && (
-        <>
-          <GraficoBarras
-            titulo="Cumplimiento en el tiempo"
-            descripcion="De la evaluación más antigua a la más reciente."
-            datos={datosHistorial(datos).map((d, posicion) => ({ ...d, nombre: `${d.fecha} (n.º ${posicion + 1})` }))}
-            categoria="nombre"
-            encabezadoCategoria="Evaluación"
-            horizontal={false}
-            alElegir={(dato) => alElegir(dato.evaluacionId)}
-          />
-          <div className="tabla-contenedor">
-            <table className="tabla">
-              <caption className="solo-lectores">Evaluaciones de esta norma, de la más reciente a la más antigua</caption>
-              <thead><tr><th scope="col">Fecha</th><th scope="col">Cumplimiento</th><th scope="col">Estado</th><th scope="col"><span className="solo-lectores">Acción</span></th></tr></thead>
-              <tbody>
-                {datos.map((evaluacion) => (
-                  <tr key={evaluacion.id} aria-current={evaluacion.id === actual ? "true" : undefined}>
-                    <th scope="row">{formatearFecha(evaluacion.fecha)}</th>
-                    <td>{formatearPorcentaje(evaluacion.porcentaje)}</td>
-                    <td><Estado valor={evaluacion.estado} /></td>
-                    <td>
-                      <button type="button" aria-pressed={evaluacion.id === actual} onClick={() => alElegir(evaluacion.id)}>
-                        {evaluacion.id === actual ? "Mostrando" : "Ver este resultado"}
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </>
+        <div className="tabla-contenedor">
+          <table className="tabla">
+            <caption className="solo-lectores">Evaluaciones de esta norma, de la más reciente a la más antigua</caption>
+            <thead><tr><th scope="col">Fecha</th><th scope="col">Cumplimiento</th><th scope="col">Estado</th><th scope="col"><span className="solo-lectores">Acción</span></th></tr></thead>
+            <tbody>
+              {datos.map((evaluacion) => (
+                <tr key={evaluacion.id} aria-current={evaluacion.id === actual ? "true" : undefined}>
+                  <th scope="row">{formatearFecha(evaluacion.fecha)}</th>
+                  <td>{formatearPorcentaje(evaluacion.porcentaje)}</td>
+                  <td><Estado valor={evaluacion.estado} /></td>
+                  <td>
+                    <button type="button" aria-pressed={evaluacion.id === actual} onClick={() => alElegir(evaluacion.id)}>
+                      {evaluacion.id === actual ? "Mostrando" : "Ver este resultado"}
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </section>
   );
