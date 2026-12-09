@@ -12,6 +12,8 @@ export function ListaVerificacion({ api, evaluacionId, escribe, alActualizar, al
   const [errorGeneral, cambiarErrorGeneral] = useState("");
   const [errores, cambiarErrores] = useState({});
   const [soloPendientes, cambiarSoloPendientes] = useState(false);
+  const titulo = useRef(null);
+  const listaCargada = Boolean(resumen);
   const secuencia = useRef(0);
   const avisar = useRef(alActualizar);
   avisar.current = alActualizar;
@@ -35,6 +37,10 @@ export function ListaVerificacion({ api, evaluacionId, escribe, alActualizar, al
     refrescar();
     return () => { secuencia.current++; };
   }, [refrescar]);
+
+  useEffect(() => {
+    if (listaCargada) titulo.current?.focus();
+  }, [listaCargada]);
 
   /** Guarda el valor (y, si se envían, los campos del detalle). Devuelve true si la API lo aceptó. */
   async function guardar(item, valor, campos = {}) {
@@ -62,7 +68,7 @@ export function ListaVerificacion({ api, evaluacionId, escribe, alActualizar, al
     <section className="lista" aria-labelledby="titulo-lista">
       <div className="lista-resumen">
         <div>
-          <h2 id="titulo-lista">{nombreNorma(norma)}</h2>
+          <h2 id="titulo-lista" ref={titulo} tabIndex={-1}>{nombreNorma(norma)}</h2>
           <p>{organizacion.nombre} · {formatearFecha(evaluacion.fecha)} · Evaluador: {evaluacion.evaluador}</p>
         </div>
         <div className="lista-avance" aria-live="polite">
