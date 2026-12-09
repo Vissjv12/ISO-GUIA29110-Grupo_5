@@ -94,7 +94,8 @@ RNF-01 a RNF-07, y el requisito RF-16 del equipo (selección de la familia activ
 extensibilidad que pide la sección 4.1. Quedan fuera la redistribución de documentos ISO de pago, la
 certificación real de organizaciones y el procesamiento de pagos (E01 §3). M6 exporta a PDF; la hoja de cálculo
 queda fuera del plan (ADR 0003). El escenario académico acordado es SoftAndes S.A.S., una organización ficticia
-de cuatro personas que aplica el Perfil Básico (E01 §1). La sección 8 detalla el estado de implementación.
+de cuatro personas que aplica el Perfil Básico (E01 §1). La biblioteca integrada contiene las 14 fichas de la
+Tabla 6. SoftAndes obtuvo 90,0 % («Casi conforme») al evaluar los 72 ítems de 29110-5-1-2. [Reporte E19](../entrega/reporte-softandes-29110-5-1-2.pdf).
 
 **Metodología.** El equipo gestiona su proyecto con el Perfil Básico de ISO/IEC 29110 (procesos GP e IS).
 El ciclo de vida acordado es ágil incremental, con entregas por pull request (PR) y revisión por hitos (E02 §1).
@@ -107,9 +108,9 @@ evidencia está en la carpeta `docs/` del repositorio. La sección 9 de este inf
 
 **Verificación:** Andrés Cedeño (QA) · **Validación:** Ricardo Lainez (CL simulado), E06
 
-**Estado de la especificación al 2026-12-07.** Andrés verificó E05 v0.4 con observaciones en el
-[PR #43](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/43). La validación con el cliente simulado
-y el registro de su decisión en E06 siguen pendientes.
+**Estado de la especificación al 2026-12-09.** Andrés verificó E05 v0.4 con observaciones y confirmó la v0.5
+para la sesión con el cliente simulado. Ricardo validó E05 v0.5 con observaciones el 8 de diciembre.
+El resultado y su seguimiento constan en [E06 v0.6](../requisitos/validacion.md). E05 v0.6 sigue como propuesta.
 
 ### 3.1 Usuarios y roles
 
@@ -167,21 +168,23 @@ los completa y el CL los aprobó el 2026-12-05:
 - **Todo NA:** el porcentaje queda nulo, el estado es «No aplica» y el tablero y el reporte muestran «—».
 - **Exactitud:** el estado se calcula con el valor exacto (fracciones, no coma flotante) y el porcentaje se
   muestra truncado a un decimal. Así «En inicio» nunca aparece junto a «40,0 %».
-- **Agregación:** el porcentaje de una norma pondera por ítem. El de una organización es el promedio simple de
+- **Agregación:** el porcentaje de una norma se calcula sobre todos sus ítems aplicables. El de una organización es el promedio simple de
   sus normas evaluadas, excluyendo las que no aplican. El CL aprobó el 2026-12-07 la evaluación más reciente de
   cada norma, por fecha y luego por ID mayor, incluso si está vacía. Una evaluación nueva sin respuestas aporta
-  0 % y «No iniciado». Las anteriores siguen en el historial. Queda pendiente decidir el tratamiento de un
-  «Cumple» sin evidencia. [Decisiones del CL](../requisitos/decisiones-cl-2026-12-07.md).
+  0 % y «No iniciado». Las anteriores siguen en el historial.
+- **«Cumple» sin evidencia:** el CL aprobó B1, un aviso visual en el tablero. La fórmula, la API y el PDF
+  conservan su comportamiento. Julio aprobó la repetición independiente de CP-M5-13 sobre el PR #62, pendiente de integración al corte del informe.
+  [Decisión del CL](../requisitos/decisiones-cl-2026-12-08.md) · [Registro de verificación (PR #65)](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/65).
 
 ### 3.5 Verificación y validación
 
-| Actividad | Responsable | Estado al 2026-12-07 | Evidencia |
+| Actividad | Responsable | Estado al 2026-12-09 | Evidencia |
 | --- | --- | --- | --- |
 | Criterios de aceptación de RF-01 a RF-04, RF-13, RF-15, RF-16 y RNF | Julio, Jordy, Ricardo | Redactados | E05 §3 y §4 |
 | Criterios de RF-05 a RF-12 y RF-14 | Andrés | Confirmados y ajustados en E05 v0.4 | E05 v0.4 §3 y E09b, PR #43 |
 | Verificación documental de E05 | Andrés (QA) | Dictamen firmado: verificada con observaciones | `docs/requisitos/verificacion-e05.md` §5, PR #43 |
-| Ajustes posteriores al dictamen | Julio | E05 v0.5 candidata: introducción y fecha actualizadas (H-02), contraste del RNF-07 y regla aprobada de la evaluación más reciente. Pendiente de confirmación de Andrés | E05 §§1, 3 y 4 |
-| Validación con el cliente | Ricardo (CL) con Julio | Pendiente de sesión y decisión del cliente simulado | E06 |
+| Ajustes posteriores al dictamen | Julio y Andrés | E05 v0.6 reúne los ajustes de RF-08 y RF-09 y la decisión B1. Las dos pruebas CP-EVAL-19 pasaron. Falta el dictamen de QA sobre la versión consolidada | [E05](../requisitos/especificacion.md), [corrección RF-08 (PR #64)](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/64), [consolidación (PR #65)](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/65) |
+| Validación con el cliente | Ricardo (CL) con Julio | E05 v0.5 validada con observaciones el 8 de diciembre | [E06 v0.6](../requisitos/validacion.md), PR #57 y #59 |
 
 ## 4. Arquitectura
 
