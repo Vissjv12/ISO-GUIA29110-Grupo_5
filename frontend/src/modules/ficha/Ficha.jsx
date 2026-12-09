@@ -115,7 +115,7 @@ export function Ficha({ norma, familiaId = null, normaId = null, sesion = null, 
           {habilitadoEvaluar && (
             <button type="button" onClick={abrirLista} disabled={consultando}>
               {consultando ? "Comprobando evaluaciones…"
-                : destino.estado === "error" ? "Reintentar consulta" : "Abrir lista de verificación"}
+                : destino.estado === "error" ? "Reintentar consulta" : "Evaluar esta norma"}
             </button>
           )}
         </div>
