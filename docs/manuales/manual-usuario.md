@@ -86,8 +86,8 @@ Los usuarios evaluador y consultor no tienen ese acceso.
 6. Para modificar una norma o sus apartados/ítems, publica su ficha completa editada. Se crea una nueva
    versión y las evaluaciones existentes conservan la anterior. Vuelve a **Biblioteca** para consultarla.
 
-Esta entrega cubre cuentas, alta de familias y publicación de versiones. La edición/eliminación de familias
-existentes y la eliminación de contenido no están disponibles todavía. M7 sigue parcialmente implementado.
+La edición y eliminación de familias y contenido se integraron en el PR #45. Los pasos adicionales
+y restricciones de integridad se describen a continuación.
 
 
 ### M7: edición y eliminación (Ricardo, 2026-12-07)
