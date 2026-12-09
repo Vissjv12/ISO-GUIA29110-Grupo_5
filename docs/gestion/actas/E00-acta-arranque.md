@@ -307,7 +307,7 @@ Cada integrante firma aprobando el PR de esta acta o con un comentario en él.
 
 | Rol | Nombre | Firma / aprobación (PR o comentario) | Fecha |
 | --- | --- | --- | --- |
-| GP | Jordy Viscaino | [PENDIENTE] | [PENDIENTE] |
+| GP | Jordy Viscaino | Aprobada (PR #4 y PR #10) | 2026-12-04 |
 | LT + DIS · CL (simulado) | Ricardo Lainez | [PENDIENTE] | [PENDIENTE] |
 | AN + PR | Julio Blacio | [PENDIENTE] | [PENDIENTE] |
 | PR + QA | Andrés Cedeño | [PENDIENTE] | [PENDIENTE] |
