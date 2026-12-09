@@ -82,12 +82,15 @@ export function itemsRespondidos(conteos) {
   return totalDeItems(conteos) - conteos.sin_responder;
 }
 
-/** Las brechas de la API traen código, valor y acción; el enunciado, el apartado y el responsable se leen de `apartados`. */
+/**
+ * Las brechas de la API traen código, valor y acción; el enunciado, el apartado y el responsable se leen de `apartados`.
+ * `apartado_codigo` y `apartado_posicion` (orden del apartado en la norma) sirven para filtrar y ordenar las opciones (SC-01).
+ */
 export function brechasConDetalle(resumen) {
   const porCodigo = new Map();
-  for (const apartado of resumen.apartados) {
-    for (const item of apartado.items) porCodigo.set(item.codigo, { apartado, item });
-  }
+  resumen.apartados.forEach((apartado, posicion) => {
+    for (const item of apartado.items) porCodigo.set(item.codigo, { apartado, item, posicion });
+  });
   return resumen.brechas.map((brecha) => {
     const origen = porCodigo.get(brecha.item);
     return {
@@ -95,8 +98,62 @@ export function brechasConDetalle(resumen) {
       enunciado: origen?.item.enunciado ?? "",
       responsable: origen?.item.responsable ?? "",
       apartado: origen ? `${origen.apartado.codigo} · ${origen.apartado.nombre}` : "",
+      apartado_codigo: origen?.apartado.codigo ?? "",
+      apartado_posicion: origen?.posicion ?? -1,
     };
   });
+}
+
+/** Valor del filtro de responsable para las brechas cuyo ítem no tiene responsable registrado. */
+export const SIN_RESPONSABLE = "__sin_responsable__";
+
+const responsableDe = (brecha) => (brecha.responsable ?? "").trim() || SIN_RESPONSABLE;
+
+/**
+ * Opciones de los filtros de la lista de brechas (SC-01, RF-12): el proceso (apartado) y el responsable.
+ * Solo se ofrecen valores que tienen al menos una brecha, cada uno con su cantidad. Los apartados siguen el orden de la
+ * norma; los responsables van en orden alfabético y «Sin responsable» al final.
+ */
+export function opcionesDeFiltroBrechas(brechas) {
+  const apartados = new Map();
+  const responsables = new Map();
+  for (const brecha of brechas) {
+    if (brecha.apartado_codigo) {
+      const actual = apartados.get(brecha.apartado_codigo)
+        ?? { valor: brecha.apartado_codigo, texto: brecha.apartado, posicion: brecha.apartado_posicion, cantidad: 0 };
+      actual.cantidad += 1;
+      apartados.set(brecha.apartado_codigo, actual);
+    }
+    const quien = responsableDe(brecha);
+    const actual = responsables.get(quien)
+      ?? { valor: quien, texto: quien === SIN_RESPONSABLE ? "Sin responsable" : quien, cantidad: 0 };
+    actual.cantidad += 1;
+    responsables.set(quien, actual);
+  }
+  const porNombre = (a, b) => (a.valor === SIN_RESPONSABLE) - (b.valor === SIN_RESPONSABLE) || a.texto.localeCompare(b.texto, "es");
+  return {
+    apartados: [...apartados.values()].sort((a, b) => a.posicion - b.posicion),
+    responsables: [...responsables.values()].sort(porNombre),
+  };
+}
+
+/**
+ * Filtros que siguen vigentes con las opciones actuales: un valor que ya no se ofrece (porque su última brecha se
+ * resolvió tras «Actualizar») vuelve a «Todos». Quien guarda la selección debe sustituirla por este resultado; si solo la
+ * oculta, la opción reaparece y el filtro se reactiva solo cuando vuelva a haber una brecha (SC-01, revisión del #54).
+ */
+export function filtrosVigentes(opciones, { apartado = "", responsable = "" } = {}) {
+  const ofrece = (lista, valor) => lista.some((opcion) => opcion.valor === valor);
+  return {
+    apartado: ofrece(opciones.apartados, apartado) ? apartado : "",
+    responsable: ofrece(opciones.responsables, responsable) ? responsable : "",
+  };
+}
+
+/** Brechas que cumplen los filtros elegidos; un filtro vacío («Todos») no excluye nada. Conserva el orden de la API. */
+export function filtrarBrechas(brechas, { apartado = "", responsable = "" } = {}) {
+  return brechas.filter((brecha) =>
+    (!apartado || brecha.apartado_codigo === apartado) && (!responsable || responsableDe(brecha) === responsable));
 }
 
 // Recharts no dibuja la barra ni su rótulo cuando el valor es 0. Se usa una barra mínima para que «0,0 %» y «—» se vean
