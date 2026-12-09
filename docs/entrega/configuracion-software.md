@@ -38,7 +38,8 @@ desde la ficha para RNF-01 y coherencia visual, PR #58). E05 v0.5 quedó validad
 (PR #57 y #59) y el reporte PDF definitivo **E19** de SoftAndes S.A.S. sobre `29110-5-1-2` (72 ítems, `90,0 %`,
 `Casi conforme`) está generado en [`docs/entrega/reporte-softandes-29110-5-1-2.pdf`](reporte-softandes-29110-5-1-2.pdf).
 Continúan pendientes el aviso visual `B1` (`CP-M5-13`), el informe de pruebas **E15**, la prueba independiente
-**RNF-06** en otro equipo (y/o URL pública de demostración según `hosting-gratuito.md`) y la aceptación final **E20**.
+**RNF-06** en otro equipo y la aceptación final **E20**. Si se publica una instancia de demostración,
+registrar su URL y el acceso docente como parte de la modalidad de entrega.
 Las horas individuales pendientes no se estiman ni se sustituyen por tiempos de ejecución automática.
 
 ## Documentos y verificaciones
