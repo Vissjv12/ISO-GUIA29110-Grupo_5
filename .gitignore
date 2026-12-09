@@ -19,3 +19,6 @@ backend/datos/
 # Variables locales de despliegue (no versionar secretos)
 .env.despliegue
 acceso-local.txt
+
+# Análisis y notas privadas del GP, fuera de la entrega
+privado/

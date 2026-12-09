@@ -1,0 +1,8 @@
+# Conservar archivos binarios y documentos exportados sin conversión CRLF en Windows
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.docx binary
+*.bundle binary
+*.zip binary

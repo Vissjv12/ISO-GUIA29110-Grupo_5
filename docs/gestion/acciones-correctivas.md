@@ -3,12 +3,12 @@
 | Campo | Valor |
 | --- | --- |
 | ID | E11 |
-| Versión | 0.3 |
+| Versión | 0.4 |
 | Elabora | Jordy (GP) |
 | Revisa | Responsable de cada acción |
 | Aprueba | — |
-| Estado | Borrador |
-| Fecha | 2026-12-06 |
+| Estado | Al día |
+| Fecha | 2026-12-08 |
 | Base en la guía | Tabla 7 (GP: se compara el avance real con el plan y se definen acciones correctivas) |
 
 **Historial de versiones**
@@ -18,13 +18,15 @@
 | 0.1 | AAAA-MM-DD | | Creación |
 | 0.2 | 2026-12-04 | Jordy | AC-01 a AC-03, derivadas del RA-01 |
 | 0.3 | 2026-12-06 | Jordy | AC-04: se retiran las pruebas E2E automatizadas |
+| 0.4 | 2026-12-08 | Jordy | Seguimiento en RA-02: cierre de AC-02, AC-03 y AC-05 tras PR #53 a #57; reprogramación de AC-01 y AC-04 al cierre de E15 |
 
 ---
 
 
 | ID | Fecha | Desviación detectada (RA) | Causa | Acción | Responsable | Fecha límite | Estado | Verificación |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-01 | 2026-12-04 | RA-01: la carga de Andrés es de 43 h (143 % de 30 h; 4,3 h por día hábil), sobre el máximo acordado de 40 h | El plan v0.2 no contaba 8 tareas que la matriz del README asigna a Andrés (E02 §5.3) | Aplicar el recorte propuesto por el autor en el PR #8: T-A13 con un solo flujo E2E, T-A14 a partir del E15 y T-A15 solo para los PR que bloquean a otros. Andrés registra sus horas resultantes en E02 §5.3 | Andrés (horas); Jordy (seguimiento) | D6 (2026-12-07) | Abierta | RA-02: carga de Andrés ≤ 40 h en E02 |
-| AC-02 | 2026-12-04 | RA-01: H1 (D2) y H2 (D4) sin cerrar. Faltan el E00 aprobado, el ADR 0001 y el ADR 0002 (en estado «propuesto») y el E06 (borrador v0.1). `openapi.yaml` y el modelo ER no tienen avance en `develop` | El trabajo de los primeros días se concentró en el Enunciado, las fichas y el cálculo; las decisiones de Fase 0 no se registraron como aprobadas | Ricardo y Andrés entregan `openapi.yaml` y el modelo ER (T-R02, T-A10). Ricardo, como CL, decide el ADR 0002 (PR #5). El equipo aprueba el ADR 0001 y el E00. Julio y Ricardo (CL) cierran el E06 | Ricardo, Andrés, Julio; Jordy (seguimiento) | D6 (2026-12-07) | Abierta | RA-02: PR fusionados en `develop`; H3 se mantiene en el D7 con riesgo alto |
-| AC-03 | 2026-12-04 | RA-01: no existe el tablero de GitHub Projects (T-G05) y no se hicieron reuniones diarias (T-G06). Después de la reunión de arranque (lunes 30-nov), el seguimiento se hizo en dos reuniones en clase (martes 01-dic y jueves 03-dic, 2 h cada una) | El equipo solo coincide en clase; el tablero no se priorizó frente a las revisiones de PR | Jordy crea el tablero con una issue por tarea pendiente. Propuesta para confirmar en la próxima clase: la reunión diaria se reemplaza por las reuniones en clase y un reporte diario por WhatsApp (qué hizo, qué hará, qué lo bloquea), que el GP pasa a issues | Jordy | D6 (2026-12-07) | Abierta | RA-02: tablero con issues y registro de los reportes diarios |
-| AC-04 | 2026-12-06 | Las pruebas E2E automatizadas con Playwright (T-A13, ya reducidas a un flujo por AC-01) no caben antes del cierre del sistema (lunes 2026-12-07): M4 y M5 aún no están implementados | Alcance de pruebas mayor que el tiempo disponible; el flujo E2E depende de M4 y M5 | Decisión del GP (2026-12-06): se retira la automatización E2E con Playwright sin recortar el alcance funcional. Se actualizan el plan de pruebas (E09a) y el informe técnico. CP-E2E-01 a 03 quedan en E09b [PENDIENTE: decidir si se ejecutan a mano con capturas o se retiran] | Jordy (decisión); Andrés (plan de pruebas) | D6 (2026-12-07) | Abierta | E09a sin Playwright; estado de CP-E2E-01 a 03 registrado en E09b |
+| AC-01 | 2026-12-04 | RA-01: la carga de Andrés era de 43 h (143 % de 30 h), sobre el máximo acordado de 40 h | El plan v0.2 no contaba 8 tareas que la matriz del README asigna a Andrés (E02 §5.3) | Se aplicó el recorte técnico (retiro de Playwright por AC-04, T-A14 desde E15 y T-A15 en PR bloqueantes). Falta que Andrés registre sus horas reales en E02 §5.3 y en `equipo/andres/bitacora.md` | Andrés (horas); Jordy (seguimiento) | D9 (2026-12-10) | Abierta (solo resta registro de horas) | RA-03: horas registradas en E02 y bitácora de Andrés completa |
+| AC-02 | 2026-12-04 | RA-01: H1 y H2 sin cerrar; faltaban OpenAPI, modelo ER, ADR 0002 aprobado y E06 | Trabajo inicial concentrado en Enunciado, fichas y cálculo | Se integraron OpenAPI, ER, backend, M1–M7 e instalador (PR #35–#52), el CL aprobó ADR 0002 y validó E05 v0.5 con observaciones en E06 v0.5 (PR #57) | Ricardo, Andrés, Julio; Jordy | D7 (2026-12-08) | **Cerrada** (2026-12-08) | Comprobada en RA-02 (`develop` `c1f88ca`): PR #35, #37, #51 y #57 fusionados |
+| AC-03 | 2026-12-04 | RA-01: no existía tablero de GitHub Projects ni reuniones diarias formales | El equipo coordina en clase y por chat | Se consolidó el seguimiento mediante reuniones en clase, coordinación diaria por chat, PR con revisión obligatoria y reportes de avance RA-01/RA-02 | Jordy | D6 (2026-12-07) | **Cerrada** (2026-12-08) | Comprobada en RA-02: PR #35 a #57 integrados con revisión cruzada y trazabilidad |
+| AC-04 | 2026-12-06 | Las pruebas E2E automatizadas con Playwright (T-A13) no cabían antes del cierre | Alcance de automatización E2E mayor al tiempo disponible | Se retiró Playwright sin recortar alcance funcional. Falta actualizar `E09a` y documentar la comprobación manual de `CP-E2E-01` a `03` en el informe de pruebas E15 | Jordy (decisión); Andrés (E09a, E15) | D9 (2026-12-10) | Abierta (pendiente de E15) | `E09a` actualizado y resultados manuales consolidados en E15 |
+| AC-05 | 2026-12-08 | Al inicio del D7 faltaban `29110-5-1-1` y `29110-5-1-2` en `develop` (12 de 14 normas) | Concentración de carga en M4/M5 y verificación de E05 (R1, R6) | Andrés entregó ambas fichas en el PR #53 (`41` y `72` ítems), Jordy completó la revisión cruzada (`revision-fichas-andres.md`) y Ricardo confirmó la edición 2025 (PR #57) | Andrés; Jordy; Ricardo | D7 (2026-12-08) | **Cerrada** (2026-12-08) | PR #53 fusionado en `develop` (`75769c3`); 14 de 14 fichas válidas con `--validar` |

@@ -417,5 +417,5 @@ En este proyecto, el ciclo se repite en cada período de seguimiento de 3 días:
 
 | Rol | Nombre | Firma / aprobación (PR o comentario) | Fecha |
 | --- | --- | --- | --- |
-| GP | Jordy | | |
+| GP | Jordy | Plan v0.3 validado por el GP (PR #10) | 2026-12-04 |
 | CL (simulado) | Ricardo | | |
