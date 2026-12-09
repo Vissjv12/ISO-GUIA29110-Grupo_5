@@ -7,8 +7,8 @@
 | Elabora | Julio (AN) |
 | Revisa | Cada dueño redacta los RF de su módulo; Andrés verifica |
 | Aprueba | Ricardo (CL) valida en E06 |
-| Estado | Borrador de ajuste. El CL validó la línea base v0.5 con observaciones en E06. |
-| Fecha | 2026-12-07 |
+| Estado | Ajustes consolidados para revisión de QA. El CL validó la línea base v0.5 con observaciones en E06. |
+| Fecha | 2026-12-09 |
 | Base en la guía | Tabla 7 (IS: especificación verificada y validada); Tablas 2 y 3; Tabla 8 |
 
 **Historial de versiones**
@@ -21,6 +21,7 @@
 | 0.4 | 2026-12-07 | Andrés (QA) | Confirma los criterios de RF-05 a RF-12 y RF-14 con cuatro ajustes (RF-06: 422 para un ítem de otra norma; RF-08: acción de mejora, enlaces y archivos; RF-09 y RF-11: porcentaje de la organización según ADR 0002 §4). RNF-04, RNF-05 y RNF-06 se vuelven medibles con casos propios |
 | 0.5 | 2026-12-07 | Julio (AN) | Consolida la introducción y la medición de RNF-07 del PR #44 y la regla de la evaluación más reciente aprobada en el PR #45. Conserva el dictamen de QA para v0.4. |
 | 0.6 (propuesta) | 2026-12-08 | Julio (AN) | Repone en RF-09 el cálculo por todos los ítems de la norma según ADR 0002 §4 y CP-M5-02. La versión usada para E06 se conserva en `develop` (`16799fc`, E05 v0.5 confirmada por QA). |
+| 0.6 (propuesta) | 2026-12-09 | Julio (AN) | Incorpora a RF-08 el criterio de QA y CP-EVAL-19. Registra B1 en el detalle del tablero, el filtro de SC-01 en RF-12 y la evidencia de CP-M1-03 para RNF-07. |
 
 ---
 
@@ -49,11 +50,11 @@ Una **VSE** es una entidad muy pequeña. Un **perfil** reúne prácticas de cicl
 | RF-05 | Registrar organizaciones o proyectos (nombre, tamaño, perfil objetivo) | Alta | M4 | Andrés | Un evaluador o administrador registra una organización con nombre, número de personas (mayor que 0) y perfil objetivo, y la ve en la lista con los mismos datos. Sin nombre o con 0 personas se rechaza (422) y no se crea nada. |
 | RF-06 | Lista de verificación por parte, organizada por proceso, actividad y tarea | Alta | M4 | Andrés | Al crear una evaluación de una organización y una norma, la lista muestra todos los ítems de esa norma organizados por proceso, actividad y tarea, en el orden de la ficha, todos sin responder, con 0 % y «No iniciado». Un ítem de otra norma se rechaza (422) y uno que no existe, 404. |
 | RF-07 | Marcar cada ítem como C, P, NC o NA | Alta | M4 | Andrés | Cada ítem se marca como C, P, NC o NA, se cambia o se deja sin responder. Queda una sola respuesta por ítem con el último valor. Cualquier otro valor se rechaza (422) y conserva el anterior. El valor marcado persiste al recargar. |
-| RF-08 | Adjuntar evidencias por ítem y registrar observación, responsable y fecha | Media | M4 | Andrés | Cada respuesta registra responsable, fecha (por defecto la del día), observación y acción de mejora, y admite evidencias con descripción y archivo o enlace. Un enlace debe ser http o https y un archivo no puede estar vacío ni pasar de 10 MiB. Una evidencia sin descripción, con un enlace o un archivo inválido o de una respuesta inexistente se rechaza y no se guarda. |
+| RF-08 | Adjuntar evidencias por ítem y registrar observación, responsable y fecha | Media | M4 | Andrés | Cada respuesta registra responsable, fecha (por defecto la del día), observación y acción de mejora, y admite evidencias por enlace o archivo. Un enlace debe usar HTTP o HTTPS y llevar una descripción con texto. Si la descripción se omite o queda en blanco, el enlace se rechaza con 422 y no se guarda. Un archivo no puede estar vacío ni superar 10 MiB. Si su descripción se omite o queda en blanco, se guarda con el nombre del archivo sin carpetas, o con «Archivo adjunto» si ese nombre queda vacío. Las evidencias inválidas o de respuestas inexistentes se rechazan y no se guardan. |
 | RF-09 | Calcular el % de cumplimiento por norma, proceso y organización | Alta | M5 | Andrés | El porcentaje es (C + 0,5·P) / (T − NA) × 100 por norma o apartado. El de una norma se calcula sobre todos sus ítems, sin promediar apartados (ADR 0002 §4, CP-M5-02). El de la organización promedia por igual sus normas evaluadas y excluye las que no aplican (ADR 0002 §4). Por norma se usa su evaluación más reciente por fecha y, en empate, por ID mayor, aunque esté vacía. Una evaluación vacía aporta 0 % y «No iniciado». Si todo es NA, el porcentaje es nulo. |
 | RF-10 | Asignar el estado de aplicación según la Tabla 4 y el ADR 0002 | Alta | M5 | Andrés | El estado se asigna sin intervención manual según la Tabla 4 y ADR 0002 §2, §3, §5 y §6 (truncado a un decimal; «No aplica» si todo es NA) y se actualiza al cambiar una respuesta. |
 | RF-11 | Tablero con indicadores y gráficos de avance | Alta | M5 | Andrés | El tablero muestra el porcentaje de la organización y por norma, el estado escrito (no solo el color), un gráfico de avance y la lista de brechas, con los mismos valores que el resumen de la API. |
-| RF-12 | Listar brechas (NC y P) con su acción de mejora | Media | M5 | Andrés | La lista de brechas incluye solo los ítems P y NC, cada uno con enunciado, apartado, responsable y acción de mejora. Sin brechas, la lista queda vacía sin error. |
+| RF-12 | Listar brechas (NC y P) con su acción de mejora | Media | M5 | Andrés | La lista de brechas incluye solo los ítems P y NC, cada uno con enunciado, apartado, responsable y acción de mejora. Sin brechas, la lista queda vacía sin error. El tablero permite filtrar las brechas por proceso y responsable según SC-01 (CP-M5-17). |
 | RF-13 | Exportar el reporte de una evaluación a PDF con fecha y responsable | Media | M6 | Jordy | Desde el tablero de una evaluación, un usuario autenticado descarga un PDF con: organización, norma, fecha de la evaluación y del reporte, responsable, porcentaje y estado iguales a los que muestra M5, ítems con su respuesta y brechas con su acción de mejora. Una evaluación sin respuestas genera el reporte con 0 % y «No iniciado». Una evaluación inexistente devuelve 404 y sin sesión, 401. La hoja de cálculo no se incluye en esta versión (E02 v0.2; ADR 0003). |
 | RF-14 | Guardar el historial de evaluaciones para comparar en el tiempo | Media | M5 | Andrés | Cada evaluación se conserva con su fecha. Para una organización y una norma se listan sus evaluaciones de la más reciente a la más antigua, con su porcentaje y estado, y crear una nueva no cambia las anteriores. |
 | RF-15 | Administrar familias, normas, apartados, ítems y usuarios por rol | Media | M7 | Ricardo | Un administrador autenticado crea, consulta, modifica y elimina familias, grupos, normas, apartados, ítems y usuarios; importa contenido JSON/YAML validado contra el esquema acordado. Un archivo inválido no deja una carga parcial y muestra el error. Las relaciones pertenecen a la misma familia; eliminar contenido referenciado por evaluaciones se rechaza para conservar el historial. Un evaluador o consultor recibe 403 al intentar administrar; una petición sin autenticación recibe 401. El control se verifica también por petición directa a la API. |
@@ -70,6 +71,10 @@ prueba de Andrés en E09b (CP-EVAL, CP-M5 y CP-CALC) y del ADR 0002, sin agregar
 confirma o ajusta como responsable de esos requisitos y luego verifica la especificación completa
 (`docs/requisitos/verificacion-e05.md`). No implican verificación ni validación de E05.
 
+**Aviso B1 en el detalle del tablero (RF-09 y RF-11).** Si hay ítems en «Cumple» sin evidencia, el detalle muestra cuántos hay y permite identificar cuáles son. Tras adjuntar evidencia y actualizar, el aviso refleja los ítems restantes y desaparece cuando no queda ninguno. La fórmula, el porcentaje, el estado, la API y el PDF conservan su comportamiento. [Decisión del CL](decisiones-cl-2026-12-08.md) · [CP-M5-13](../pruebas/resultados/2026-12-09-verificacion-julio-b1-rf08.md).
+
+**Seguimiento de RF-08.** La propuesta E05 v0.6 incorpora el criterio de QA para H-13, documentado en el [PR #64](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/64) y cubierto por CP-EVAL-19. Queda pendiente la revisión de QA de la versión consolidada. [Verificación independiente](../pruebas/resultados/2026-12-09-verificacion-julio-b1-rf08.md).
+
 ## 4. Requisitos no funcionales
 | ID | Atributo | Criterio de aceptación | Responsable |
 | --- | --- | --- | --- |
@@ -83,9 +88,7 @@ confirma o ajusta como responsable de esos requisitos y luego verifica la especi
 
 **Coordinación para revisión.** Andrés completa RF-05 a RF-12 y RF-14, Jordy RF-13 y Ricardo RF-15 y RF-16. Cada responsable confirma sus RNF. Julio consolida la especificación y solicita la verificación a Andrés antes de la validación con Ricardo (CL).
 
-**Medición de RNF-07.** El contraste mínimo del texto es 4,5:1 para texto normal y 3:1 para texto grande, conforme al [criterio 1.4.3 de WCAG 2.2 AA](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
-
-**Seguimiento de RF-08.** Andrés propone y comprueba el criterio y caso para descripción vacía según el tipo de evidencia. El archivo y el enlace deben probarse por separado. Julio incorpora el texto al recibir la confirmación de QA. Véase el [dictamen E06 del PR #57](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/57).
+**Medición de RNF-07.** El contraste mínimo del texto es 4,5:1 para texto normal y 3:1 para texto grande, conforme al [criterio 1.4.3 de WCAG 2.2 AA](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). [CP-M1-03](../pruebas/resultados/2026-12-08-contraste-m1-m3.md) documenta los estados medidos en Biblioteca. La [prueba de SC-03](../pruebas/resultados/2026-12-08-sc03-rnf01.md) registra controles puntuales de Administración y el recorrido por teclado. Los demás estados y controles afectados quedan por medir.
 
 ## 5. Reglas de negocio
 - Cumplimiento (%) = (C + 0,5·P) / (T − NA) × 100. Casos límite y redondeo: `docs/adr/0002-reglas-calculo.md`.
