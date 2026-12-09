@@ -36,7 +36,7 @@ y del GP en esa sesión.
 | Entregable (Tabla 9) | Ubicación | Recibido |
 | --- | --- | --- |
 | Repositorio (versión `v1.0`, commit [PENDIENTE]) | https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5 | [ ] |
-| Sistema desplegado y usuario de prueba para el docente | [PENDIENTE: URL] | [ ] |
+| Sistema y usuario de prueba para el docente (URL o instalador) | Instalador Docker candidato en E16. Pendiente registrar el paquete final con checksum o la URL de entrega y confirmar el acceso docente. | [ ] |
 | Informe técnico (PDF, APA 7) | `docs/informe/` | [ ] |
 | Carpeta de evidencias del Perfil Básico | `docs/evidencias/README.md` (índice) | [ ] |
 | Manual de usuario y manual técnico | `docs/manuales/` | [ ] |
