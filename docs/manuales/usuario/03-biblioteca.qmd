@@ -55,9 +55,9 @@ Para ver el resto de los grupos, desplácese hacia abajo en la página (@fig-ind
 
 Para abrir una norma, seleccione su fila. Se muestra la ficha de esa norma, que se explica en @sec-ficha.
 
-::: {.callout-warning title="Pendiente"}
-Las capturas de este capítulo muestran el catálogo inicial de 8 partes. El repositorio ya incluye las **14 de 14**
-partes de la familia ISO/IEC 29110; las figuras se actualizarán con el catálogo completo en la compilación final del manual.
+::: {.callout-note}
+**Nota.** Las capturas ilustrativas de este capítulo se tomaron con el primer lote de 8 partes cargadas. En la versión
+entregada del sistema, la familia `ISO/IEC 29110` incluye las **14 partes** completas de la serie (`14 de 14 normas`).
 :::
 
 ## Búsqueda de normas {#sec-buscador}
