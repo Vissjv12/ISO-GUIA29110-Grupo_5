@@ -33,9 +33,16 @@ Detalle y condiciones de verificación en [decisión SC-03](../gestion/cambios/S
 ## E06 y entrega
 
 Confirmé la sesión del 8-dic, 20:00–21:00 Ecuador. Estas decisiones son antecedentes para E06;
-no registro asistencia, firma ni aceptación global de E05 como si la sesión ya se hubiera realizado.
+la validación documental y las acciones se registran en E06.
 Julio presenta E05 v0.5 con commit y recoge el resultado; RF-08, RF-09, B1 y SC-03 se incorporan
 luego en la versión revisada, con nueva verificación de Andrés.
 
 Solo autorizo estudiar hosting gratuito; no hay cuenta definida ni contratación ni URL desplegada.
 El instalador sigue como alternativa y RNF-06 exige una prueba real en otro equipo.
+
+### Dictamen posterior del CL
+
+Valido E05 v0.5 con observaciones: RF-08, redacción RF-09, verificación B1/SC-03, contraste de
+módulos afectados y RNF-06. Aprobé expresamente este dictamen en el chat del 8-dic.
+Julio consolida el resultado en E06 y la versión posterior de E05; Andrés verifica los ajustes.
+[E06](validacion.md) registra línea base, decisión y responsables. La aceptación del producto E20 sigue pendiente.
