@@ -7,7 +7,7 @@
 | Elabora | Julio (AN) |
 | Revisa | Cada dueño redacta los RF de su módulo; Andrés verifica |
 | Aprueba | Ricardo (CL) valida en E06 |
-| Estado | Borrador de ajuste para la siguiente revisión. E06 tiene como referencia la v0.5. |
+| Estado | Borrador de ajuste. El CL validó la línea base v0.5 con observaciones en E06. |
 | Fecha | 2026-12-07 |
 | Base en la guía | Tabla 7 (IS: especificación verificada y validada); Tablas 2 y 3; Tabla 8 |
 
@@ -84,6 +84,8 @@ confirma o ajusta como responsable de esos requisitos y luego verifica la especi
 **Coordinación para revisión.** Andrés completa RF-05 a RF-12 y RF-14, Jordy RF-13 y Ricardo RF-15 y RF-16. Cada responsable confirma sus RNF. Julio consolida la especificación y solicita la verificación a Andrés antes de la validación con Ricardo (CL).
 
 **Medición de RNF-07.** El contraste mínimo del texto es 4,5:1 para texto normal y 3:1 para texto grande, conforme al [criterio 1.4.3 de WCAG 2.2 AA](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
+
+**Seguimiento de RF-08.** Andrés propone y comprueba el criterio y caso para descripción vacía según el tipo de evidencia. El archivo y el enlace deben probarse por separado. Julio incorpora el texto al recibir la confirmación de QA. Véase el [dictamen E06 del PR #57](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/57).
 
 ## 5. Reglas de negocio
 - Cumplimiento (%) = (C + 0,5·P) / (T − NA) × 100. Casos límite y redondeo: `docs/adr/0002-reglas-calculo.md`.
