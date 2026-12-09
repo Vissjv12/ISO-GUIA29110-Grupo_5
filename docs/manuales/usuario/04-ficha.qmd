@@ -44,8 +44,6 @@ por ejemplo «(ISO/IEC, 2024a)». No reemplazan a la norma: para conocer sus req
 el documento oficial.
 :::
 
-## Normas vinculadas y fuentes {#sec-ficha-vinculos}
-
 ## Abrir una evaluación desde la ficha {#sec-ficha-evaluar}
 
 Los administradores y evaluadores pueden usar **Evaluar esta norma** en la cabecera. Si hay una evaluación identificada para la organización de trabajo, se abre su lista de verificación. El siguiente clic puede marcar un ítem. Si hay varias organizaciones posibles, elija la que corresponda. Si aún no hay evaluación, el formulario deja preseleccionadas la familia y la norma. En caso de error, use **Reintentar consulta** desde la ficha.
