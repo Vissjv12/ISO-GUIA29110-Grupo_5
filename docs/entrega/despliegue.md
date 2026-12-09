@@ -34,3 +34,10 @@ Para cerrar E16 y RNF-06 falta que una persona ajena a la implementación instal
 equipo siguiendo solo E18 y registre: equipo/SO, commit, tiempos, `/salud`, login del docente,
 catálogo, evaluación, PDF, permisos y conservación de datos tras reiniciar. La prueba local no
 sustituye esa evidencia ni firma la aceptación E20.
+
+## Seguimiento de URL pública (8-dic)
+
+Con la restricción de solo servicios gratuitos, preparé el [procedimiento de hosting](hosting-gratuito.md)
+para evaluar Railway Free con volumen /data. Falta cuenta y prueba del servicio; no declaro URL obtenida.
+El instalador sigue disponible como alternativa. No se cambia la configuración privada de quienes ya
+lo ejecutan ni se reemplaza su volumen con una instalación nueva.

@@ -3,11 +3,11 @@
 | Campo | Valor |
 | --- | --- |
 | ID | E05 |
-| Versión | 0.5 |
+| Versión | 0.6 (propuesta) |
 | Elabora | Julio (AN) |
 | Revisa | Cada dueño redacta los RF de su módulo; Andrés verifica |
 | Aprueba | Ricardo (CL) valida en E06 |
-| Estado | Candidata para E06, pendiente de confirmación de QA y de validación del CL |
+| Estado | Borrador de ajuste. El CL validó la línea base v0.5 con observaciones en E06. |
 | Fecha | 2026-12-07 |
 | Base en la guía | Tabla 7 (IS: especificación verificada y validada); Tablas 2 y 3; Tabla 8 |
 
@@ -20,6 +20,7 @@
 | 0.3 | 2026-12-06 | Jordy (GP) | Criterios propuestos de RF-05 a RF-12 y RF-14 tomados de los casos de Andrés; título de RF-13 sin hoja de cálculo (ADR 0003). Pendiente de confirmación de Andrés |
 | 0.4 | 2026-12-07 | Andrés (QA) | Confirma los criterios de RF-05 a RF-12 y RF-14 con cuatro ajustes (RF-06: 422 para un ítem de otra norma; RF-08: acción de mejora, enlaces y archivos; RF-09 y RF-11: porcentaje de la organización según ADR 0002 §4). RNF-04, RNF-05 y RNF-06 se vuelven medibles con casos propios |
 | 0.5 | 2026-12-07 | Julio (AN) | Consolida la introducción y la medición de RNF-07 del PR #44 y la regla de la evaluación más reciente aprobada en el PR #45. Conserva el dictamen de QA para v0.4. |
+| 0.6 (propuesta) | 2026-12-08 | Julio (AN) | Repone en RF-09 el cálculo por todos los ítems de la norma según ADR 0002 §4 y CP-M5-02. La versión usada para E06 se conserva en `develop` (`16799fc`, E05 v0.5 confirmada por QA). |
 
 ---
 
@@ -49,7 +50,7 @@ Una **VSE** es una entidad muy pequeña. Un **perfil** reúne prácticas de cicl
 | RF-06 | Lista de verificación por parte, organizada por proceso, actividad y tarea | Alta | M4 | Andrés | Al crear una evaluación de una organización y una norma, la lista muestra todos los ítems de esa norma organizados por proceso, actividad y tarea, en el orden de la ficha, todos sin responder, con 0 % y «No iniciado». Un ítem de otra norma se rechaza (422) y uno que no existe, 404. |
 | RF-07 | Marcar cada ítem como C, P, NC o NA | Alta | M4 | Andrés | Cada ítem se marca como C, P, NC o NA, se cambia o se deja sin responder. Queda una sola respuesta por ítem con el último valor. Cualquier otro valor se rechaza (422) y conserva el anterior. El valor marcado persiste al recargar. |
 | RF-08 | Adjuntar evidencias por ítem y registrar observación, responsable y fecha | Media | M4 | Andrés | Cada respuesta registra responsable, fecha (por defecto la del día), observación y acción de mejora, y admite evidencias con descripción y archivo o enlace. Un enlace debe ser http o https y un archivo no puede estar vacío ni pasar de 10 MiB. Una evidencia sin descripción, con un enlace o un archivo inválido o de una respuesta inexistente se rechaza y no se guarda. |
-| RF-09 | Calcular el % de cumplimiento por norma, proceso y organización | Alta | M5 | Andrés | El porcentaje es (C + 0,5·P) / (T − NA) × 100 por norma o apartado. El de la organización promedia por igual sus normas evaluadas y excluye las que no aplican (ADR 0002 §4). Por norma se usa su evaluación más reciente por fecha y, en empate, por ID mayor, aunque esté vacía. Una evaluación vacía aporta 0 % y «No iniciado». Si todo es NA, el porcentaje es nulo. |
+| RF-09 | Calcular el % de cumplimiento por norma, proceso y organización | Alta | M5 | Andrés | El porcentaje es (C + 0,5·P) / (T − NA) × 100 por norma o apartado. El de una norma se calcula sobre todos sus ítems, sin promediar apartados (ADR 0002 §4, CP-M5-02). El de la organización promedia por igual sus normas evaluadas y excluye las que no aplican (ADR 0002 §4). Por norma se usa su evaluación más reciente por fecha y, en empate, por ID mayor, aunque esté vacía. Una evaluación vacía aporta 0 % y «No iniciado». Si todo es NA, el porcentaje es nulo. |
 | RF-10 | Asignar el estado de aplicación según la Tabla 4 y el ADR 0002 | Alta | M5 | Andrés | El estado se asigna sin intervención manual según la Tabla 4 y ADR 0002 §2, §3, §5 y §6 (truncado a un decimal; «No aplica» si todo es NA) y se actualiza al cambiar una respuesta. |
 | RF-11 | Tablero con indicadores y gráficos de avance | Alta | M5 | Andrés | El tablero muestra el porcentaje de la organización y por norma, el estado escrito (no solo el color), un gráfico de avance y la lista de brechas, con los mismos valores que el resumen de la API. |
 | RF-12 | Listar brechas (NC y P) con su acción de mejora | Media | M5 | Andrés | La lista de brechas incluye solo los ítems P y NC, cada uno con enunciado, apartado, responsable y acción de mejora. Sin brechas, la lista queda vacía sin error. |
@@ -84,6 +85,8 @@ confirma o ajusta como responsable de esos requisitos y luego verifica la especi
 
 **Medición de RNF-07.** El contraste mínimo del texto es 4,5:1 para texto normal y 3:1 para texto grande, conforme al [criterio 1.4.3 de WCAG 2.2 AA](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
 
+**Seguimiento de RF-08.** Andrés propone y comprueba el criterio y caso para descripción vacía según el tipo de evidencia. El archivo y el enlace deben probarse por separado. Julio incorpora el texto al recibir la confirmación de QA. Véase el [dictamen E06 del PR #57](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/57).
+
 ## 5. Reglas de negocio
 - Cumplimiento (%) = (C + 0,5·P) / (T − NA) × 100. Casos límite y redondeo: `docs/adr/0002-reglas-calculo.md`.
 - Estados: No iniciado, En inicio, En progreso, Casi conforme, Conforme (Tabla 4).
@@ -97,8 +100,7 @@ Aplicación web, 3 capas, contenido en BD/JSON, solo enlaces a documentos oficia
 - [x] Cada requisito tiene fila en la matriz de trazabilidad
 
 **Verificada con observaciones el 2026-12-07 (Andrés, QA)** contra la v0.4. El detalle, los hallazgos abiertos y el
-dictamen están en `docs/requisitos/verificacion-e05.md`. Andrés debe confirmar el alcance de los cambios de v0.5
-antes de presentar esta candidata al cliente. La validación con el cliente sigue pendiente (E06).
+dictamen están en `docs/requisitos/verificacion-e05.md`. Andrés [confirmó con observaciones la v0.5](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/46#issuecomment-7518372358) para presentarla en E06. La revisión de esta propuesta v0.6 y la decisión del cliente se registran por separado.
 
 
 **Avance RF-15 (Ricardo, 2026-12-06).** Implementé gestión de cuentas y pantalla de alta de familias e importación de fichas. Mantengo pendiente el resto del CRUD de contenido; el criterio completo no se marca cumplido por esta entrega. Evidencia en docs/pruebas/resultados/2026-12-06-m7.md.

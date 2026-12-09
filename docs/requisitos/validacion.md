@@ -5,12 +5,12 @@
 | Campo | Valor |
 | --- | --- |
 | ID | E06 |
-| Versión | 0.4 |
+| Versión | 0.6 |
 | Elabora | Julio (AN) |
 | Revisa | — |
 | Aprueba | Ricardo (CL) |
-| Estado | Borrador |
-| Fecha | 2026-12-07 (preparación) |
+| Estado | Validación registrada con observaciones |
+| Fecha | 2026-12-08 |
 | Base en la guía | Tabla 7 (IS: Especificación [validada]; resultado de validación) |
 
 **Historial de versiones**
@@ -21,42 +21,58 @@
 | 0.2 | 2026-12-05 | Julio (AN), con apoyo de Codex | Prepara los puntos de revisión y la evidencia esperada |
 | 0.3 | 2026-12-07 | Julio (AN), con apoyo de Codex | Referencia el dictamen de QA y prepara la sesión con el CL |
 | 0.4 | 2026-12-07 | Julio (AN), con apoyo de Codex | Prepara la sesión sobre E05 v0.5 y actualiza la agenda con las decisiones registradas en el PR #45 |
+| 0.5 | 2026-12-08 | Ricardo (CL simulado) | Valido E05 v0.5 con observaciones mediante aprobación expresa; registra B1, SC-03 y acciones posteriores |
+| 0.6 | 2026-12-08 | Julio (AN) | Consolida la línea base, el respaldo del CL y el seguimiento. Se mantiene el dictamen original. |
 
 ---
 
 
-- Base verificada por Andrés: E05 v0.4, con dictamen «Verificada con observaciones» del 2026-12-07 en el [PR #43](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/43), commit `3769eff`. Confirmar con QA la versión consolidada para la sesión si se incorporan ajustes posteriores.
-- Confirmo como CL (simulado) mi disponibilidad para el 2026-12-08 de 20:00 a 21:00 (Ecuador), según la propuesta del GP. La asistencia efectiva y el acta se registrarán después de la sesión.
-- Base verificada por Andrés: E05 v0.4, con dictamen «Verificada con observaciones» del 2026-12-07 en el [PR #43](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/43), commit `3769eff`.
-- Versión candidata: [E05 v0.5](especificacion.md), con los ajustes de los PR #44 y #45. Andrés debe confirmar los cambios respecto de la versión que verificó.
-- Propuesta de Jordy: martes 2026-12-08 a las 20:00, hora de Ecuador (UTC−5). Ricardo había indicado disponibilidad para el lunes 7 a partir de las 20:00. Quedan por confirmar fecha y hora con los participantes.
-- Versión efectivamente validada, decisión y evidencia del CL: pendientes.
+- Línea base validada: [E05 v0.5 en `e0c790f`](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/e0c790fbea7d3dd4ede17edb0e2289badf53e7d1/docs/requisitos/especificacion.md). El archivo coincide con el de `700328a`, que Andrés confirmó con observaciones. Los cambios posteriores requieren revisión y verificación QA.
+- Horario acordado para la revisión: 2026-12-08, 20:00–21:00 Ecuador. La evidencia disponible para este registro es la aprobación expresa de Ricardo por chat, transcrita en el [PR #57](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/57). Asistencia efectiva, duración y enlace a un acta separada quedan por confirmar.
+- Antecedentes: dictamen E05 v0.4 (#43), confirmación v0.5 (#51) y decisiones CL del [7-dic](decisiones-cl-2026-12-07.md) y [8-dic](decisiones-cl-2026-12-08.md).
+- Decisión CL: **valido E05 v0.5 con observaciones**. Fuente: aprobación expresa de Ricardo en el chat de trabajo del 2026-12-08, después de revisar la propuesta de dictamen y sus observaciones.
 
 | Requisito | ¿Validado? | Observación del CL | Acción |
 | --- | --- | --- | --- |
-| RF-01 y RF-03 | Pendiente | — | Confirmar agrupación, búsqueda y navegación desde el mapa. |
-| RF-02 y RF-04 | Pendiente | — | Confirmar datos de las fichas y acceso al catálogo oficial con etiqueta de acceso. |
-| RF-16 | Pendiente | — | Confirmar qué debe ocurrir al cambiar de familia y al consultar una familia sin normas. |
-| RNF-01 y RNF-07 | Pendiente | — | Confirmar el recorrido de ficha a evaluación disponible y la navegación accesible. |
-| RF-06, RF-09 y RF-12 | Pendiente | — | Revisar las decisiones ya aprobadas el 7-dic: 404 si el ítem no existe, 422 si pertenece a otra norma, evaluación más reciente incluso vacía y respuesta_id nullable. Queda decidir C sin evidencia en E06; ver decisiones-cl-2026-12-07.md. |
-| RF-06 y RF-09 | Pendiente de validación de E05 | El CL ya resolvió 404/422 y la regla de evaluación más reciente, incluso si está vacía. | Presentar como antecedente la [decisión del 7 de diciembre](decisiones-cl-2026-12-07.md). |
-| CP-M5-13 · C sin evidencia | Pendiente | — | Decidir el tratamiento de un «Cumple» sin evidencia. |
-| RF-15, RNF-02 y RNF-03 | Pendiente | — | Revisar las observaciones de QA con el CL y registrar responsables y acciones. |
-| Resto de requisitos de E05 | Pendiente | — | Confirmar el alcance y registrar la decisión del CL sobre la versión presentada. |
+| RF-01 y RF-03 | Validado con observaciones | Ver acciones de seguimiento | Confirmar agrupación, búsqueda y navegación desde el mapa. |
+| RF-02 y RF-04 | Validado con observaciones | Ver acciones de seguimiento | Confirmar datos de las fichas y acceso al catálogo oficial con etiqueta de acceso. |
+| RF-16 | Validado con observaciones | Ver acciones de seguimiento | Confirmar qué debe ocurrir al cambiar de familia y al consultar una familia sin normas. |
+| RNF-01 y RNF-07 | Validado con observaciones | Ver acciones de seguimiento | Confirmar el recorrido de ficha a evaluación disponible y la navegación accesible. |
+| RF-06 y RF-09 | Validado; seguimiento en E05 v0.6 propuesta | El CL ya resolvió 404/422 y la regla de evaluación más reciente, incluso si está vacía. | El [PR #56](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/56) repone el cálculo sobre todos los ítems. Queda confirmación de QA. |
+| CP-M5-13 · C sin evidencia | B1 aprobada; implementación pendiente | Apruebo aviso en tablero, sin cambiar fórmula, API ni PDF | Andrés implementa y actualiza caso; revisión independiente posterior |
+| RF-15, RNF-02 y RNF-03 | Validado con observaciones | Ver acciones de seguimiento | Revisar las observaciones de QA con el CL y registrar responsables y acciones. |
+| Resto de requisitos de E05 | Validado con observaciones | Ver acciones de seguimiento | Confirmar el alcance y registrar la decisión del CL sobre la versión presentada. |
 
 ## Agenda de la sesión
 
 1. Confirmar E05 v0.5 y el commit presentado, el dictamen de Andrés sobre v0.4 y su confirmación de los ajustes posteriores.
 2. Revisar el alcance y las decisiones ya registradas en el [PR #45](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/45): 404/422, evaluación más reciente y `respuesta_id` nullable.
-3. Resolver «C sin evidencia» y revisar las observaciones documentales que sigan abiertas (RF-15, RNF-02 y RNF-03).
+3. Presentar B1 y SC-03 aprobadas como alcance, asignar implementación/verificación y revisar las observaciones documentales que sigan abiertas (RF-15, RNF-02 y RNF-03).
 4. Registrar la decisión de Ricardo sobre la especificación, sus observaciones, responsables, plazos y el enlace al acta o comentario de aprobación.
 
 ## Resultado
-Pendiente de validación. En la sesión se registrarán la decisión de Ricardo (CL), sus observaciones y las acciones acordadas.
+
+**Valido E05 v0.5 con observaciones**, como cliente simulado. Acepto la especificación como base
+para continuar con las acciones siguientes. Esta validación documental no cierra las pruebas de producto,
+SC-01/SC-03 ni la aceptación final E20.
+
+| Observación / acción | Responsable | Evidencia para cerrar |
+| --- | --- | --- |
+| RF-08: conciliar rechazo de descripción vacía con el archivo que usa nombre como descripción alternativa | Andrés confirma el criterio y actualiza su caso; Julio consolida | E05 revisada, con prueba separada para archivo y enlace sin descripción |
+| RF-09: reponer cálculo de norma sobre todos los ítems, no promedio de apartados | Julio; verifica Andrés | Ajuste propuesto en #56 y confirmación de QA |
+| B1: aviso C sin evidencia sin alterar fórmula, API o PDF | Andrés | PR y CP-M5-13 actualizado, verificado por otro integrante |
+| SC-03: acceso directo y coherencia visual acotada | Julio; verifica QA/revisor | CP-M4-01, regresión de flujos y capturas E17 |
+| RNF-07: medir contraste/foco de los módulos que cambien | Dueños de módulos; Andrés consolida | Mediciones de los estados afectados, no extrapolar M1–M3 |
+| RNF-06 y entrega | Ricardo y Jordy | Instalación en otro equipo y resultado; E16/URL si se dispone de cuenta |
+| Contenido | Equipo; integra Jordy | #53 integrado, catálogo completo y cotejo CP-CONT-01 |
+
+Julio consolida la siguiente versión de E05 y enlaza estas acciones con sus casos. Andrés verifica
+los criterios modificados antes de tratarlos como resueltos. Los plazos se coordinan en el plan de cierre.
+
 
 ## Firmas
 
 | Rol | Nombre | Firma / aprobación (PR o comentario) | Fecha |
 | --- | --- | --- | --- |
-| CL (simulado) | Ricardo | | |
-| AN | Julio | | |
+| CL (simulado) | Ricardo | Validación expresa de E05 v0.5 con observaciones, registrada en el [PR #57](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/57). | 2026-12-08 |
+| AN | Julio | Consolidación documental del resultado y de las acciones de seguimiento del CL. | 2026-12-08 |
