@@ -3,7 +3,7 @@
 | Campo | Valor |
 | --- | --- |
 | ID | E15 |
-| Versión | 0.2 |
+| Versión | 0.3 |
 | Elabora | Andrés (QA) |
 | Revisa | Jordy (GP) |
 | Aprueba | — |
@@ -17,6 +17,7 @@
 | --- | --- | --- | --- |
 | 0.1 | AAAA-MM-DD | | Creación |
 | 0.2 | 2026-12-09 | Andrés | Primera redacción completa, sobre `develop` en `9933009`. Consolida las pruebas automáticas, la cobertura, el recorrido E2E manual, las mediciones de RNF, las pruebas de los cambios SC-01, SC-03 y B1, y los defectos encontrados. Lo que no se ejecutó queda como pendiente |
+| 0.3 | 2026-12-09 | Andrés | Incorpora la ejecución de RNF-06 que hizo Jordy (rama de cierre) y el dictamen de QA sobre su independencia frente a E05: se ejecutó, pero **no acredita el criterio** y no registra tiempos. RNF-06 pasa de «sin ejecutar» a «ejecutado sin independencia acreditada» (sección 7.1) y se actualizan los pendientes 1 a 3 |
 
 ---
 
@@ -27,7 +28,7 @@ esté aceptado: eso lo decide el CL con E20.
 
 | Dato | Valor |
 | --- | --- |
-| Versión probada | `develop` en el commit `9933009` (fusión del PR #66, 2026-12-09). La CI de ese commit terminó en verde (2 min 3 s). **No incluye** los PR abiertos #67, #68 y #69 (solo documentación) |
+| Versión probada | `develop` en el commit `9933009` (fusión del PR #66, 2026-12-09). La CI de ese commit terminó en verde (2 min 3 s). **No incluye** los PR abiertos #67, #68, #69 y #71 (solo documentación). La ejecución de RNF-06 de Jordy está en su rama de cierre `docs/cierre-final-d9` (commit `a9dc2b1`), que todavía no está en `develop`; se cita desde allí y no se enlaza |
 | Fechas | Del plan (2 de diciembre) a la ejecución del 2026-12-09 |
 | Equipo de Andrés | Windows 11 Home 10.0.26300, AMD Ryzen 5 5600H (6 núcleos, 12 hilos), 27,9 GB de RAM; Python 3.14.6, Node v26.13.1; navegador integrado de la aplicación de Claude (Chromium 156) |
 | CI | GitHub Actions: Pytest del backend (Python 3.12), validación de las 14 fichas contra el esquema v1.0, y pruebas y compilación del frontend |
@@ -41,11 +42,13 @@ esté aceptado: eso lo decide el CL con E20.
 | B1 (aviso «Cumple sin evidencia»), CP-M5-13; RF-08, CP-EVAL-09, 16 y 19 | Julio, PR #65 | Sí |
 | SC-03, CP-EVAL-14 y reporte E19 | Jordy, verificación del GP | Sí |
 | Instalador, persistencia y alta de otra familia | Ricardo | No: es su autor |
+| Instalación en otro equipo (RNF-06) | Jordy, 2026-12-09 | **No, según E05**: él también escribió código del sistema (sección 7.1) |
 
 **Resultado en una línea.** Las 179 pruebas automáticas pasan (137 del backend y 42 del frontend), los tres casos E2E
-manuales y los requisitos no funcionales ejecutados cumplen, y **no hay defectos abiertos de severidad alta o media**. Siguen
-sin ejecutarse RNF-06 (instalación en otro equipo), la repetición independiente de CP-E2E-01 y la parte del cotejo de
-CP-CONT-01 contra el texto de la norma (sección 7).
+manuales y los requisitos no funcionales ejecutados cumplen, y **no hay defectos abiertos de severidad alta o media**. RNF-06
+se ejecutó el 2026-12-09 en otro equipo, pero **sin la independencia que exige E05** («una persona que no escribió el código») y sin
+registrar tiempos, así que no cuenta como aprobado (sección 7.1). Siguen sin ejecutarse la repetición independiente de CP-E2E-01,
+RNF-04 en otro equipo y la parte del cotejo de CP-CONT-01 contra el texto de la norma (sección 7).
 
 ## 2. Resultados por nivel
 
@@ -56,7 +59,7 @@ CP-CONT-01 contra el texto de la norma (sección 7).
 | Integración · API con base de datos (`TestClient` y SQLite) | 115 | 115 | 0 | El mismo archivo de Pytest |
 | Sistema (E2E), a mano en el navegador | 3 | 3 | 0 | [Recorrido E2E manual](resultados/2026-12-09-e2e-manual.md) (PR #69) |
 | Seguridad (contraseñas y roles) | 6 de Pytest (ya contadas arriba: CP-BASE-08 a 11 y CP-EVAL-11) y CP-E2E-03 | Todas | 0 | Pytest y E2E manual; CP-E2E-03: 11 de 11 peticiones como se esperaba |
-| No funcional (RNF-01 a RNF-07) | 7 requisitos | 5 cumplen, 1 parcial (RNF-07), 1 sin ejecutar (RNF-06) | 0 | Sección 5 |
+| No funcional (RNF-01 a RNF-07) | 7 requisitos | 5 cumplen, 1 parcial (RNF-07) y 1 ejecutado sin independencia acreditada (RNF-06) | 0 | Sección 5 y 7.1 |
 | Persistencia (RNF-02) | CP-EVAL-12 (Pytest) y CP-INST-01 (Docker) | Ambos | 0 | [Instalador, Ricardo](resultados/2026-12-08-instalador-ricardo.md) |
 | Contenido (CP-CONT-01) | Validador sobre las 14 fichas | 14 de 14, 0 errores de esquema | 0 | Ver la nota debajo |
 | Aceptación (E20) | 0 | — | — | Pendiente: el CL firma al cierre |
@@ -129,7 +132,7 @@ Hoy **no hay defectos abiertos de gravedad alta o media**. Los abiertos son D-07
 | RNF-03 | Contraseñas con bcrypt, JWT y permisos por rol en Pytest (CP-BASE-08 a 11, CP-EVAL-11). Como consultor, la interfaz no ofrece editar y la API responde 403 a 7 escrituras y a la administración, y 401 sin token (CP-E2E-03) | Sí |
 | RNF-04 | Con la evaluación completa de 29110-5-1-2 (72 ítems): ficha 40 ms, lista 124 ms y tablero 164,5 ms de mediana; máximos de 63, 171 y 237 ms frente a 2 s. [Detalle](resultados/2026-12-09-rnf04-rendimiento.md) | Sí, medido en el equipo de Andrés y no en el de laboratorio que pide el caso |
 | RNF-05 | README de backend y frontend con instalación y uso; 16 módulos del backend con docstring; 15 archivos del frontend con comentario inicial tras el PR #63; CI de `develop` en verde. [Detalle](resultados/2026-12-09-rnf05-documentacion.md) | Sí, con la observación D-08. La CI no tiene el linter que preveía T-A09 |
-| RNF-06 | Instalar en otro equipo siguiendo solo el manual técnico | **Sin ejecutar** (sección 7) |
+| RNF-06 | Instalar y ejecutar en otro equipo siguiendo solo el manual técnico, por una persona que no escribió el código (E05) | **Ejecutado sin independencia acreditada**: Jordy lo instaló con E18 en otro equipo el 2026-12-09 (14 de 14 normas, `/salud`, roles y persistencia conformes), pero escribió código del sistema y el registro no trae tiempos ni pasos confusos. **No cuenta como aprobado** hasta repetirlo con un ejecutor externo o hasta una decisión del CL (sección 7.1) |
 | RNF-07 | Contraste de M1 a M3 con un mínimo de 4,6075:1 en 470 muestras ([medición de Julio](resultados/2026-12-08-contraste-m1-m3.md)); Administración con 8,26:1 y 8,50:1 en sus botones; teclado y foco visible a 390 px ([SC-03](resultados/2026-12-08-sc03-rnf01.md)) | **Parcial**: faltan Evaluaciones y Tablero (M4 y M5), y las mediciones de M1 a M3 se hicieron en modo demostración |
 
 ## 6. Pruebas de cambios (SC)
@@ -153,17 +156,17 @@ unitarias y los casos E2E, con el truncado a un decimal comprobado en pantalla);
 de integración; las 14 fichas cumplen el esquema v1.0; las solicitudes de cambio SC-01 y SC-03 y la decisión B1 están
 implementadas y verificadas por una persona distinta a su autor; y los requisitos no funcionales ejecutados cumplen.
 
-**Lo que no se puede afirmar todavía.** Que el sistema se instale en otro equipo siguiendo solo el manual (RNF-06), que
-M4 y M5 estén verificados de forma independiente, que las pantallas del frontend estén cubiertas por pruebas automáticas, ni que
+**Lo que no se puede afirmar todavía.** Que el sistema se instale en otro equipo siguiendo solo el manual **con la independencia que exige E05**
+(RNF-06: hay una ejecución, pero no la acredita), que M4 y M5 estén verificados de forma independiente, que las pantallas del frontend estén cubiertas por pruebas automáticas, ni que
 la lista de 29110-5-1-2 coincida tarea por tarea con el texto de la norma.
 
 **Pendientes antes de la firma de E20**
 
 | # | Pendiente | Responsable | Estado |
 | --- | --- | --- | --- |
-| 1 | RNF-06: instalar y ejecutar en otro equipo siguiendo solo el manual técnico, con una persona que no escribió el instalador | Ricardo y Jordy | Sin ejecutar |
-| 2 | Repetir CP-E2E-01 por una persona distinta a Andrés (PR #69) | Julio o Jordy | Sin ejecutar |
-| 3 | Repetir CP-RNF-04 en el equipo de laboratorio o en el de RNF-06 | Quien haga el punto 1 | Sin ejecutar |
+| 1 | RNF-06: instalar y ejecutar en otro equipo siguiendo solo el manual técnico (E18), con una persona que **no escribió el código**, y llenar la hoja de ejecución de Ricardo (`plantilla-rnf06-cierre.md`, en el PR #71). Jordy lo ejecutó el 2026-12-09 sin acreditar ese criterio y sin tiempos; hay que repetirlo o que el CL decida (7.1) | Ricardo (decide) y Jordy | **Abierto**: ejecutado sin independencia acreditada |
+| 2 | Repetir CP-E2E-01 por una persona distinta a Andrés (PR #69). Puede hacerlo el mismo ejecutor externo del punto 1 | Ejecutor del punto 1, Julio o Jordy | Sin ejecutar: el PR #69 aún no tiene revisión |
+| 3 | Repetir CP-RNF-04 en el equipo de la prueba de RNF-06, con la evaluación completa de 29110-5-1-2 y sin copiar tiempos de otro equipo | Quien haga el punto 1 | Sin ejecutar: la hoja de ejecución está en blanco y la ejecución de Jordy no midió tiempos |
 | 4 | Cotejo de las 72 tareas de 29110-5-1-2 con el texto de la norma (CP-CONT-01, parte manual) | Andrés (tiene la edición 2025) | Sin ejecutar |
 | 5 | RNF-07: medir contraste y foco de Evaluaciones y Tablero, con datos reales y no con el modo demostración | Andrés (consolida; E06) | Sin ejecutar |
 | 6 | E05 v0.6: incorporar el criterio de RF-08 y que QA verifique la versión consolidada (D-07) | Julio y Andrés | Abierto |
@@ -174,7 +177,44 @@ la lista de 29110-5-1-2 coincida tarea por tarea con el texto de la norma.
 **Limitaciones del informe.** (a) La cobertura del backend es de sentencias y se midió en el equipo de Andrés con Python 3.14.6; la CI
 usa 3.12. (b) El frontend no tiene pruebas de componentes: las pantallas se comprobaron a mano. (c) La CI no tiene el linter que preveía
 la tarea T-A09. (d) Las pruebas E2E se hicieron a mano en un solo navegador y un solo tamaño, porque AC-04 retiró Playwright. (e) Los defectos
-no se llevaron como issues, y por eso su registro depende de las revisiones de los PR y de este informe.
+no se llevaron como issues, y por eso su registro depende de las revisiones de los PR y de este informe. (f) La ejecución de RNF-06 de Jordy y la URL pública de Railway (E16 v0.6, PR #71) se
+citan desde ramas que todavía no están en `develop`; no las repetí.
 
 **Recomendación de QA.** No hay defectos abiertos de gravedad alta o media. Para que el CL revise E20 con este informe como base, conviene
-cerrar al menos los pendientes 1 a 3, que son los que el CL pidió expresamente y los únicos que dependen de otro equipo.
+cerrar al menos los pendientes 1 a 3, que son los que el CL pidió expresamente y los únicos que dependen de otro equipo, y que el CL decida entre las
+opciones A y B de la sección 7.1 para RNF-06.
+
+### 7.1 RNF-06: dictamen de QA sobre la ejecución de Jordy
+
+Ricardo pidió, en el PR #71, acreditar con QA el criterio exacto de independencia o repetir la prueba con un ejecutor externo. E05
+exige que **«una persona que no escribió el código instale y ejecute el sistema en otro equipo siguiendo solo el manual técnico, sin
+ayuda del equipo, y registre el resultado»**; CP-RNF-06 añade anotar cada paso que falle o no se entienda y el tiempo total.
+
+| Criterio | Lo que muestra el registro de Jordy (2026-12-09) | Dictamen de QA |
+| --- | --- | --- |
+| Una persona que no escribió el código | Se presenta como «persona distinta al autor del instalador y del manual técnico E18». El historial de Git muestra que Jordy tiene **6 commits de código del sistema** (`backend/app` y `frontend/src`), entre ellos la base del backend (`713bdf3`) y M6 | **No cumple** |
+| Solo el manual, sin ayuda del equipo | Dice que siguió E18 sin cambiar código, pero no registra la ayuda recibida (la hoja de Ricardo la pide) | Sin acreditar |
+| Otro equipo | «equipo personal del GP, distinto al equipo de Ricardo»; no aclara si es una máquina donde el equipo desarrolla | Sin acreditar |
+| Pasos fallidos o confusos y tiempo total | Todos los pasos figuran «Conforme»; no hay hora de inicio ni de fin | **Falta** |
+| Versión instalada | `develop` en `6df56d4` (anterior a la actual, `9933009`) y la rama `feature/mejoras-usabilidad-ui` en `93e60bb` | Sin acreditar que sea la entregable |
+
+Los cuatro integrantes tienen commits de código del sistema (Julio 9, Andrés 8, Jordy 6 y Ricardo 3, sin contar fusiones), así que **ninguna
+persona del equipo cumple E05 tal como está escrito**.
+
+**Qué sí demuestra.** Que el instalador y E18 funcionan en una segunda máquina Windows con Docker: arranque con `iniciar.bat`, `/salud` con
+HTTP 200 y 14 de 14 normas, un evaluador que no ve Administración y datos que sobreviven a detener y volver a iniciar. Es evidencia de apoyo.
+
+**Complemento fuera del caso.** El registro de Jordy añade un despliegue en Railway Free. Ricardo comprobó HTTP 200 en la interfaz, las
+familias y `/salud` de la URL pública (E16 v0.6, PR #71); no comprobó el inicio de sesión de un docente ni qué commit está desplegado.
+No sustituye a RNF-06, que pide una instalación siguiendo el manual.
+
+**Opciones.** Decide el CL; este informe no puede aceptar por él.
+
+- **A. Ejecutor externo (recomendada por QA).** Una persona ajena al equipo, en otro equipo, con la hoja de Ricardo llena. Cumple E05 al
+  pie de la letra y, en la misma sesión, permite cerrar los pendientes 2 y 3.
+- **B. Desviación aprobada por escrito.** El CL acepta la ejecución de Jordy y cambia el criterio a «no escribió el instalador ni el manual».
+  Es un cambio sobre un requisito validado en E06 y debe constar en sus decisiones; QA lo registraría como «cumple con desviación
+  aprobada», no como cumplimiento pleno. Solo si no hay ejecutor externo a tiempo.
+
+**Qué hará este informe.** RNF-06 sigue como «ejecutado sin independencia acreditada» y pasa a «cumple» únicamente con el resultado de la
+opción A o con el registro escrito de la decisión de la opción B.
