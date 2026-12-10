@@ -2,13 +2,17 @@
 
 .solo-lectores { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-.modulos-nav { display: flex; gap: .35rem; flex-wrap: wrap; max-width: 1160px; margin: auto; padding: .75rem clamp(1rem, 4vw, 2rem) 0; }
+.modulos-barra { background: var(--papel); border-bottom: 1px solid var(--linea); }
+.modulos-nav { display: flex; gap: .25rem; flex-wrap: wrap; max-width: 1160px; margin: auto; padding: 0 clamp(1rem, 4vw, 2rem); }
+.modulos-nav button { border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: transparent; color: #42536c; padding: .82rem 1rem; font-weight: 600; }
+.modulos-nav button:hover { background: #f2f5f8; color: var(--noche); }
+.modulos-nav button[aria-pressed="true"] { background: transparent; color: var(--azul); border-bottom-color: var(--azul); }
 
 .modulo { max-width: 1160px; margin: auto; padding: clamp(1.25rem, 4vw, 2.5rem) clamp(1rem, 4vw, 2rem) 3rem; }
 .modulo h1 { font-size: clamp(1.9rem, 4vw, 3rem); }
 .modulo .encabezado { margin-bottom: .75rem; }
 .introduccion-modulo { max-width: 70ch; color: #42536c; margin-bottom: 1.25rem; }
-.tarjeta { background: white; border: 1px solid var(--linea); border-top: .25rem solid var(--azul); padding: clamp(1rem, 3vw, 1.6rem); margin-bottom: 1.25rem; }
+.tarjeta { background: white; border: 1px solid var(--linea); border-top: .25rem solid var(--azul); border-radius: .45rem; box-shadow: 0 2px 10px #1027440c; padding: clamp(1rem, 3vw, 1.6rem); margin-bottom: 1.25rem; }
 .tarjeta h2 { margin-bottom: .5rem; font-size: 1.35rem; }
 .tarjeta h3 { margin: 1.4rem 0 .4rem; font-size: 1.1rem; }
 .modulo .ayuda { margin: .35rem 0 .75rem; color: #42536c; font-size: .9rem; }
@@ -18,15 +22,15 @@
 .modulo .controles { margin-block: .5rem; }
 .modulo .controles select { min-width: 14rem; }
 
-textarea { width: 100%; padding: .65rem .8rem; border: 1px solid var(--linea); border-radius: .35rem; color: var(--tinta); background: white; font: inherit; resize: vertical; }
+textarea { width: 100%; padding: .65rem .8rem; border: 1px solid var(--borde-control); border-radius: .35rem; color: var(--tinta); background: white; font: inherit; resize: vertical; }
 input:disabled, textarea:disabled, select:disabled { background: #eef2f6; color: #55657c; }
 
-.formulario { display: grid; gap: .9rem; margin-top: 1.1rem; padding: 1rem; background: #f2f6fb; border: 1px solid var(--linea); }
+.formulario { display: grid; gap: .9rem; margin-top: 1.1rem; padding: 1.05rem; background: #f7f9fc; border: 1px solid var(--linea); border-radius: .4rem; }
 .formulario h3 { margin: 0; }
 .formulario .primario { justify-self: start; }
 .campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: .9rem; }
 
-.tabla-contenedor { overflow-x: auto; margin-top: .9rem; }
+.tabla-contenedor { position: relative; overflow-x: auto; margin-top: .9rem; }
 .tabla { width: 100%; border-collapse: collapse; font-size: .95rem; }
 .tabla th, .tabla td { padding: .6rem .7rem; border-bottom: 1px solid var(--linea); text-align: left; vertical-align: middle; }
 .tabla thead th { background: #e5eef9; font-size: .85rem; }
