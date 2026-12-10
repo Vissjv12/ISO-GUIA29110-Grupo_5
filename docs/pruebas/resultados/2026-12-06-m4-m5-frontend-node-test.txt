@@ -1,0 +1,44 @@
+# Resultado de las pruebas de Node del frontend (2026-12-06)
+# Comando: npm test (desde frontend/), Node v26.13.1
+
+
+> iso-guia-29110-frontend@0.1.0 test
+> node --test
+
+✔ el índice incluye el identificador interno y permite abrir la ficha por familia y código (4.1918ms)
+✔ una familia existente sin normas devuelve un índice vacío (0.411ms)
+✔ una familia inexistente devuelve 404 en el índice y el detalle (1.277ms)
+✔ un código inexistente o de otra familia devuelve 404 (0.3287ms)
+✔ los parámetros inválidos devuelven 422 (0.4261ms)
+✔ toda petición lleva el token de la sesión (43.8065ms)
+✔ CP-EVAL-01: registrar una organización envía los tres campos del contrato (1.2121ms)
+✔ CP-EVAL-03: la evaluación se crea con la organización y la norma, nada más (0.3425ms)
+✔ CP-EVAL-04: responder usa PUT por ítem y null deja el ítem sin responder (0.399ms)
+✔ CP-M5-09: el historial filtra por organización y norma y omite los filtros vacíos (0.5978ms)
+✔ CP-M5-15: el resumen de la organización admite la familia como filtro (0.3492ms)
+✔ CP-EVAL-08: el enlace de evidencia se envía como JSON con tipo enlace (0.3145ms)
+✔ CP-EVAL-16: el archivo se envía como formulario, sin forzar el Content-Type (1.3037ms)
+✔ CP-M5-11: el porcentaje se muestra tal como lo entrega la API, con un decimal y coma (1.84ms)
+✔ CP-M5-03: un porcentaje nulo (No aplica) se muestra como «—», nunca como 0 (0.3059ms)
+✔ CP-M5-11: cada estado tiene texto y un símbolo propio, no solo color (0.2627ms)
+✔ CP-E2E-03: solo el administrador y el evaluador pueden escribir (0.2252ms)
+✔ las fechas sin hora no se mueven de día por la zona horaria (0.6708ms)
+✔ CP-EVAL-09: el enlace de evidencia debe ser http o https y sin espacios (0.3894ms)
+✔ CP-EVAL-16: el archivo no puede estar vacío ni pasar de 10 MiB (0.2842ms)
+✔ los conteos dan el total de ítems y los respondidos (0.2449ms)
+✔ CP-M5-04: las brechas completan enunciado, apartado y responsable y conservan el orden de la API (1.3895ms)
+✔ una brecha de un ítem desconocido no rompe la pantalla (0.5227ms)
+✔ el gráfico por apartado dibuja «No aplica» con la barra mínima pero lo rotula «—» (0.4032ms)
+✔ un 0,0 % real también tiene barra mínima, para que su rótulo se vea, y conserva su valor real (0.2945ms)
+✔ CP-M5-06: el gráfico por norma usa el código del índice de la biblioteca (0.395ms)
+✔ CP-M5-09: el historial se dibuja de la evaluación más antigua a la más reciente (0.3112ms)
+✔ CP-EVAL-13: marcar un ítem cambia solo ese ítem y no modifica el resumen original (0.2583ms)
+✔ si solo existe una organización se elige sola; con varias hay que elegir (0.2851ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 296.0471

@@ -1,0 +1,71 @@
+# node --test del frontend con cobertura · develop en 9933009 · 2026-12-09
+# Comando (desde frontend/): node --test --experimental-test-coverage
+# Equipo de Andrés: Windows 11, Node v26.13.1.
+
+✔ el índice incluye el identificador interno y permite abrir la ficha por familia y código (7.272ms)
+✔ una familia existente sin normas devuelve un índice vacío (0.4302ms)
+✔ una familia inexistente devuelve 404 en el índice y el detalle (2.1491ms)
+✔ un código inexistente o de otra familia devuelve 404 (0.5523ms)
+✔ los parámetros inválidos devuelven 422 (0.7566ms)
+✔ toda petición lleva el token de la sesión (86.27ms)
+✔ CP-EVAL-01: registrar una organización envía los tres campos del contrato (3.7125ms)
+✔ CP-EVAL-03: la evaluación se crea con la organización y la norma, nada más (0.5727ms)
+✔ CP-EVAL-04: responder usa PUT por ítem y null deja el ítem sin responder (1.2893ms)
+✔ CP-M5-09: el historial filtra por organización y norma y omite los filtros vacíos (1.5064ms)
+✔ CP-M5-15: el resumen de la organización admite la familia como filtro (1.2978ms)
+✔ CP-EVAL-08: el enlace de evidencia se envía como JSON con tipo enlace (1.4821ms)
+✔ CP-EVAL-16: el archivo se envía como formulario, sin forzar el Content-Type (7.8376ms)
+✔ CP-M5-11: el porcentaje se muestra tal como lo entrega la API, con un decimal y coma (4.5393ms)
+✔ CP-M5-03: un porcentaje nulo (No aplica) se muestra como «—», nunca como 0 (1.3544ms)
+✔ CP-M5-11: cada estado tiene texto y un símbolo propio, no solo color (2.012ms)
+✔ CP-E2E-03: solo el administrador y el evaluador pueden escribir (0.5878ms)
+✔ las fechas sin hora no se mueven de día por la zona horaria (1.2113ms)
+✔ CP-EVAL-09: el enlace de evidencia debe ser http o https y sin espacios (0.8812ms)
+✔ CP-EVAL-16: el archivo no puede estar vacío ni pasar de 10 MiB (0.5838ms)
+✔ los conteos dan el total de ítems y los respondidos (0.3566ms)
+✔ CP-M5-04: las brechas completan enunciado, apartado y responsable y conservan el orden de la API (4.3345ms)
+✔ una brecha de un ítem desconocido no rompe la pantalla (0.3969ms)
+✔ CP-M5-17: las opciones del filtro solo ofrecen procesos y responsables con brechas, con su cantidad (3.8151ms)
+✔ CP-M5-17: filtrar por proceso deja solo las brechas de ese apartado y conserva el orden de la API (0.5985ms)
+✔ CP-M5-17: filtrar por responsable, incluida la opción «Sin responsable» (0.4196ms)
+✔ CP-M5-17: los dos filtros se combinan y «Todos» no excluye nada (0.4541ms)
+✔ CP-M5-13: el aviso cuenta solo los ítems en Cumple sin ninguna evidencia (0.6954ms)
+✔ CP-M5-13: sin ítems en Cumple sin evidencia no hay aviso, y un ítem sin el dato `evidencias` cuenta como sin evidencia (0.5284ms)
+✔ CP-M5-17: un filtro cuya opción desaparece tras «Actualizar» no se reactiva cuando la brecha vuelve (0.8802ms)
+✔ CP-M5-17: filtrosVigentes limpia solo el filtro que ya no existe y acepta los valores vacíos (0.4609ms)
+✔ CP-M5-17: una brecha de un ítem desconocido sin apartado ni responsable se filtra sin romper (0.4435ms)
+✔ el gráfico por apartado dibuja «No aplica» con la barra mínima pero lo rotula «—» (0.594ms)
+✔ un 0,0 % real también tiene barra mínima, para que su rótulo se vea, y conserva su valor real (0.4841ms)
+✔ CP-M5-06: el gráfico por norma usa el código del índice de la biblioteca (0.8779ms)
+✔ CP-M5-09: el historial se dibuja de la evaluación más antigua a la más reciente (0.5786ms)
+✔ CP-EVAL-13: marcar un ítem cambia solo ese ítem y no modifica el resumen original (0.4632ms)
+✔ si solo existe una organización se elige sola; con varias hay que elegir (0.4141ms)
+✔ CP-M6-06: descarga el PDF con el token y el nombre que define el backend (132.9427ms)
+✔ CP-M6-07: un error del backend se muestra con su detail y conserva el código (6.0155ms)
+✔ CP-M6-07: sin API, con id inválido o si la respuesta no es PDF, no descarga nada (2.4347ms)
+✔ el nombre del archivo se lee de filename* o filename y nunca incluye rutas (1.4491ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 831.1538
+ℹ start of coverage report
+ℹ ------------------------------------------------------------------
+ℹ file              | line % | branch % | funcs % | uncovered lines
+ℹ ------------------------------------------------------------------
+ℹ src               |        |          |         | 
+ℹ  mocks            |        |          |         | 
+ℹ   biblioteca.mjs  | 100.00 |   100.00 |  100.00 | 
+ℹ  modules          |        |          |         | 
+ℹ   checklist       |        |          |         | 
+ℹ    cliente.mjs    | 100.00 |   100.00 |   93.33 | 
+ℹ    formato.mjs    |  99.12 |    96.15 |  100.00 | 66-67
+ℹ   reportes        |        |          |         | 
+ℹ    descarga.mjs   | 100.00 |    82.61 |  100.00 | 
+ℹ ------------------------------------------------------------------
+ℹ all files         |  99.46 |    95.29 |   98.48 | 
+ℹ ------------------------------------------------------------------
+ℹ end of coverage report

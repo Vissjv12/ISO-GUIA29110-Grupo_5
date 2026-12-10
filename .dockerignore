@@ -1,0 +1,17 @@
+.git
+**/node_modules
+**/dist
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.env
+**/.env.*
+acceso-local.txt
+instalador
+iniciar.bat
+detener.bat
+**/*.db
+backend/datos
+docs
+equipo
+tmp

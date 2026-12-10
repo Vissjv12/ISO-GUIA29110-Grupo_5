@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ISO-Guía 29110 · Presentación D04</title>
+  <style>
+    :root { color-scheme: dark; font-family: Arial, Helvetica, sans-serif; background: #102238; color: #fff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100dvh; display: grid; place-content: center; padding: .75rem; gap: .6rem; }
+    main { width: min(97vw, calc((100dvh - 5rem) * 16 / 9)); container-type: inline-size; }
+    .slide { background: #f7faf9; color: #122a37; width: 100%; aspect-ratio: 16 / 9; padding: 4.6cqw 5.2cqw 3.3cqw; position: relative; border-top: 1cqw solid #0f7567; overflow: hidden; }
+    .slide[hidden] { display: none; }
+    .slide h1, .slide h2, .slide h3, .slide p { margin: 0; }
+    .slide h2 { font-weight: 750; font-size: 4.15cqw; line-height: 1.04; letter-spacing: -.11cqw; margin-bottom: 1.7cqw; }
+    .label { color: #116357; font-size: 1.35cqw; font-weight: 700; margin-bottom: 1.2cqw !important; }
+    .slide p, .slide li { font-size: 1.85cqw; line-height: 1.35; }
+    .intro { color: #324d59; margin-bottom: 2.2cqw !important; }
+    .cover { background: #0f2e3e; color: #f7faf9; display: grid; align-content: center; padding-left: 7.25cqw; }
+    .cover::after { content: ""; position: absolute; inset: 8cqw 7cqw 8cqw auto; width: 22cqw; border: .24cqw solid #3ba594; box-shadow: -1.2cqw 1.2cqw 0 -0.24cqw #0f2e3e, -1.2cqw 1.2cqw 0 #3ba594, -2.4cqw 2.4cqw 0 -0.24cqw #0f2e3e, -2.4cqw 2.4cqw 0 #3ba594; }
+    .cover .label { color: #8cd4c4; }
+    .cover h1 { font-size: 6.65cqw; line-height: 1.05; letter-spacing: -.24cqw; }
+    .cover .subtitle { max-width: 50cqw; font-size: 2.4cqw; margin-top: 1.5cqw; }
+    .cover .credit { color: #b4d8d1; margin-top: 3.7cqw; font-size: 1.65cqw; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.2cqw; }
+    .pair { border-top: .27cqw solid #0f7567; padding-top: 1.3cqw; }
+    .slide h3 { font-size: 2.05cqw; line-height: 1.1; margin-bottom: .75cqw; }
+    .pair p + p { margin-top: 1.8cqw; }
+    .showcase { display: grid; grid-template-columns: 34% 1fr; align-items: start; gap: 2cqw; }
+    .showcase figure { margin: 0; }
+    .showcase img { display: block; width: 100%; max-height: 28.8cqw; object-fit: contain; object-position: top left; }
+    .showcase .recorte { height: 28.8cqw; object-fit: cover; object-position: top; }
+    figcaption { margin-top: .7cqw; font-size: 1.25cqw; line-height: 1.25; color: #405d64; }
+    .steps { margin: .3cqw 0 0; padding-left: 2.3cqw; }
+    .steps li { margin-bottom: 1.4cqw; }
+    .formula { color: #116357; font-weight: 700; font-size: 1.65cqw !important; }
+    .layers { list-style: none; display: grid; gap: 1.05cqw; padding: 0; margin: 0; }
+    .layers li { display: grid; grid-template-columns: 24% 1fr; gap: 1.3cqw; padding: 1.2cqw 1.5cqw; background: #e9f3ef; border-left: .4cqw solid #116357; }
+    .closing { margin-top: 1.9cqw !important; }
+    .folio { position: absolute; bottom: 1.4cqw; right: 5.2cqw; font: 700 1.15cqw Arial, sans-serif; color: #405d64; }
+    .controls { display: flex; align-items: center; justify-content: center; gap: .5rem; flex-wrap: wrap; }
+    button { font: inherit; color: #fff; background: #223b53; border: 1px solid #405976; border-radius: .25rem; padding: .42rem .75rem; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: default; }
+    button:focus-visible { outline: 2px solid #8cd4c4; outline-offset: 2px; }
+    .counter { color: #d5e8e4; min-width: 3ch; text-align: center; }
+    @media print {
+      @page { size: 12in 6.75in; margin: 0; }
+      body { display: block; padding: 0; }
+      main { width: 12in; }
+      .slide { display: block !important; break-after: page; print-color-adjust: exact; }
+      .slide:last-child { break-after: auto; }
+      .cover { display: grid !important; }
+      .controls { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main id="diapositivas" aria-label="Presentación ISO-Guía 29110">
+    <section class="slide cover" aria-labelledby="portada">
+      <p class="label">ESPE · Aseguramiento de Software · Grupo 5</p>
+      <h1 id="portada">ISO-Guía 29110</h1>
+      <p class="subtitle">Consulta de normas y evaluación del Perfil Básico</p>
+      <p class="credit">Jordy Viscaino, Julio Blacio, Andrés Cedeño y Ricardo Lainez</p>
+    </section>
+    <section class="slide" aria-labelledby="gestion" hidden>
+      <p class="label">Jordy · Gestión del proyecto</p>
+      <h2 id="gestion">El Perfil Básico aplicado al proyecto</h2>
+      <p class="intro">Las evidencias permiten seguir una decisión desde el alcance hasta su prueba.</p>
+      <div class="grid">
+        <div class="pair">
+          <h3>Gestión del proyecto</h3>
+          <p><strong>E00, E01 y E02.</strong> Arranque, enunciado y planificación.</p>
+          <p><strong>Reportes y cambios.</strong> Seguimiento del avance, riesgos y acciones correctivas.</p>
+        </div>
+        <div class="pair">
+          <h3>Implementación de software</h3>
+          <p><strong>E05 y E08.</strong> Los requisitos se relacionan con casos de prueba.</p>
+          <p><strong>E06.</strong> E05 v0.5 validada con observaciones por el cliente simulado.</p>
+        </div>
+      </div>
+      <span class="folio">2/6</span>
+    </section>
+    <section class="slide" aria-labelledby="biblioteca" hidden>
+      <p class="label">Julio · Biblioteca, fichas y enlaces · M1–M3</p>
+      <h2 id="biblioteca">Del catálogo a la ficha de una norma</h2>
+      <div class="showcase">
+        <ol class="steps">
+          <li>Seleccionar ISO/IEC 29110 y consultar sus 14 fichas.</li>
+          <li>Buscar por código o título, o navegar por el mapa.</li>
+          <li>Abrir la ficha y consultar el enlace oficial.</li>
+          <li>Usar «Evaluar esta norma» con el rol evaluador.</li>
+        </ol>
+        <figure>
+          <img src="../evidencias/m1-mapa-demo.png" alt="Biblioteca de ISO-Guía con filtro, mapa y selector de familia">
+          <figcaption>Mapa de la biblioteca en modo demostración.</figcaption>
+        </figure>
+      </div>
+      <span class="folio">3/6</span>
+    </section>
+    <section class="slide" aria-labelledby="evaluacion" hidden>
+      <p class="label">Andrés · Evaluación y tablero · M4–M5</p>
+      <h2 id="evaluacion">Cómo se explica un resultado</h2>
+      <div class="showcase">
+        <div>
+          <ol class="steps">
+            <li>Registrar la respuesta y su evidencia.</li>
+            <li>Consultar el estado y las brechas.</li>
+            <li>Abrir el detalle para descargar el PDF de M6.</li>
+          </ol>
+          <p class="formula">Cumplimiento = (C + 0,5 × P) ÷ (total − NA) × 100</p>
+          <p><strong>SoftAndes S.A.S.</strong> obtuvo 90,0 % («Casi conforme») en la evaluación de los 72 ítems de 29110-5-1-2.</p>
+          <p><a href="../entrega/reporte-softandes-29110-5-1-2.pdf" target="_blank" rel="noopener">Abrir reporte E19</a></p>
+        </div>
+        <figure>
+          <img src="../pruebas/resultados/2026-12-06-m5-tablero-organizacion.jpg" alt="Tablero de evaluación con indicador de cumplimiento por organización">
+          <figcaption>Tablero comprobado con datos de prueba.</figcaption>
+        </figure>
+      </div>
+      <span class="folio">4/6</span>
+    </section>
+    <section class="slide" aria-labelledby="admin" hidden>
+      <p class="label">Ricardo · Administración · M7</p>
+      <h2 id="admin">Quién puede publicar contenido</h2>
+      <div class="showcase">
+        <ul class="steps">
+          <li>Gestionar las cuentas y sus roles.</li>
+          <li>Crear una familia.</li>
+          <li>Importar fichas JSON o YAML con validación de esquema.</li>
+        </ul>
+        <figure>
+          <img class="recorte" src="../pruebas/resultados/2026-12-06-m7-admin.png" alt="Encabezado de Administración y formulario de alta de usuarios">
+          <figcaption>Vista superior de Administración con datos de prueba.</figcaption>
+        </figure>
+      </div>
+      <span class="folio">5/6</span>
+    </section>
+    <section class="slide" aria-labelledby="arquitectura" hidden>
+      <p class="label">Ricardo · Arquitectura y cierre</p>
+      <h2 id="arquitectura">Arquitectura en tres capas</h2>
+      <ol class="layers">
+        <li><strong>Interfaz</strong><span>React y Vite. Biblioteca, evaluaciones, tablero y administración.</span></li>
+        <li><strong>Aplicación</strong><span>FastAPI. Contrato HTTP, permisos, cálculo y generación de reportes.</span></li>
+        <li><strong>Persistencia</strong><span>SQLAlchemy y SQLite. Versiones de fichas, respuestas y evaluaciones.</span></li>
+      </ol>
+      <p class="closing">Instalador Docker candidato con cuenta docente. La prueba de instalación en otro equipo está pendiente.</p>
+      <span class="folio">6/6</span>
+    </section>
+  </main>
+  <nav class="controls" aria-label="Controles de la presentación">
+    <button id="prev" type="button">Anterior</button>
+    <span id="counter" class="counter" aria-live="polite">1/6</span>
+    <button id="next" type="button">Siguiente</button>
+    <button id="fullscreen" type="button">Pantalla completa</button>
+  </nav>
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const prev = document.getElementById("prev");
+    const next = document.getElementById("next");
+    const counter = document.getElementById("counter");
+    let index = 0;
+
+    function mostrar(nuevoIndice) {
+      index = Math.max(0, Math.min(slides.length - 1, nuevoIndice));
+      slides.forEach((slide, numero) => { slide.hidden = numero !== index; });
+      counter.textContent = `${index + 1}/${slides.length}`;
+      prev.disabled = index === 0;
+      next.disabled = index === slides.length - 1;
+    }
+
+    function pantallaCompleta() {
+      if (document.fullscreenElement) {
+        document.exitFullscreen?.().catch(() => {});
+      } else {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      }
+    }
+
+    prev.addEventListener("click", () => mostrar(index - 1));
+    next.addEventListener("click", () => mostrar(index + 1));
+    document.getElementById("fullscreen").addEventListener("click", pantallaCompleta);
+    document.addEventListener("keydown", (event) => {
+      const destino = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: slides.length - 1 };
+      if (event.key in destino) {
+        event.preventDefault();
+        mostrar(destino[event.key]);
+      } else if (event.key.toLowerCase() === "f") {
+        pantallaCompleta();
+      }
+    });
+    mostrar(0);
+  </script>
+</body>
+</html>
