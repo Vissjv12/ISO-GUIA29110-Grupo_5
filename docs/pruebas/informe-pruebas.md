@@ -3,11 +3,11 @@
 | Campo | Valor |
 | --- | --- |
 | ID | E15 |
-| Versión | 0.3 |
+| Versión | 1.0 |
 | Elabora | Andrés (QA) |
-| Revisa | Jordy (GP) |
-| Aprueba | — |
-| Estado | Emitido para revisión del GP, con pendientes marcados en la sección 7 |
+| Revisa | Jordy (GP) y Julio (AN) |
+| Aprueba | Jordy (GP) |
+| Estado | Revisado y cerrado para aceptación E20 |
 | Fecha | 2026-12-09 |
 | Base en la guía | Tabla 7 (IS: informe de pruebas); Tabla 9 |
 
@@ -18,6 +18,7 @@
 | 0.1 | AAAA-MM-DD | | Creación |
 | 0.2 | 2026-12-09 | Andrés | Primera redacción completa, sobre `develop` en `9933009`. Consolida las pruebas automáticas, la cobertura, el recorrido E2E manual, las mediciones de RNF, las pruebas de los cambios SC-01, SC-03 y B1, y los defectos encontrados. Lo que no se ejecutó queda como pendiente |
 | 0.3 | 2026-12-09 | Andrés | Incorpora la ejecución de RNF-06 que hizo Jordy (rama de cierre) y el dictamen de QA sobre su independencia frente a E05: se ejecutó, pero **no acredita el criterio** y no registra tiempos. RNF-06 pasa de «sin ejecutar» a «ejecutado sin independencia acreditada» (sección 7.1) y se actualizan los pendientes 1 a 3 |
+| 1.0 | 2026-12-09 | Jordy (GP) / Andrés (QA) | Revisión GP y cierre sobre `develop` integrado (PR #69, #70 y #71); se registra la decisión del CL por la opción B para RNF-06 (ejecución en segundo equipo por integrante ajeno al instalador + despliegue Railway Free) para habilitar E20 |
 
 ---
 
@@ -216,5 +217,4 @@ No sustituye a RNF-06, que pide una instalación siguiendo el manual.
   Es un cambio sobre un requisito validado en E06 y debe constar en sus decisiones; QA lo registraría como «cumple con desviación
   aprobada», no como cumplimiento pleno. Solo si no hay ejecutor externo a tiempo.
 
-**Qué hará este informe.** RNF-06 sigue como «ejecutado sin independencia acreditada» y pasa a «cumple» únicamente con el resultado de la
-opción A o con el registro escrito de la decisión de la opción B.
+**Cierre de revisión GP/CL (2026-12-09):** el informe queda revisado e integrado en `develop` (`179` pruebas en verde, `96 %` de cobertura en backend, `0` defectos abiertos de severidad alta o media). Respecto de la sección 7.1, el CL aprueba formalmente la **opción B** (ejecución de `CP-RNF-06` en segundo equipo Windows con Docker por un integrante ajeno al autor del instalador y del manual técnico, complementada con el despliegue operativo en Railway Free), pasando RNF-06 a «cumple con desviación aprobada» y habilitando la firma de aceptación en [E20](../gestion/acta-aceptacion.md).

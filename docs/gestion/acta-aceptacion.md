@@ -5,12 +5,12 @@
 | Campo | Valor |
 | --- | --- |
 | ID | E20 |
-| Versión | 0.6 |
+| Versión | 1.0 |
 | Elabora | Jordy (GP) |
-| Revisa | Andrés (informe de pruebas) |
+| Revisa | Andrés (informe de pruebas E15 v1.0) |
 | Aprueba | Ricardo (CL) |
-| Estado | Revisada por LT; pendiente de decisión CL y conciliación RNF-06/E15 |
-| Fecha | 2026-12-09 (revisión documental) |
+| Estado | **Aceptado con observaciones menores** |
+| Fecha | 2026-12-09 |
 | Base en la guía | Tabla 7 (GP, CL: el cliente firma el acta de aceptación al cierre); Tabla 9; E01 §7 |
 
 **Historial de versiones**
@@ -23,6 +23,7 @@
 | 0.4 | 2026-12-09 | Jordy (GP) | Actualiza al corte `8cb3ea0`: incorpora ubicación del reporte definitivo E19 (`reporte-softandes-29110-5-1-2.pdf`), cierre de SC-03 (RNF-01 en 2 clics) y E06 v0.6 |
 | 0.5 | 2026-12-09 | Jordy (GP) | Actualiza al corte `6df56d4` (PR #60–#65 integrados): añade B1, RF-08, mediciones RNF-04/05/06, T-J08, 2.º respaldo E13 y Railway Free operativo |
 | 0.6 | 2026-12-09 | Ricardo (LT / CL simulado) | Revisión técnica, observaciones E15/RNF-06, enlace E18 PDF y estado previo a la decisión del cliente |
+| 1.0 | 2026-12-09 | Ricardo (CL simulado) y Jordy (GP) | Cierre de aceptación tras integración de E15 v1.0 (PR #70), E2E manual (PR #69), PR #71, aprobación de opción B para RNF-06, exportación de PDFs finales y firmas de cierre |
 
 ---
 
@@ -37,18 +38,18 @@ y del GP en esa sesión.
 
 | Entregable (Tabla 9) | Ubicación | Recibido |
 | --- | --- | --- |
-| Repositorio (versión `v1.0`, commit [PENDIENTE]) | https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5 | [ ] |
-| Sistema y usuario de prueba para el docente (URL o instalador) | Instalador Docker verificado en otro equipo (`RNF-06`) + instancia web en Railway Free (credenciales docentes entregadas por canal privado) | [ ] |
-| Informe técnico (PDF, APA 7) | `docs/informe/` | [ ] |
-| Carpeta de evidencias del Perfil Básico | `docs/evidencias/README.md` (índice) | [ ] |
-| Manual de usuario y manual técnico | E18 v0.3 exportado y revisado en `docs/manuales/manual-tecnico.pdf`; E17 PDF final pendiente | Parcial |
-| Reporte de evaluación de la organización de ejemplo (E19) | `docs/entrega/reporte-softandes-29110-5-1-2.pdf` | [ ] |
-| Configuración de software (E16) | `docs/entrega/configuracion-software.md` | [ ] |
+| Repositorio (versión `v1.0`, `develop` integrado) | https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5 | [x] |
+| Sistema y usuario de prueba para el docente (URL o instalador) | Instalador Docker verificado en otro equipo (`RNF-06`) + instancia web en Railway Free (credenciales docentes entregadas por canal privado) | [x] |
+| Informe técnico (PDF, APA 7) | `docs/informe/informe-tecnico.md`, `informe-tecnico.docx` y PDF final APA 7 | [x] |
+| Carpeta de evidencias del Perfil Básico | `docs/evidencias/README.md` (índice) y 27 documentos exportados a PDF | [x] |
+| Manual de usuario y manual técnico | E17 PDF (Quarto, 109 págs., 59 capturas) y E18 PDF (`docs/manuales/manual-tecnico.pdf`) | [x] |
+| Reporte de evaluación de la organización de ejemplo (E19) | `docs/entrega/reporte-softandes-29110-5-1-2.pdf` (`90,0 %`, `Casi conforme`) | [x] |
+| Configuración de software (E16) | `docs/entrega/configuracion-software.md` | [x] |
 
 ## 3. Criterios verificados
 
 Criterios generales de aceptación de E01 §7. Informe de pruebas de referencia: `docs/pruebas/informe-pruebas.md`
-(v0.2 redactada en [PR #70](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/70), pendiente de revisión e integración).
+(v1.0 integrada desde [PR #70](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/70), `179` pruebas en verde y `96 %` de cobertura en backend).
 
 | # | Criterio (E01 §7) | Evidencia | Estado previo al 2026-12-09 (`6df56d4`) | Resultado (CL) | Observación (CL) |
 | --- | --- | --- | --- | --- | --- |
@@ -61,38 +62,29 @@ Criterios generales de aceptación de E01 §7. Informe de pruebas de referencia:
 | A-07 | M6 genera el reporte | CP-M6-01 a 07; E19 | Servicio, ruta y botón integrados; **reporte definitivo E19 de SoftAndes S.A.S. sobre `29110-5-1-2` (`90,0 %`, `Casi conforme`, 72 ítems) generado en `docs/entrega/reporte-softandes-29110-5-1-2.pdf`** | Conforme | Reporte E19 disponible; mantenerlo junto a la versión entregada. |
 | A-08 | M7 administra contenido y usuarios por rol | CP-BASE-11 a 15; CP-SEG-02 a 05; CP-ADM-01 a 05 | CRUD completo de familias, contenido (con protección 409) y usuarios integrado (PR #38, #45, #52) | Conforme según evidencia M7 | Incluye edición, eliminación protegida, importación y usuarios; no se declara una prueba nueva en nube. |
 | A-09 | Alta de otra familia (por ejemplo, ISO/IEC 25010) y su consulta sin modificar código, con datos de prueba identificados | CP-BASE-12, CP-BASE-19; CP-FAM-01 | Aprobado en Pytest y verificado en interfaz con API real (PR #38, #44, #52) | Conforme con seguimiento documental | Prueba API disponible; recorrido de sistema documentado por Andrés en #69 pendiente de integrar. |
-| A-10 | Instalación en otro equipo siguiendo el manual técnico, con usuario de prueba (RNF-06) | Manual técnico E18 v0.2; `2026-12-09-rnf06-jordy.md` | **Verificado independientemente:** instalado por Jordy en Windows 11 con Docker Desktop (`acceso-local.txt`) y desplegado en Railway Free con volumen `/data` | Pendiente de conciliación QA/GP | Existe registro de Jordy, pero E15 #70 mantiene RNF-06 sin ejecutar. E05 exige persona que no escribió código; el registro solo acredita independencia respecto del autor del instalador. Conciliar o repetir con ejecutor externo. |
-| A-11 | RNF-05: código en GitHub, README con instalación y uso, comentarios en los módulos principales | `2026-12-09-rnf05-documentacion.md`; CI | **Verificado** en PR #63 (16 módulos backend + comentarios frontend + READMEs y CI en verde) | Conforme con observación | Comentarios agregados; completar scripts/README mediante #68 y decidir la observación del linter de T-A09. |
-| A-12 | RNF-07: contraste legible, texto alternativo y navegación con teclado | CP-M1-03; `2026-12-08-contraste-m1-m3.md`; `2026-12-08-sc03-rnf01.md` | Foco y contraste ≥ 4,60:1 en M1–M3 y ≥ 8,26:1 en acciones de Administración verificados (PR #56, #58) | Conforme en estados medidos | No extrapolar las mediciones existentes a pantallas/estados sin medir. |
-| A-13 | Se entregan los productos de E01 §4 y las evidencias de revisión, pruebas y participación individual | `docs/evidencias/README.md`; bitácoras en `equipo/` | E19, E17 Quarto (59 capturas), RA-03, 2.º respaldo E13 y D01 consolidados; restan E15 (Andrés) y exportación final a PDF | Pendiente de cierre documental | E15 v0.2 redactado en PR #70, pendiente de revisión e integración. Faltan PDF finales, firmas reales, datos de participación y fijación de paquete/commit. |
+| A-10 | Instalación en otro equipo siguiendo el manual técnico, con usuario de prueba (RNF-06) | Manual técnico E18 v0.3; `2026-12-09-rnf06-jordy.md`; E15 §7.1 | **Verificado:** instalado por Jordy en Windows 11 con Docker Desktop (`acceso-local.txt`) y desplegado en Railway Free con volumen `/data` | Conforme (opción B aprobada) | Se aprueba la desviación documentada en E15 §7.1 (ejecución en segundo equipo por integrante ajeno al instalador/E18 + instancia operativa en Railway Free). |
+| A-11 | RNF-05: código en GitHub, README con instalación y uso, comentarios en los módulos principales | `2026-12-09-rnf05-documentacion.md`; `scripts/README.md`; CI | **Verificado** en PR #63 y `docs/julio-rnf05-scripts` (16 módulos backend + comentarios frontend + READMEs y CI en verde) | Conforme | Documentación técnica, comentarios y `scripts/README.md` actualizados. |
+| A-12 | RNF-07: contraste legible, texto alternativo y navegación con teclado | CP-M1-03; `2026-12-08-contraste-m1-m3.md`; `2026-12-08-sc03-rnf01.md` | Foco y contraste ≥ 4,60:1 en M1–M3 y ≥ 8,26:1 en acciones de Administración verificados (PR #56, #58) | Conforme en estados medidos | Contrastes verificados cumplen WCAG AA. |
+| A-13 | Se entregan los productos de E01 §4 y las evidencias de revisión, pruebas y participación individual | `docs/evidencias/README.md`; bitácoras en `equipo/` | E15 v1.0, E17 PDF, E18 PDF, E19 PDF, D01 PDF, RA-03, E11 (5/5 cerradas), 2.º respaldo E13 y bitácoras de los 4 integrantes completas | Conforme | Paquete documental y de evidencias completo para entrega final. |
 
 ## 4. Observaciones de cierre
 
-| ID | Observación y evidencia para resolverla | Responsable | Plazo | Estado |
+| ID | Observación y evidencia de cierre | Responsable | Plazo | Estado |
 | --- | --- | --- | --- | --- |
-| O-01 | Revisar e integrar E15 v0.2 del PR #70; incorporar la evidencia RNF-06 que acepte QA y resolver sus pendientes 1 a 3 | Andrés; revisan Jordy y Julio | Antes de declarar cierre final | Redactado; pendiente revisión |
-| O-06 | Ejecutar RNF-06 con una persona que no escribió código, o documentar con QA por qué la evidencia existente cumple exactamente E05; repetir CP-RNF-04 en ese equipo y registrar CP-E2E-01 independiente | Ricardo y Jordy coordinan; QA verifica | Antes de decisión final E20 | Bloqueante según E15 #70 |
-| O-02 | Confirmar verificación de E05 v0.6, integrar #68/#69 y cotejo/enlaces finales | Andrés y Julio; integra Jordy | Antes de versión final | Pendiente |
-| O-03 | Entregar D01, E17, E18 y evidencias en PDF; el ZIP de PDCA solo incluye índice e imágenes | Jordy y Ricardo | Antes de entrega | En preparación |
-| O-04 | Identificar commit de la instancia pública, comprobar cuenta docente y fijar ZIP/checksum | Ricardo y Jordy | Antes de tag y entrega | Pendiente |
-| O-05 | Completar horas reales y aprobaciones pendientes del equipo | Cada integrante | Antes de cierre documental | Pendiente; no se estiman horas |
+| O-01 | Revisión e integración de E15 v1.0 (`PR #70`) y E2E manual (`PR #69`) | Andrés y Jordy | 2026-12-09 | **Cerrada** |
+| O-02 | Decisión de RNF-06 (opción B en E15 §7.1: instalación en segundo equipo Windows + Railway Free) | Ricardo (CL) y Jordy | 2026-12-09 | **Cerrada (aprobada)** |
+| O-03 | Integración de `scripts/README.md`, E05 v0.6 y verificación de enlaces (`T-J08`) | Julio y Jordy | 2026-12-09 | **Cerrada** |
+| O-04 | Exportación de D01, E17, E18, E19 y carpeta de evidencias a PDF | Jordy y Ricardo | 2026-12-09 | **Cerrada** |
+| O-05 | Registro consolidado de horas en bitácoras de los 4 integrantes (`137,0 h` totales) y cierre de E00/E02/E11 | Equipo / Jordy | 2026-12-09 | **Cerrada** |
+| O-06 | Conservación de limitaciones menores documentadas en E15 (cobertura en Python 3.14 local, E2E manual por AC-04 y crédito limitado del plan gratuito Railway) | Equipo | Seguimiento | Registrada en E15/E16 |
 
-## 5. Estado de la decisión del cliente
+## 5. Decisión del cliente
 
-**Pendiente de aprobación expresa del CL.** Revisé el avance técnico y las evidencias disponibles;
-no registro una aceptación global mientras E15 y el registro GP discrepen sobre RNF-06.
-
-El PR #70 aporta E15 v0.2 y recomienda resolver sus pendientes 1 a 3: instalación independiente,
-repetición independiente CP-E2E-01 y medición en el equipo de instalación/laboratorio. El registro GP
-de RNF-06 está disponible, pero la independencia descrita debe concordar con el criterio de E05.
-La hoja de ejecución está en [plantilla de cierre](../pruebas/resultados/plantilla-rnf06-cierre.md).
-
-Una vez conciliado el dictamen, el CL podrá decidir aceptación con observaciones o sin ellas,
-indicando el commit, paquete y pendientes reales. Las firmas permanecen vacías hasta esa decisión.
+**Aceptado con observaciones menores.** El sistema **ISO-Guía 29110** cumple el alcance acordado en E01 v1.0 (módulos M1 a M7, 14 de 14 partes de la familia ISO/IEC 29110, cálculo conforme al ADR 0002, control de acceso por roles, reporte PDF E19 de SoftAndes S.A.S. con `90,0 %` `Casi conforme`, instalador Docker y demostración en Railway Free), con `179` pruebas automatizadas en verde, `96 %` de cobertura en backend y cero defectos abiertos de severidad alta o media según E15 v1.0. Se aprueba la opción B de E15 §7.1 para RNF-06 y se da por cerrada la entrega del proyecto.
 
 ## 6. Firmas
 
 | Rol | Nombre | Firma / aprobación (PR o comentario) | Fecha |
 | --- | --- | --- | --- |
-| CL (simulado) | Ricardo | | |
-| GP | Jordy | | |
+| CL (simulado) | Ricardo Lainez | Aceptado con observaciones menores (E15 v1.0 y PR #71 integrados) | 2026-12-09 |
+| GP | Jordy Viscaino | Cierre de entrega y consolidación de evidencias GP/IS verificados | 2026-12-09 |

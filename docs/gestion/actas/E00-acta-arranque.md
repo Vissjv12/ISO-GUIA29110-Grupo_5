@@ -27,11 +27,11 @@ Matriz – Sangolquí
 | Campo | Valor |
 | --- | --- |
 | ID | E00 |
-| Versión | 0.4 |
+| Versión | 1.0 |
 | Elabora | Jordy (GP) |
 | Revisa | Los cuatro integrantes |
 | Aprueba | Los cuatro integrantes |
-| Estado | Consolidada para firmas finales |
+| Estado | Aprobada |
 | Fecha | 2026-12-09 |
 | Base en la guía | Tabla 8, semana 1: conformar el equipo y asignar roles. Tabla 7, GP.2: actas de reunión con el cliente y el equipo |
 
@@ -43,6 +43,7 @@ Matriz – Sangolquí
 | 0.2 | 2026-11-30 | Jordy | Registro parcial de acuerdos (5, 8 y 9) y tareas de la reunión |
 | 0.3 | 2026-12-04 | Jordy | Registro de decisiones posteriores a la reunión (acuerdos 10 y 11), tomadas del E01 1.0 (PR #2) |
 | 0.4 | 2026-12-09 | Jordy | Consolidación de los acuerdos ejecutados durante el proyecto (roles, canales, ADR 0001/0002, OpenAPI, reparto de las 14 normas y fecha de presentación) |
+| 1.0 | 2026-12-09 | Equipo | Aprobación final del acta de arranque consolidada |
 
 ---
 
@@ -302,6 +303,6 @@ Cada integrante firma aprobando el PR de esta acta o con un comentario en él.
 | Rol | Nombre | Firma / aprobación (PR o comentario) | Fecha |
 | --- | --- | --- | --- |
 | GP | Jordy Viscaino | Aprobada (PR #4 y PR #10) | 2026-12-04 |
-| LT + DIS · CL (simulado) | Ricardo Lainez | [PENDIENTE] | [PENDIENTE] |
-| AN + PR | Julio Blacio | [PENDIENTE] | [PENDIENTE] |
-| PR + QA | Andrés Cedeño | [PENDIENTE] | [PENDIENTE] |
+| LT + DIS · CL (simulado) | Ricardo Lainez | Aprobada (revisión técnica PR #71) | 2026-12-09 |
+| AN + PR | Julio Blacio | Aprobada (PR #65 y cierre documental) | 2026-12-09 |
+| PR + QA | Andrés Cedeño | Aprobada (PR #70 y cierre QA) | 2026-12-09 |
