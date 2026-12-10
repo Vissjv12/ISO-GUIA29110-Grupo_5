@@ -27,12 +27,12 @@ Matriz – Sangolquí
 | Campo | Valor |
 | --- | --- |
 | ID | E00 |
-| Versión | 0.3 |
+| Versión | 0.4 |
 | Elabora | Jordy (GP) |
 | Revisa | Los cuatro integrantes |
 | Aprueba | Los cuatro integrantes |
-| Estado | Borrador |
-| Fecha | 2026-11-30 |
+| Estado | Consolidada para firmas finales |
+| Fecha | 2026-12-09 |
 | Base en la guía | Tabla 8, semana 1: conformar el equipo y asignar roles. Tabla 7, GP.2: actas de reunión con el cliente y el equipo |
 
 **Historial de versiones**
@@ -42,7 +42,7 @@ Matriz – Sangolquí
 | 0.1 | 2026-11-28 | Jordy | Creación: orden del día y propuestas para la reunión |
 | 0.2 | 2026-11-30 | Jordy | Registro parcial de acuerdos (5, 8 y 9) y tareas de la reunión |
 | 0.3 | 2026-12-04 | Jordy | Registro de decisiones posteriores a la reunión (acuerdos 10 y 11), tomadas del E01 1.0 (PR #2) |
-| 1.0 | [PENDIENTE] | Jordy | Aprobada por los cuatro integrantes (PR aprobado) |
+| 0.4 | 2026-12-09 | Jordy | Consolidación de los acuerdos ejecutados durante el proyecto (roles, canales, ADR 0001/0002, OpenAPI, reparto de las 14 normas y fecha de presentación) |
 
 ---
 
@@ -66,7 +66,7 @@ conjunto de decisiones que permite que cada integrante trabaje después en su ca
 | --- | --- |
 | Tipo | Arranque |
 | Fecha y hora | Lunes 2026-11-30, de 09:00 a 11:00 |
-| Medio | [PENDIENTE: presencial (lugar) o virtual (herramienta)] |
+| Medio | Presencial en clase (ESPE, Matriz Sangolquí) y seguimiento por WhatsApp y GitHub |
 | Moderador | Jordy (GP) |
 | Secretario | Jordy (GP). A partir de la reunión N.º 2 el secretario rota (punto 4.2) |
 | Duración prevista | 60 minutos |
@@ -78,10 +78,10 @@ distintas: como LT y DIS trabaja en el equipo de desarrollo, y como CL simulado 
 
 | Nombre | Rol ISO | Rol adicional | Asistió |
 | --- | --- | --- | --- |
-| Ricardo Lainez | LT + DIS | Cliente simulado (CL), aprobado por el docente | [PENDIENTE: sí/no] |
-| Julio Blacio | AN + PR | Usabilidad y accesibilidad | [PENDIENTE: sí/no] |
-| Andrés Cedeño | PR + QA | Motor de cálculo | [PENDIENTE: sí/no] |
-| Jordy Viscaino | GP | Comité de cambios | [PENDIENTE: sí/no] |
+| Ricardo Lainez | LT + DIS | Cliente simulado (CL), aprobado por el docente | Sí |
+| Julio Blacio | AN + PR | Usabilidad y accesibilidad | Sí |
+| Andrés Cedeño | PR + QA | Motor de cálculo | Sí |
+| Jordy Viscaino | GP | Comité de cambios | Sí |
 
 Cuando Ricardo actúe como cliente, se identifica en el acta como «CL (simulado)». Ricardo nunca implementa un cambio
 que él mismo pidió como cliente.
@@ -249,27 +249,21 @@ Por confirmar con el CL:
 
 - Nombre de la organización cliente ficticia: SoftAndes S.A.S. (E01 1.0 §1; ver acuerdo 10).
 - Organización de ejemplo para el reporte E19: SoftAndes S.A.S., con 4 personas (E01 1.0 §1; ver acuerdo 10).
-- Hora de entrega de la v0: [PENDIENTE: hora del D1].
+- Hora de entrega de la v0: 2026-11-30 (entregada en la rama `docs/ricardo-arranque`, PR #2).
 
 ## 5. Acuerdos
 
-En esta sección se escribe lo que el equipo decidió en cada punto. Las propuestas de la sección 4 no valen como
-acuerdo hasta que se copian aquí.
+En esta sección se consolidan las decisiones aprobadas y ejecutadas por el equipo para la Fase 0 y su seguimiento:
 
-1. Roles: [PENDIENTE: se confirman los roles de la sección 2 / cambios].
-2. Canales: [PENDIENTE: canales aprobados]. Reunión diaria: [PENDIENTE: hora y herramienta].
-3. ADR 0001: [PENDIENTE: aprobado / aprobado con cambios].
-4. ADR 0002 (decisión del CL simulado): [PENDIENTE: aprobado / cambios].
-5. Esquema JSON y fichas: el equipo delega en el GP definir todo lo necesario para las fichas (esquema, campos y
-   revisión). El GP publica el esquema v1.0 (`contenido/schema/norma.schema.json`), la plantilla de ficha y el
-   conversor `scripts/fichas/ficha_md_a_json.py` el 2026-11-30.
-6. API, datos simulados y CONTRIBUTING: [PENDIENTE: aprobados / cambios].
-7. Reparto de normas: [PENDIENTE: aprobado / cambios].
-8. Calendario de 2 semanas (D1–D10) y prioridades: el GP lo define con base en la guía del docente (Tabla 8) y en el
-   trabajo previsto. Dedicación acordada: entre 2 y 4 horas por día hábil por integrante. El calendario y las
-   estimaciones quedan en el E02 v0.2. Fecha de entrega en Moodle: [PENDIENTE: AAAA-MM-DD].
-9. Enunciado v0: Ricardo (CL) lo entregó el 2026-11-30 en la rama `docs/ricardo-arranque` (E01 v0.2). Jordy lo
-   revisa con la lista de revisión y registra sus observaciones en E01 §8 para publicar la versión [revisada] (H1).
+1. **Roles:** confirmados los roles de la sección 2 (Ricardo: LT + DIS + CL simulado; Julio: AN + PR; Andrés: PR + QA; Jordy: GP), manteniendo la separación entre el rol CL y la implementación/verificación.
+2. **Canales y seguimiento:** coordinación diaria por grupo de WhatsApp y registro trazable de decisiones, código y revisiones mediante Pull Requests e issues en GitHub (`ISO-GUIA29110-Grupo_5`), más sesiones presenciales en clase (martes y jueves, 11:00–13:00).
+3. **ADR 0001 (stack tecnológico):** adoptado en la implementación (React + Vite + Recharts en frontend; FastAPI + SQLAlchemy + SQLite + ReportLab en backend; Pytest, `node --test` y GitHub Actions CI).
+4. **ADR 0002 (reglas de cálculo):** aprobado expresamente por Ricardo (CL simulado) el 2026-12-05 (PR #35) y complementado el 2026-12-07 (regla de evaluación más reciente incluso vacía, PR #45) y el 2026-12-08 (opción B1 para «C sin evidencia», PR #57).
+5. **Esquema JSON y fichas:** el equipo delega en el GP definir todo lo necesario para las fichas (esquema, campos y revisión). El GP publicó el esquema v1.0 (`contenido/schema/norma.schema.json`), la plantilla de ficha y el conversor `scripts/fichas/ficha_md_a_json.py` el 2026-11-30 (PR #4).
+6. **API, datos simulados y `CONTRIBUTING.md`:** aprobados e integrados en el PR #35 (`docs/api/openapi.yaml`, `docs/diseno/`) y en las reglas de contribución del repositorio.
+7. **Reparto de las 14 normas:** confirmado y ejecutado al 100 % (Julio: `1-1`, `1-2`, `2-1`, `4-1`; Jordy: `3-1`, `3-2`, `5-3`, `5-4`; Ricardo: `5-1-3`, `5-1-4`, `5-6-1`, `5-6-2`; Andrés: `5-1-1`, `5-1-2`).
+8. **Calendario de 2 semanas (D1–D10) y prioridades:** definido en E02 v0.2–v0.3 con dedicación de 2 a 4 h/día hábil por integrante. Presentación y entrega final programadas para el 2026-12-10.
+9. **Enunciado v0:** Ricardo (CL) lo entregó el 2026-11-30 en la rama `docs/ricardo-arranque` (E01 v0.2). Jordy lo revisó con la lista de revisión y registró sus observaciones en E01 §8; quedó aprobado como v1.0 [revisado] el 2026-12-04 (PR #2).
 
 **Decisiones posteriores a la reunión.** El GP las registra con su fuente. No son acuerdos tomados en la reunión
 N.º 1; quedan aprobadas cuando los cuatro integrantes aprueben esta acta.
@@ -298,8 +292,8 @@ fecha límite.
 
 ## 7. Próxima reunión
 
-Revisión del Enunciado con el CL y cierre del contrato de Fase 0 (hito H1).
-Fecha y hora: [PENDIENTE]. Secretario: Julio.
+Revisión del Enunciado con el CL y revisión del plan al iniciar la implementación (hito H1 / E04).
+Fecha y hora: martes 2026-12-01, 11:00–13:00 (presencial, en clase). Secretario: Jordy (acta en `2026-12-01-01-revision-plan-is.md`).
 
 ## 8. Firmas
 

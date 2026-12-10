@@ -7,9 +7,10 @@ Entregable 4 de la Tabla 9 («enunciado, plan, actas, solicitudes de cambio, inf
 aceptación»). Se entrega `docs/` exportada a PDF. Este índice relaciona cada ítem de la Tabla 7 con su archivo
 y registra qué tan lista está cada evidencia.
 
-**Actualizado:** 2026-12-09 por Jordy (GP), con la rama `develop` (commit `8cb3ea0`, PR #35 a #59 integrados: M1 a M7,
-**14 de 14 fichas**, 174 pruebas automatizadas, E06 v0.6 consolidada con ambas firmas, **SC-01, SC-02 y SC-03 cerradas**,
-reporte PDF definitivo **E19** de SoftAndes S.A.S., instalador Docker, E16 v0.4, E17 Quarto completo con 58 capturas y E18 v0.2).
+**Actualizado:** 2026-12-09 por Jordy (GP), con la rama `develop` (commit `6df56d4`, PR #1 a #65 integrados: M1 a M7,
+**14 de 14 fichas**, **179 pruebas automatizadas**, E05 v0.6 y E06 v0.6 consolidadas, **SC-01, SC-02 y SC-03 cerradas**,
+`B1` y `RF-08` verificados, `RNF-04`/`05`/`06` ejecutados, reporte PDF definitivo **E19** de SoftAndes S.A.S., 2.º respaldo
+**E13**, `RA-03`, instalador Docker + Railway Free, E16 v0.5, E17 Quarto con 59 capturas y E18 v0.2).
 Las rutas son relativas a `docs/`.
 
 **Estados:** *Lista* = completa y aprobada o aceptada · *Borrador* = con contenido, falta revisión o
@@ -21,39 +22,39 @@ aprobación · *Plantilla* = solo el formato, sin contenido · *Falta* = el arch
 | --- | --- | --- | --- | --- | --- |
 | Se revisó el Enunciado del trabajo y las instrucciones de entrega | Enunciado [revisado] | gestion/01-enunciado-trabajo.md | **Lista** (v1.0, revisado por GP y aprobado por CL en PR #2) | — | Jordy; Ricardo (CL) |
 | Plan con tareas, estimaciones, calendario, recursos, riesgos y control de versiones | Plan del proyecto | gestion/02-plan-proyecto.md | Borrador (v0.3 + §9 de Ricardo) | Horas reales de Andrés y firmas de cierre (E02 v1.0) | Jordy; equipo |
-| Reportes de avance y actas | Reportes; actas | gestion/reportes-avance/RA-01.md, RA-02.md; gestion/actas/E00-acta-arranque.md | Avanzado (RA-01 y RA-02 emitidos; E00 v0.3) | Breve RA-03 al cierre y firmas de E00 | Jordy |
-| Respaldo periódico del repositorio | Registro de respaldos | gestion/respaldos.md | Borrador (v0.2: 1.er bundle verificado el 06-dic) | Copia externa (Drive/USB) y 2.º respaldo al cierre (`v1.0`) | Jordy; Ricardo |
-| Avance real vs. plan y acciones correctivas | Acciones correctivas (E11) | gestion/acciones-correctivas.md | Avanzado (v0.4: **AC-02, AC-03 y AC-05 cerradas**; AC-01 y AC-04 abiertas) | Cerrar AC-01 (horas) y AC-04 (E15) en RA-03 | Jordy |
+| Reportes de avance y actas | Reportes; actas | gestion/reportes-avance/RA-01.md, RA-02.md, RA-03.md; gestion/actas/E00-acta-arranque.md | **Lista** (RA-01, RA-02 y RA-03 emitidos; E00 v0.4 consolidada con acuerdos) | Firmas restantes en E00 | Jordy |
+| Respaldo periódico del repositorio | Registro de respaldos | gestion/respaldos.md | **Lista** (v0.3: **2 respaldos `git bundle` verificados** el 06-dic y 09-dic con SHA-256) | — | Jordy; Ricardo |
+| Avance real vs. plan y acciones correctivas | Acciones correctivas (E11) | gestion/acciones-correctivas.md | Avanzado (v0.4: **AC-02, AC-03 y AC-05 cerradas**; AC-01 y AC-04 abiertas) | Cerrar AC-01 (horas Andrés) y AC-04 (E15) | Jordy; Andrés |
 | Solicitudes de cambio evaluadas con estado | SC y registro de cambios | gestion/cambios/SC-01.md, SC-02.md, SC-03.md, SC-03-decision-cl.md, registro-cambios.md | **Lista** (**3 de 3 cerradas**: **SC-01** implementada y verificada en PR #54; **SC-02** rechazada; **SC-03** implementada en PR #58 y verificada independientemente) | — | Ricardo (CL); Julio; Andrés; Jordy |
-| El cliente firma el acta de aceptación | Acta de aceptación (E20) | gestion/acta-aceptacion.md | Borrador actualizado al D8 (v0.4, preparado para sesión de cierre) | Decisión y firma del CL tras cerrar B1, E15 y RNF-06 | Jordy; Ricardo (CL) |
+| El cliente firma el acta de aceptación | Acta de aceptación (E20) | gestion/acta-aceptacion.md | Preparada para firma (v0.5, corte `6df56d4` con E19, B1 y RNF-01 a 07) | Decisión y firma del CL tras cerrar E15 | Jordy; Ricardo (CL) |
 
 ## 2. Implementación de Software (IS)
 
 | Ítem de la Tabla 7 | Evidencia | Archivo | Estado | Qué falta | Responsable |
 | --- | --- | --- | --- | --- | --- |
 | Revisión del plan al iniciar la implementación | Acta de reunión | gestion/actas/2026-12-01-01-revision-plan-is.md | Borrador (v0.1, reconstruida) | Conformidad de los cuatro asistentes | Jordy; equipo |
-| Especificación verificada y validada | Especificación; verificación; validación | requisitos/especificacion.md; requisitos/verificacion-e05.md; requisitos/validacion.md | **Lista en línea base v0.5** (verificada por QA en PR #43/#51 y **validada con observaciones en E06 v0.6 con firmas de CL y AN**, PR #57 y #59) | Confirmación QA de v0.6 (`RF-08`, `RF-09`) e implementación de `B1` (`CP-M5-13`) | Julio; Andrés; Ricardo (CL) |
-| Arquitectura y diseño detallado trazables | Diseño; contrato; matriz | diseno/arquitectura.md, diseno/modelo-er.md, api/openapi.yaml, pruebas/trazabilidad.md | Avanzado (v0.2 + figuras SVG/PNG + E08 v0.9 con `SC-01`, `SC-03`, `CP-EVAL-14` y `E19`) | Actualizar filas de `B1`, `RNF-04` y `RNF-06` al cerrar E15 | Ricardo; Andrés; Julio |
-| Componentes con pruebas unitarias | Código; resultados | `backend/`, `frontend/`; pruebas/resultados/ | **Lista** (**174 pruebas automatizadas** en verde: 134 backend + 40 frontend, más `2026-12-09-verificacion-gp-sc03-e19.md`) | Caso de `B1` (`CP-M5-13`) | Cada dueño |
-| Pruebas de integración documentadas | Plan, casos, informe de pruebas | pruebas/plan-pruebas.md, pruebas/casos.md, pruebas/informe-pruebas.md | En curso (E09a y E09b al día); **E15 sigue en Plantilla** | Redactar **E15** consolidando pruebas, RNF y cambios | Andrés |
-| Configuración entregada con guías | Configuración; manuales | entrega/configuracion-software.md, despliegue.md, hosting-gratuito.md; manuales/usuario/ (E17); manuales/manual-tecnico.md (E18) | Avanzado (E16 v0.4, E17 Quarto 100 % completo con 58 capturas y ejemplo SoftAndes, E18 v0.2 y README §8) | Registrar prueba RNF-06 en otro equipo y modalidad final de entrega (URL o instalador), crear tag `v1.0` y exportar E17/E18 a **PDF** | Ricardo; Jordy |
+| Especificación verificada y validada | Especificación; verificación; validación | requisitos/especificacion.md; requisitos/verificacion-e05.md; requisitos/validacion.md | **Lista** (E05 v0.5 validada en **E06 v0.6**; **E05 v0.6** con `RF-08` y `RF-09` consolidada y verificada en PR #64/#65) | — | Julio; Andrés; Ricardo (CL) |
+| Arquitectura y diseño detallado trazables | Diseño; contrato; matriz | diseno/arquitectura.md, diseno/modelo-er.md, api/openapi.yaml, pruebas/trazabilidad.md | **Lista** (v0.2 + figuras SVG/PNG + **E08 v0.13** con los 23 requisitos actualizados: `SC-01`, `SC-03`, `B1`, `RF-08`, `CP-EVAL-14`, `E19` y `RNF-04`/`05`/`06`) | — | Ricardo; Andrés; Julio; Jordy |
+| Componentes con pruebas unitarias | Código; resultados | `backend/`, `frontend/`; pruebas/resultados/ | **Lista** (**179 pruebas automatizadas** en verde: 137 backend + 42 frontend, más resultados de `SC-01`, `SC-03`, `B1`, `RF-08`, `RNF-04`, `RNF-05`, `RNF-06` y `E19`) | — | Cada dueño |
+| Pruebas de integración documentadas | Plan, casos, informe de pruebas | pruebas/plan-pruebas.md, pruebas/casos.md, pruebas/informe-pruebas.md | En curso (E09a y E09b v0.10 al día); **E15 pendiente de consolidación** | Redactar **E15** consolidando pruebas, RNF y cambios | Andrés |
+| Configuración entregada con guías | Configuración; manuales | entrega/configuracion-software.md, despliegue.md, hosting-gratuito.md; manuales/usuario/ (E17); manuales/manual-tecnico.md (E18) | **Lista en contenido** (E16 v0.5, prueba independiente `RNF-06` + Railway Free, E17 Quarto con **59 capturas**, E18 v0.2 y README §8) | Exportar E17 y E18 a **PDF** y fijar tag `v1.0` | Ricardo; Jordy |
 
 ## 3. Otros entregables que se adjuntan
 
 | Entregable | Archivo | Estado | Qué falta |
 | --- | --- | --- | --- |
-| Informe técnico (entregable 3) | informe/informe-tecnico.md y informe/word/informe-tecnico.docx | Borrador (v0.3) | Consolidar al cierre (14 normas, E06, E15, E19, SC-01/03, conclusiones) y exportar a **PDF en APA 7** |
-| Declaración de uso de IA | informe/declaracion-ia.md | Al día (ordenada cronológicamente) | Cerrar marcas `[PENDIENTE]` de revisión humana de cada autor |
-| Fichas de las normas | fuentes/ y `contenido/normas/` | **Lista (14 de 14 integradas y validadas en `develop`)** | Apertura manual rápida de enlaces antes de la demo (`T-J08`) |
-| Decisiones de arquitectura | adr/ | **ADR 0002 y ADR 0003 aceptados**; ADR 0001 implementado en código | Confirmar estado de ADR 0001 por LT/equipo |
+| Informe técnico (entregable 3) | informe/informe-tecnico.md y informe/word/informe-tecnico.docx | **Consolidado (v1.0)** | Exportar a **PDF en APA 7** tras incorporar enlace final de E15 |
+| Declaración de uso de IA | informe/declaracion-ia.md | **Al día** (50 filas en orden cronológico) | Confirmación final de filas propias de cada autor |
+| Fichas de las normas | fuentes/ y `contenido/normas/` | **Lista (14 de 14 integradas, validadas y verificadas en `T-J08`)** | — |
+| Decisiones de arquitectura | adr/ | **ADR 0002 y ADR 0003 aceptados**; ADR 0001 implementado en código | — |
 | Reporte de evaluación de la organización de ejemplo (E19) | entrega/reporte-softandes-29110-5-1-2.pdf | **Lista** (SoftAndes S.A.S. evaluada sobre `29110-5-1-2`, 72 ítems: `59 C`, `8 P`, `3 NC`, `2 NA` → `90,0 %`, `Casi conforme`) | — |
-| Presentación (D04) | presentacion/presentacion.html, guion-demo.md | 6 diapositivas y guion de 10 min actualizados con 14 fichas, E19 (`90,0 %`) y el instalador candidato; recorrido PDCA en `estado-pdca.html` | Confirmar la modalidad de entrega y ensayar |
+| Presentación (D04) | presentacion/presentacion.html, guion-demo.md | **Lista** (PR #61: 6 diapositivas + guion 10 min + `estado-pdca.html`) | Ensayo final de 10 min |
 
-## 4. Faltantes prioritarios para el cierre (D9–D10)
+## 4. Faltantes finales para el cierre (2026-12-10)
 
-1. **Andrés (QA / M4–M5):** implementar el aviso visual `B1` (`CP-M5-13`), redactar el **Informe de pruebas (E15)** y completar `equipo/andres/bitacora.md`.
-2. **Portabilidad y demostración.** Ejecutar y registrar la instalación independiente en otro equipo (`RNF-06`). Si la entrega usa una instancia pública, registrar su URL y comprobar el acceso docente (`entrega/hosting-gratuito.md`).
-3. **Consolidación y exportación final a PDF:** Informe técnico **D01** (APA 7), renderizado PDF de **E17** (`quarto render --to pdf`) y **E18**, carpeta `docs/` en PDF, acta de aceptación firmada (**E20**), 2.º respaldo (**E13**) y fusión `develop` → `main` (`v1.0`).
+1. **Andrés (QA):** publicar el **Informe de pruebas (`E15`)** y completar `equipo/andres/bitacora.md`.
+2. **Exportación final a PDF:** compilar **E17** (`quarto render --to pdf`), **E18**, **D01** (APA 7) y carpeta `docs/`.
+3. **Firma y etiquetado (`H4`):** firma de Ricardo (CL) y Jordy (GP) en **E20** (`acta-aceptacion.md`) y merge `develop → main` con tag `v1.0`.
 
 ## 5. Cómo se arma la entrega
 
