@@ -12,3 +12,11 @@ Responsable: Julio (guion y diapositivas). Los cuatro exponen su parte. 10 minut
 | Biblioteca y fichas | Julio | 2 |
 | Evaluación y tablero | Andrés | 3 |
 | Administración, familias y arquitectura | Ricardo | 3 |
+
+## Exposición final de 30 minutos
+
+Versión ampliada para la presentación final: 20 diapositivas con el estilo de la plantilla del curso, 16:40 de demostración en vivo con comentarios y los cuatro integrantes exponiendo.
+
+- [exposicion-final.pptx](exposicion-final.pptx): diapositivas editables. Cada diapositiva trae su guion en las notas del orador. Las fuentes son Segoe UI; en equipos sin esa fuente PowerPoint las sustituye.
+- [exposicion-final.pdf](exposicion-final.pdf): la misma presentación en PDF, como respaldo.
+- [exposicion-final-guion.md](exposicion-final-guion.md): preparación, cronograma, guion de cada integrante, pasos de la demostración y notas de estudio para las preguntas.
