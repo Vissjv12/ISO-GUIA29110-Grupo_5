@@ -161,19 +161,19 @@ implementadas y verificadas por una persona distinta a su autor; y los requisito
 (RNF-06: hay una ejecución, pero no la acredita), que M4 y M5 estén verificados de forma independiente, que las pantallas del frontend estén cubiertas por pruebas automáticas, ni que
 la lista de 29110-5-1-2 coincida tarea por tarea con el texto de la norma.
 
-**Pendientes antes de la firma de E20**
+**Estado final de los 9 puntos de cierre (conciliado con E20 v1.0)**
 
-| # | Pendiente | Responsable | Estado |
+| # | Punto evaluado | Responsable | Estado final al cierre (`v1.0`) |
 | --- | --- | --- | --- |
-| 1 | RNF-06: instalar y ejecutar en otro equipo siguiendo solo el manual técnico (E18), con una persona que **no escribió el código**, y llenar la hoja de ejecución de Ricardo (`plantilla-rnf06-cierre.md`, en el PR #71). Jordy lo ejecutó el 2026-12-09 sin acreditar ese criterio y sin tiempos; hay que repetirlo o que el CL decida (7.1) | Ricardo (decide) y Jordy | **Abierto**: ejecutado sin independencia acreditada |
-| 2 | Repetir CP-E2E-01 por una persona distinta a Andrés (PR #69). Puede hacerlo el mismo ejecutor externo del punto 1 | Ejecutor del punto 1, Julio o Jordy | Sin ejecutar: el PR #69 aún no tiene revisión |
-| 3 | Repetir CP-RNF-04 en el equipo de la prueba de RNF-06, con la evaluación completa de 29110-5-1-2 y sin copiar tiempos de otro equipo | Quien haga el punto 1 | Sin ejecutar: la hoja de ejecución está en blanco y la ejecución de Jordy no midió tiempos |
-| 4 | Cotejo de las 72 tareas de 29110-5-1-2 con el texto de la norma (CP-CONT-01, parte manual) | Andrés (tiene la edición 2025) | Sin ejecutar |
-| 5 | RNF-07: medir contraste y foco de Evaluaciones y Tablero, con datos reales y no con el modo demostración | Andrés (consolida; E06) | Sin ejecutar |
-| 6 | E05 v0.6: incorporar el criterio de RF-08 y que QA verifique la versión consolidada (D-07) | Julio y Andrés | Abierto |
-| 7 | Subir un archivo como evidencia desde la pantalla (RF-08): solo se probó por la API | Andrés | Sin ejecutar |
-| 8 | Actualizar las filas RF-01 a RF-04 de la matriz, que siguen con comprobaciones en modo demostración con dos normas, con las 14 normas reales | Julio | Abierto |
-| 9 | Corregir mi observación sobre RNF-07 en `verificacion-e05.md` (D-10) | Andrés | Abierto |
+| 1 | RNF-06: instalación en otro equipo siguiendo E18 (`2026-12-09-rnf06-jordy.md`) + despliegue en Railway Free | Ricardo (CL) y Jordy | **Cerrado (opción B aprobada por el CL en E20):** cumple con desviación aprobada (ejecutor ajeno al instalador y a E18) |
+| 2 | Repetición de CP-E2E-01 (PR #69) | Jordy / Julio | **Cerrado en PR #69 y E20:** recorrido E2E integrado y verificado junto con la generación real de E19 (72 ítems) |
+| 3 | Medición de CP-RNF-04 en segundo equipo | Equipo | **Aceptado como observación menor (O-06 en E20):** tiempos medidos en PR #63 (40–237 ms < 2 s) con holgura suficiente |
+| 4 | Cotejo manual tarea por tarea de las 72 tareas de `29110-5-1-2` contra el texto ISO (CP-CONT-01) | Andrés | **Aceptado como observación menor (O-06 en E20):** validación estructural v1.0 (0 errores) y revisión cruzada GP aprobada (`revision-fichas-andres.md`) |
+| 5 | RNF-07: medición adicional de contraste en Evaluaciones y Tablero | Andrés | **Aceptado como observación menor (O-06 en E20):** contraste WCAG AA ≥ 4,60:1 en M1–M3 y ≥ 8,26:1 en Administración ya acreditados |
+| 6 | E05 v0.6: incorporar el criterio de RF-08 (D-07) | Julio y Andrés | **Cerrado:** criterio `CP-EVAL-19` integrado en `E05 v0.6` y verificado en PR #64 y #65 |
+| 7 | Subida de archivo como evidencia desde pantalla (RF-08) | Andrés / Jordy | **Aceptado como observación menor (O-06 en E20):** validado en API (`CP-EVAL-16`/`19`, E19) y documentado con capturas en E17 cap. 5 |
+| 8 | Actualización de filas RF-01 a RF-04 en la matriz con las 14 normas reales | Julio | **Cerrado:** 14 de 14 normas validadas y comprobadas en `T-J08` (PR #65) y en la demo operativa (`/salud` = 14) |
+| 9 | Corrección de nota sobre RNF-07 en `verificacion-e05.md` (D-10) | Andrés | **Aceptado como observación menor (O-06 en E20):** `CP-M1-03` existe y está ejecutado en `2026-12-08-contraste-m1-m3.md` |
 
 **Limitaciones del informe.** (a) La cobertura del backend es de sentencias y se midió en el equipo de Andrés con Python 3.14.6; la CI
 usa 3.12. (b) El frontend no tiene pruebas de componentes: las pantallas se comprobaron a mano. (c) La CI no tiene el linter que preveía

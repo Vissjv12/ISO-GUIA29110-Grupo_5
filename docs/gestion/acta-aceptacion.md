@@ -38,13 +38,13 @@ y del GP en esa sesión.
 
 | Entregable (Tabla 9) | Ubicación | Recibido |
 | --- | --- | --- |
-| Repositorio (versión `v1.0`, `develop` integrado) | https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5 | [x] |
-| Sistema y usuario de prueba para el docente (URL o instalador) | Instalador Docker verificado en otro equipo (`RNF-06`) + instancia web en Railway Free (credenciales docentes entregadas por canal privado) | [x] |
-| Informe técnico (PDF, APA 7) | `docs/informe/informe-tecnico.md`, `informe-tecnico.docx` y PDF final APA 7 | [x] |
-| Carpeta de evidencias del Perfil Básico | `docs/evidencias/README.md` (índice) y 27 documentos exportados a PDF | [x] |
-| Manual de usuario y manual técnico | E17 PDF (Quarto, 109 págs., 59 capturas) y E18 PDF (`docs/manuales/manual-tecnico.pdf`) | [x] |
+| Repositorio (versión `v1.0`, `main` y `develop` sincronizados) | https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5 | [x] |
+| Sistema y usuario de prueba para el docente (URL o instalador) | Instalador Docker verificado en otro equipo (`RNF-06`) + instancia web en Railway Free (`https://aware-renewal-production-d8eb75fa.up.railway.app`, credenciales docentes por canal privado) | [x] |
+| Informe técnico (PDF, APA 7) | `docs/informe/informe-tecnico.pdf` (`informe-tecnico.md` e `informe-tecnico.docx`) | [x] |
+| Carpeta de evidencias del Perfil Básico | `docs/evidencias/pdf/` (27 PDFs) e índice `docs/evidencias/README.md` | [x] |
+| Manual de usuario y manual técnico | E17 PDF (`docs/manuales/05a-Manual-Usuario-E17.pdf`, 109 págs.) y E18 PDF (`docs/manuales/manual-tecnico.pdf`) | [x] |
 | Reporte de evaluación de la organización de ejemplo (E19) | `docs/entrega/reporte-softandes-29110-5-1-2.pdf` (`90,0 %`, `Casi conforme`) | [x] |
-| Configuración de software (E16) | `docs/entrega/configuracion-software.md` | [x] |
+| Configuración de software (E16) | `docs/entrega/configuracion-software.md` (`v1.0`) | [x] |
 
 ## 3. Criterios verificados
 
