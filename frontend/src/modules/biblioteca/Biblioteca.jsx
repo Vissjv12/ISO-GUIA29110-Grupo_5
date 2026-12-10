@@ -123,7 +123,7 @@ function Catalogo({ familia, sesion, foco, alAbrirEvaluacion }) {
           <div className="grupos">
             {[...grupos].map(([grupo, partes]) => (
               <section key={grupo}>
-                <h3>{grupo}</h3>
+                {vista === "Mapa" ? <h3>{grupo}</h3> : <h2>{grupo}</h2>}
                 <ul>
                   {partes.map((parte) => (
                     <li key={parte.id}>
