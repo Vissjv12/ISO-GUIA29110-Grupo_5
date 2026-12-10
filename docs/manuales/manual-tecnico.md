@@ -2,10 +2,10 @@
 
 | Campo | Valor |
 | --- | --- |
-| ID / versión | E18 / 0.2 |
+| ID / versión | E18 / 0.3 |
 | Elabora | Ricardo (LT) |
 | Revisa | Jordy; prueba en otro equipo por persona ajena a la implementación |
-| Estado / fecha | Preparado para revisión / 2026-12-08 |
+| Estado / fecha | Revisado por LT; exportación para entrega / 2026-12-09 |
 | Base en la guía | Tabla 7 (IS), Tabla 9; RNF-02, RNF-05 y RNF-06 |
 
 ## 1. Requisitos previos
@@ -136,3 +136,12 @@ Para una copia nueva e independiente se puede elegir otro nombre de proyecto, de
 con datos separados. No regenerar .env de una instalación existente como si cambiase sus contraseñas.
 Con cuentas ya creadas se puede iniciar desde VS Code con docker compose up --build -d --wait y detener
 con docker compose stop. Estos comandos no ejecutan el alta inicial del docente de iniciar.bat.
+
+## 11. Instancia pública y versión de entrega
+
+La demostración está disponible en https://aware-renewal-production-d8eb75fa.up.railway.app/.
+El 9-dic se comprobaron salud y catálogo públicos con 14 fichas y cero errores. El acceso del docente
+se comunica por el canal de entrega; no se publican contraseñas en el manual. El registro de instalación
+de Jordy se encuentra en docs/pruebas/resultados/2026-12-09-rnf06-jordy.md.
+Antes de la entrega final, fijar en E16 el commit de la instancia, el paquete y su checksum y comprobar
+la cuenta docente. No sustituir un paquete validado por otra rama sin revisar sus cambios.
