@@ -1,0 +1,130 @@
+# Reportes en PDF (M6) {#sec-reportes}
+
+El sistema permite exportar el resultado de una evaluación a un **reporte en PDF**, listo para guardar,
+imprimir o compartir con la organización evaluada. El reporte reúne el resumen de la evaluación, la respuesta de
+cada ítem y las brechas con sus acciones de mejora. Todos los roles pueden descargarlo.
+
+## Descarga del reporte de una evaluación {#sec-descarga-reporte}
+
+El reporte se descarga desde el detalle de una norma en el **Tablero** (@sec-detalle-norma):
+
+1. En **Tablero**, elija la organización y abra el detalle de la norma con **Ver detalle**. Si la norma tiene
+   varias evaluaciones, elija la que desea exportar en el historial con **Ver este resultado** (@sec-historial).
+2. Compruebe en el encabezado del detalle que es la evaluación correcta, por su norma, fecha y evaluador
+   (@fig-boton-reporte, recuadro 1).
+3. Seleccione **Descargar reporte PDF** (@fig-boton-reporte, recuadro 2). Mientras se genera el archivo, el botón
+   cambia a «Generando PDF…».
+
+![Botón para descargar el reporte desde el detalle de la norma](capturas/07-01-boton-reporte.png){#fig-boton-reporte width=100%}
+
+4. El navegador descarga el archivo y lo muestra en su panel de descargas (@fig-descarga). Desde ahí se puede
+   abrir o guardar. El archivo se llama `reporte-<código de la norma>-<fecha>.pdf`, por ejemplo
+   `reporte-29110-4-1-2026-12-07.pdf`, donde la fecha es la del día en que se genera el reporte.
+
+![Reporte descargado en el panel de descargas del navegador](capturas/07-02-descarga.png){#fig-descarga width=100%}
+
+::: {.callout-note}
+**Nota.** El reporte se genera en el momento con los datos guardados. Si después cambia alguna respuesta de la
+evaluación, descargue el reporte de nuevo para obtener la versión actualizada.
+:::
+
+Si el reporte no se puede generar, debajo del botón aparece un mensaje en rojo, por ejemplo «No se pudo generar
+el reporte.». Seleccione **Actualizar** e intente otra vez; si el problema continúa, consulte
+@sec-problemas-glosario.
+
+## Contenido del reporte {#sec-contenido-reporte}
+
+El reporte tiene tres partes.
+
+**Resumen de la evaluación.** Debajo del título «Reporte de evaluación» (@fig-reporte-resumen, recuadro 1), una
+tabla identifica la evaluación:
+
+| Campo | Contenido |
+| --- | --- |
+| **Organización** | Nombre de la organización evaluada |
+| **Norma** | Código y título resumido de la norma |
+| **Fecha de evaluación** | Fecha en que se creó la evaluación |
+| **Fecha de reporte** | Fecha en que se generó el PDF |
+| **Responsable** | Evaluador que realizó la evaluación |
+| **Cumplimiento** | Porcentaje de cumplimiento de la norma (recuadro 2) |
+| **Estado** | Estado de aplicación (recuadro 2) |
+
+: Campos del resumen del reporte {#tbl-reporte-resumen}
+
+![Título y resumen del reporte](capturas/07-03-reporte-resumen.png){#fig-reporte-resumen width=100%}
+
+**Ítems evaluados.** La sección con este título (@fig-reporte-items, recuadro 1) lista todos los ítems de la
+norma, agrupados por **apartado** (recuadro 2), con su código, su enunciado, la **respuesta** registrada
+(recuadro 3), el responsable y la fecha del detalle del ítem. Las respuestas se muestran con sus códigos:
+
+| Código | Respuesta |
+| :-: | --- |
+| C | Cumple |
+| P | Parcial |
+| NC | No cumple |
+| NA | No aplica |
+
+: Códigos de respuesta en el reporte {#tbl-reporte-codigos}
+
+Un dato que no se registró, como un responsable vacío, aparece como «—». Si la evaluación todavía no tiene
+respuestas, la tabla muestra «Sin ítems evaluados.».
+
+![Sección Ítems evaluados del reporte](capturas/07-04-reporte-items.png){#fig-reporte-items width=100%}
+
+**Brechas y acciones de mejora.** La última sección (@fig-reporte-brechas, recuadro 1) lista los ítems
+respondidos como **P** o **NC**, con la acción de mejora registrada para cada uno (recuadro 2). Si un ítem no
+tiene acción de mejora, se muestra «—». Si no hay brechas, la sección indica «No se registran brechas
+pendientes.».
+
+![Sección Brechas y acciones de mejora del reporte](capturas/07-05-reporte-brechas.png){#fig-reporte-brechas width=100%}
+
+::: {.callout-important}
+**Importante.** El reporte **no recalcula** el cumplimiento: muestra el mismo porcentaje y el mismo estado del
+tablero, truncados a un decimal y con coma decimal (por ejemplo, 39,9 %). Si todos los ítems de la norma son
+«No aplica», el cumplimiento aparece como «—» y el estado como «No aplica»; si la evaluación no tiene
+respuestas, aparece «0,0 %» y «No iniciado».
+:::
+
+## Ejemplo: reporte de SoftAndes S.A.S. {#sec-ejemplo-softandes}
+
+Como caso completo de demostración del sistema, se evaluó a la organización ficticia **SoftAndes S.A.S.** (entidad muy
+pequeña de 4 personas con perfil objetivo **Básico**) sobre la norma `29110-5-1-2` (*Guía del Perfil Básico*, edición
+2025), cuya lista de verificación reúne las **72 tareas** de Gestión del Proyecto (`GP.1` a `GP.4`) e Implementación de
+Software (`IS.1` a `IS.6`).
+
+La @tbl-softandes-resumen muestra los datos de cabecera y los conteos obtenidos al exportar el archivo
+`reporte-29110-5-1-2-2026-12-09.pdf` (archivado en el paquete de entrega como
+`docs/entrega/reporte-softandes-29110-5-1-2.pdf`):
+
+| Campo del reporte | Valor registrado |
+| --- | --- |
+| **Organización** | SoftAndes S.A.S. (4 personas · Perfil objetivo: Básico) |
+| **Norma** | `29110-5-1-2 — Guía del Perfil Básico` |
+| **Fecha de evaluación / reporte** | `2026-12-09` |
+| **Responsable** | Jordy Viscaino |
+| **Respuestas registradas** | 72 de 72 ítems: **59 C**, **8 P**, **3 NC** y **2 NA** (`IS.5.7` e `IS.5.8`) |
+| **Cumplimiento** | `90,0 %` — resultado de `[(59 + 0,5 × 8) / (72 − 2)] × 100 = (63 / 70) × 100` |
+| **Estado** | **Casi conforme** |
+
+: Resumen del reporte PDF generado para SoftAndes S.A.S. {#tbl-softandes-resumen}
+
+Los dos ítems marcados como **NA** (`IS.5.7` e `IS.5.8`) corresponden a la guía de operación independiente, que la
+propia norma condiciona a las instrucciones de entrega acordadas con el cliente. Al final del PDF, la sección
+**Brechas y acciones de mejora** agrupa las **11 brechas** detectadas —primero las 3 respuestas **NC** y luego las 8
+respuestas **P**—, resumidas en la @tbl-softandes-brechas:
+
+| Código | Respuesta | Proceso | Síntesis de la acción de mejora registrada |
+| --- | :-: | --- | --- |
+| `GP.2.7` | NC | Ejecución del plan (`GP.2`) | Programar una restauración de verificación en contenedor limpio al cierre de cada iteración y archivar la evidencia |
+| `IS.2.6` | NC | Análisis de requisitos (`IS.2`) | Incorporar un esquema preliminar del manual de usuario junto con los prototipos validados con el cliente |
+| `IS.2.7` | NC | Análisis de requisitos (`IS.2`) | Incluir la verificación del borrador de usuario en la lista de cotejo de la línea base de especificación |
+| `GP.1.8` | P | Planificación (`GP.1`) | Añadir la tabla de costos directos por rol y de infraestructura nube a la plantilla del plan |
+| `GP.2.1` | P | Ejecución del plan (`GP.2`) | Integrar el indicador quincenal de defectos detectados y cerrados en el registro de avance |
+| `GP.3.2` | P | Evaluación y control (`GP.3`) | Centralizar las acciones correctivas en una matriz única con fecha compromiso y verificación de cierre |
+| `IS.3.4` | P | Diseño (`IS.3`) | Completar las entidades del modelo relacional y rutas REST para el 100 % de los requisitos en trazabilidad |
+| `IS.3.8` | P | Diseño (`IS.3`) | Registrar la aprobación formal del analista mediante revisión en Pull Request sobre los casos de integración |
+| `IS.4.6` | P | Construcción (`IS.4`) | Incorporar el reporte automatizado de pruebas unitarias de frontend en la matriz de trazabilidad |
+| `IS.5.4` | P | Integración y pruebas (`IS.5`) | Estandarizar el informe de pruebas de integración con descripción del entorno, versión y resumen consolidado |
+| `IS.6.3` | P | Ensamblaje (`IS.6`) | Ejecutar una corrida cruzada del manual técnico en otro equipo antes de la aprobación del líder técnico |
+
+: Brechas y acciones de mejora del reporte de SoftAndes S.A.S. {#tbl-softandes-brechas}

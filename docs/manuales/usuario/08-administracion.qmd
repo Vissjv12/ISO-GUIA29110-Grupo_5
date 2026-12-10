@@ -1,0 +1,213 @@
+# Administración (M7) {#sec-administracion}
+
+El módulo **Administración** solo aparece para el rol **administrador**. Desde él se gestionan las cuentas de
+usuario y se publica el contenido de la Biblioteca: las familias de normas y sus fichas. La pantalla tiene dos
+secciones (@fig-admin-inicio):
+
+1. **Usuarios**: formulario para crear o editar cuentas y, debajo, la lista de usuarios registrados
+   (@sec-usuarios).
+2. **Familias y fichas**: formularios para crear, editar o eliminar una familia de normas (@sec-familia-nueva),
+   importar o actualizar fichas (@sec-importar) y gestionar el contenido de la familia seleccionada
+   (@sec-editar-contenido).
+
+![Módulo Administración](capturas/08-01-admin-inicio.png){#fig-admin-inicio width=100%}
+
+Los mensajes del módulo aparecen en la parte superior de la página, debajo del título: en texto normal cuando la
+operación se completa y en rojo cuando hay un error. Mientras se procesa una operación, los formularios se
+bloquean hasta recibir la respuesta.
+
+## Gestión de usuarios {#sec-usuarios}
+
+Cada persona que usa el sistema necesita su propia cuenta, con uno de los tres roles descritos en
+@tbl-roles. La lista de la sección **Usuarios** muestra de cada cuenta su nombre, correo, rol y si está
+**Habilitado** o **Deshabilitado**, junto con sus botones de acción.
+
+### Crear un usuario {#sec-usuario-crear}
+
+Para crear una cuenta, complete el formulario **Crear usuario** (@fig-crear-usuario):
+
+1. **Nombre**: nombre de la persona, tal como se mostrará en el sistema y en los reportes.
+2. **Correo**: correo con el que la persona iniciará sesión. No puede estar registrado en otra cuenta.
+3. **Contraseña**: contraseña inicial, de al menos 8 caracteres. Entréguela a la persona por un medio seguro.
+4. **Rol**: **Administrador**, **Evaluador** o **Consultor**. El formulario propone **Consultor**, el rol con
+   menos permisos.
+5. **Cuenta habilitada**: déjela marcada para que la persona pueda ingresar de inmediato.
+6. **Guardar usuario**: crea la cuenta.
+
+![Formulario para crear un usuario](capturas/08-02-crear-usuario.png){#fig-crear-usuario width=100%}
+
+Al guardar, aparece el mensaje «Usuario guardado.», el formulario se vacía y la cuenta nueva se agrega al final de
+la lista con sus botones **Editar** y **Deshabilitar** (@fig-usuario-guardado).
+
+![Usuario nuevo en la lista](capturas/08-03-usuario-guardado.png){#fig-usuario-guardado width=100%}
+
+Si falta un campo o el correo no tiene un formato válido, el navegador lo señala antes de enviar el formulario.
+Si el correo ya pertenece a otra cuenta, se muestra «El correo ya está registrado.».
+
+### Editar o deshabilitar un usuario {#sec-usuario-editar}
+
+**Editar.** Seleccione **Editar** junto al nombre del usuario. Sus datos se cargan en el formulario
+(@fig-editar-usuario):
+
+1. El título cambia a **Editar usuario**.
+2. **Contraseña (vacía para conservarla)**: déjela en blanco para mantener la contraseña actual o escriba una
+   nueva, de al menos 8 caracteres, para reemplazarla.
+3. **Guardar usuario**: guarda los cambios de nombre, correo, rol, contraseña o habilitación.
+4. **Cancelar edición**: descarta los cambios y devuelve el formulario a **Crear usuario**.
+
+![Edición de un usuario](capturas/08-04-editar-usuario.png){#fig-editar-usuario width=100%}
+
+**Deshabilitar.** Cuando una persona deja de participar, retire su acceso en lugar de borrar la cuenta:
+
+1. Seleccione **Deshabilitar** junto al nombre del usuario (@fig-deshabilitar-confirmacion, recuadro 1).
+2. El navegador pide confirmar con el mensaje «¿Deshabilitar el acceso de …?» (recuadro 2). Seleccione
+   **Aceptar** para continuar o **Cancelar** para no hacer cambios.
+
+![Confirmación para deshabilitar un usuario](capturas/08-05-deshabilitar-confirmacion.png){#fig-deshabilitar-confirmacion width=100%}
+
+3. Aparece el mensaje «Acceso deshabilitado; se conserva el historial.» (@fig-usuario-deshabilitado, recuadro 1) y
+   la cuenta se muestra como **Deshabilitado**, sin el botón **Deshabilitar** (recuadro 2).
+
+![Usuario deshabilitado](capturas/08-06-usuario-deshabilitado.png){#fig-usuario-deshabilitado width=100%}
+
+Una cuenta deshabilitada no puede iniciar sesión: en la pantalla de ingreso recibe el mismo mensaje que una
+contraseña incorrecta (@sec-acceso). Sus evaluaciones, respuestas y evidencias se conservan. Para devolverle el
+acceso, seleccione **Editar**, marque **Cuenta habilitada** y seleccione **Guardar usuario**.
+
+::: {.callout-important}
+**Importante.** El administrador no puede deshabilitar su propia cuenta ni quitarse a sí mismo el rol de
+administrador; por eso su fila no tiene el botón **Deshabilitar**. Así el sistema nunca se queda sin una cuenta
+que pueda administrarlo.
+:::
+
+## Registro de una familia de normas {#sec-familia-nueva}
+
+Una **familia** agrupa las normas que se consultan juntas en la Biblioteca, por ejemplo ISO/IEC 29110. Para
+registrar una familia nueva, en la sección **Familias y fichas** complete el formulario **Crear familia**
+(@fig-crear-familia):
+
+1. **Nombre de familia**: nombre con el que aparecerá en el selector **Familia de normas** de la Biblioteca
+   (@sec-familia). No puede repetir el de una familia existente.
+2. **Descripción**: texto breve sobre la familia (opcional).
+
+Luego seleccione **Crear familia**. Aparece el mensaje «Familia creada; puede importar sus fichas.» y la familia
+nueva queda elegida en el formulario de importación.
+
+![Formulario para crear una familia de normas](capturas/08-07-crear-familia.png){#fig-crear-familia width=100%}
+
+::: {.callout-note}
+**Nota.** Si el nombre ya pertenece a otra familia, el sistema muestra «nombre: ya existe una familia con ese
+nombre». Si necesita cambiar el nombre, actualizar la descripción o eliminar una familia sin evaluaciones, consulte
+@sec-editar-contenido.
+:::
+
+Una familia recién creada no tiene normas: en la Biblioteca muestra «Esta familia todavía no tiene normas.» hasta
+que se importe su primera ficha.
+
+## Importación de fichas en JSON o YAML {#sec-importar}
+
+Cada norma de la Biblioteca se carga como una **ficha**: un archivo de texto en formato JSON o YAML con los datos
+de la norma (código, títulos, propósito, introducción, normas vinculadas, enlace oficial, tipo de acceso,
+fuentes) y su lista de verificación, organizada en apartados e ítems. La misma operación sirve para publicar una
+norma nueva y para actualizar una existente.
+
+Para importar una ficha, use el formulario **Importar o actualizar una ficha** (@fig-importar-ficha):
+
+1. **Familia**: elija la familia a la que pertenece la norma.
+2. **Formato**: elija **JSON** o **YAML**, según el formato de la ficha.
+3. **Ficha**: pegue el contenido completo del archivo de la ficha.
+4. **Validar y publicar ficha**: el sistema revisa la ficha y, si es válida, la publica.
+
+![Formulario para importar una ficha](capturas/08-08-importar-ficha.png){#fig-importar-ficha width=100%}
+
+Si la ficha es válida, aparece el mensaje «Ficha publicada. Puedes consultarla en Biblioteca.» y la norma se
+muestra en el índice y el mapa de su familia, además de aparecer en **Contenido de la familia seleccionada**
+debajo del formulario (@fig-importacion-exitosa). Si la norma ya existía, se publica como una **versión nueva**:
+las versiones anteriores se conservan y las evaluaciones ya creadas mantienen la lista con la que se respondieron.
+
+![Norma publicada en la sección Contenido de la familia seleccionada](capturas/08-09-importacion-exitosa.png){#fig-importacion-exitosa width=100%}
+
+Antes de publicar, el sistema comprueba la ficha completa. Si encuentra un problema, no publica nada y muestra un
+mensaje en rojo (@tbl-errores-importar).
+
+| Mensaje | Causa | Qué hacer |
+| ------------------------------- | ------------------------------- | ------------------------------- |
+| «El cuerpo no es un JSON o YAML válido.» | El texto pegado tiene un error de sintaxis o no corresponde al formato elegido | Revise el texto y el **Formato** seleccionado |
+| Mensaje que empieza con el nombre de un campo, por ejemplo «(raíz): 'autor' is a required property» | Falta un campo obligatorio o un campo no tiene el valor esperado según el esquema v1.0 | Corrija el campo indicado en la ficha |
+| «apartados: la norma tiene *n* ítems; se exigen al menos 5» | La lista de verificación tiene menos de cinco ítems | Complete los ítems de la ficha |
+| «apartados: hay códigos de … repetidos» | Dos apartados, o dos ítems, tienen el mismo código | Asigne códigos distintos |
+| «familia: la ficha es de «…» y se está importando en «…»» | El campo `familia` de la ficha no coincide con la familia elegida | Elija la familia correcta o corrija la ficha |
+| «La norma … ya está cargada con este contenido.» | La versión vigente de la norma ya tiene exactamente ese contenido | No hace falta importarla; modifique la ficha si quería actualizarla |
+
+: Mensajes de error al importar una ficha {#tbl-errores-importar}
+
+::: {.callout-note}
+**Nota.** Los mensajes que provienen del esquema indican la ubicación del error, por ejemplo
+`apartados/0/items/2`, y una descripción técnica en inglés. Si no está seguro de cómo corregirla, pida apoyo al
+responsable técnico del contenido.
+:::
+
+## Edición y eliminación de familias y contenido {#sec-editar-contenido}
+
+El administrador puede editar o eliminar familias, actualizar fichas existentes y retirar normas, apartados o
+ítems de la familia seleccionada en la sección **Familias y fichas**. Para proteger la trazabilidad, **ningún
+contenido que tenga evaluaciones registradas puede eliminarse**.
+
+### Editar o eliminar una familia {#sec-familia-editar}
+
+Cuando hay una familia seleccionada, el formulario **Editar familia seleccionada** muestra su nombre y su
+descripción actuales (@fig-editar-familia):
+
+1. **Nuevo nombre** y **Nueva descripción**: modifique los campos que necesite.
+2. **Guardar familia**: guarda los cambios y muestra «Familia actualizada; historial conservado.». Si se cambia el
+   nombre, el sistema actualiza las fichas de esa familia publicando nuevas versiones para mantener el historial.
+   Si el nombre está vacío o repetido, el sistema muestra «El nombre no puede estar vacío.» o «Ya existe una
+   familia con ese nombre.».
+3. **Eliminar familia**: pide confirmación con «¿Eliminar familia y todo su contenido no evaluado?». Al aceptar,
+   elimina la familia y sus normas si ninguna tiene evaluaciones y muestra «Familia eliminada.».
+
+![Formulario Editar familia seleccionada con el botón Eliminar familia señalado](capturas/08-16-eliminar-familia.png){#fig-editar-familia width=100%}
+
+### Editar o eliminar normas, apartados e ítems {#sec-contenido-gestion}
+
+Debajo del formulario de importación, la sección **Contenido de la familia seleccionada** lista todas las normas
+de la familia activa con dos botones por norma (@fig-contenido-familia):
+
+1. **Editar** *código*: carga el JSON vigente de la norma en el cuadro **Ficha** del formulario de importación y
+   muestra «Ficha cargada en el editor; modifica y publica una versión.». Además, despliega la sección
+   **Apartados e ítems de** *código* (@fig-ficha-en-editor). Para modificar textos, apartados o ítems, edite el
+   JSON en el editor y seleccione **Validar y publicar ficha** (@sec-importar).
+2. **Eliminar** *código*: solicita confirmación y elimina la norma completa si no tiene evaluaciones, mostrando
+   «Contenido eliminado.».
+
+![Contenido de la familia seleccionada y botones de edición y eliminación](capturas/08-11-contenido-familia.png){#fig-contenido-familia width=100%}
+
+![Ficha cargada en el editor junto con la sección Apartados e ítems](capturas/08-10-editar-familia.png){#fig-ficha-en-editor width=100%}
+
+Dentro de **Apartados e ítems de** *código*, cada apartado muestra un botón **Eliminar apartado** *código* y cada
+ítem muestra su botón **Eliminar ítem** *código* (@fig-eliminar-apartado-item). Para retirar un apartado o un
+ítem:
+
+1. Seleccione **Eliminar apartado** o **Eliminar ítem** en el elemento que desea retirar.
+2. El navegador solicita confirmación con el mensaje «¿Eliminar el contenido seleccionado? Se rechazará si tiene
+   evaluaciones o invalida la ficha.» (@fig-confirmar-eliminar-contenido). Seleccione **Aceptar** para continuar
+   o **Cancelar** para no hacer cambios.
+3. Si la norma no tiene evaluaciones y conserva al menos cinco ítems, el sistema publica una nueva versión sin el
+   elemento retirado y muestra «Contenido eliminado.».
+
+![Botones para eliminar un ítem o un apartado dentro de una ficha](capturas/08-12-ficha-en-editor.png){#fig-eliminar-apartado-item width=100%}
+
+![Ventana de confirmación al eliminar un ítem de la ficha](capturas/08-14-contenido-eliminado.png){#fig-confirmar-eliminar-contenido width=100%}
+
+Si la operación incumple alguna regla de integridad, el sistema la rechaza sin modificar la norma y muestra el
+motivo en rojo en la parte superior de **Administración** (@fig-eliminar-bloqueado y @tbl-errores-contenido).
+
+![Mensaje de rechazo al intentar dejar una norma con menos de cinco ítems](capturas/08-15-eliminar-bloqueado.png){#fig-eliminar-bloqueado width=100%}
+
+| Situación | Mensaje | Qué hacer |
+| --- | --- | --- |
+| La familia o norma ya tiene evaluaciones | «El contenido tiene evaluaciones; se conserva el historial.» | No elimine el contenido; para ajustar una norma evaluada, publique una nueva versión desde el editor |
+| Se intenta retirar un apartado o ítem de una norma evaluada | «La norma tiene evaluaciones; no se retira contenido utilizado.» | Conserve los ítems de la norma evaluada o publique una versión revisada sin eliminar evaluaciones previas |
+| Al retirar un apartado o ítem quedan menos de 5 ítems | «apartados: la norma tiene *n* ítems; se exigen al menos 5» | Conserve al menos cinco ítems en la lista de verificación de la norma |
+
+: Restricciones al editar o eliminar contenido {#tbl-errores-contenido}

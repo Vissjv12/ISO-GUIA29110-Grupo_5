@@ -1,0 +1,9 @@
+# Salida generada por Quarto: se regenera con "quarto render"
+_book/
+.quarto/
+*_files/
+index.tex
+*.log
+
+/.quarto/
+**/*.quarto_ipynb

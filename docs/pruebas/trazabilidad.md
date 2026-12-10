@@ -3,12 +3,12 @@
 | Campo | Valor |
 | --- | --- |
 | ID | E08 |
-| Versión | 0.1 |
+| Versión | 0.14 |
 | Elabora | Andrés (QA) |
 | Revisa | Julio (requisitos), Ricardo (diseño), cada dueño (código y pruebas) |
 | Aprueba | — |
-| Estado | Borrador |
-| Fecha | AAAA-MM-DD |
+| Estado | Actualizada al D8 |
+| Fecha | 2026-12-09 |
 | Base en la guía | Tabla 7 (IS: diseño trazable a los requisitos; matriz de trazabilidad) |
 
 **Historial de versiones**
@@ -16,32 +16,45 @@
 | Versión | Fecha | Autor | Cambio |
 | --- | --- | --- | --- |
 | 0.1 | AAAA-MM-DD | | Creación |
+| 0.2 | 2026-12-06 | Jordy | Filas del backend base (RF-01, RF-02, RF-04, RF-13, RF-15, RF-16, RNF-03) |
+| 0.3 | 2026-12-06 | Andrés | Filas de M4 y M5 (RF-05 a RF-12 y RF-14) con la API y las pantallas implementadas; casos aprobados en Pytest y comprobados a mano |
+| 0.4 | 2026-12-07 | Andrés | RNF-05 y RNF-06 con su caso (CP-RNF-05 y CP-RNF-06), sin ejecutar |
+| 0.6 | 2026-12-08 | Andrés | RF-09 con CP-M5-16 y la regla de la evaluación más reciente aprobada por el CL. La v0.5 es la de Jordy en el PR #50 |
+| 0.5 | 2026-12-07 | Jordy | Quita las filas duplicadas de RF-15 y RF-16 que dejó la fusión del PR #45 (quedan la de RF-15 del #45 y la de RF-16 del #44); CP-BASE-18 pasa a RNF-06 (H-12) |
+| 0.7 | 2026-12-08 | Andrés | RF-12 con CP-M5-17: filtro de brechas por proceso y responsable (SC-01), implementado y comprobado por su autor; falta la verificación de otra persona |
+| 0.8 | 2026-12-08 | Andrés | Quita las filas repetidas de RF-09 y RF-15 que dejó la fusión de los PR #50, #51 y #52. Queda la de RF-09 con CP-M5-16 y la de RF-15 de Ricardo, a la que se agrega `test_api_base.py` de la fila que se quitó. La v0.7 es la del PR #54 |
+| 0.9 | 2026-12-09 | Jordy | Actualiza RF-06 (`CP-EVAL-14` sobre los 72 ítems de `29110-5-1-2`), RF-12 (verificación independiente de Julio en PR #54 y cierre de SC-01), RF-13 (reporte PDF definitivo E19 de SoftAndes S.A.S.) y RNF-01 (integración de PR #58, verificación independiente GP y cierre de SC-03) |
+| 0.10 | 2026-12-09 | Andrés | RF-09 con CP-M5-13: aviso «Cumple sin evidencia» en el tablero (opción B1, aprobada por el CL el 2026-12-08), implementado y comprobado por su autor; verificado independientemente por Julio (PR #65) |
+| 0.11 | 2026-12-09 | Andrés | RNF-04 y RNF-05 ejecutados (CP-RNF-04 y CP-RNF-05), con su registro en `resultados/` (PR #63) |
+| 0.12 | 2026-12-09 | Andrés | RF-08 con CP-EVAL-19: el enlace sin descripción se rechaza y el archivo sin descripción se guarda con su nombre (H-13, PR #64) |
+| 0.13 | 2026-12-09 | Andrés | CP-E2E-01 a CP-E2E-03 ejecutados a mano (AC-04) y registrados; actualiza las filas de RF-05 a RF-11, RF-14, RF-16 y RNF-03 (PR #69) |
+| 0.14 | 2026-12-09 | Jordy | RNF-06 ejecutado en otro equipo (Docker `iniciar.bat`) y en Railway Free (`2026-12-09-rnf06-jordy.md`) |
 
 ---
 
 
 | Requisito | Módulo | Dueño | Diseño (sección) | Código (archivo) | Caso de prueba | Resultado | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| RF-01 | M1 | Julio | | | | | |
-| RF-02 | M2 | Julio (+ autores) | | | | | |
-| RF-03 | M1 | Julio | | | | | |
-| RF-04 | M3 | Julio | | | | | |
-| RF-05 | M4 | Andrés | | | | | |
-| RF-06 | M4 | Andrés | | | | | |
-| RF-07 | M4 | Andrés | | | | | |
-| RF-08 | M4 | Andrés | | | | | |
-| RF-09 | M5 | Andrés | | | | | |
-| RF-10 | M5 | Andrés | | | | | |
-| RF-11 | M5 | Andrés | | | | | |
-| RF-12 | M5 | Andrés | | | | | |
-| RF-13 | M6 | Jordy | | | | | |
-| RF-14 | M5 | Andrés | | | | | |
-| RF-15 | M7 | Ricardo | | | | | |
-| RF-16 | M1/M7 | Ricardo | | | | | |
-| RNF-01 | — | Julio | | | | | |
-| RNF-02 | — | Ricardo | | | | | |
-| RNF-03 | — | Ricardo | | | | | |
-| RNF-04 | — | Andrés | | | | | |
-| RNF-05 | — | Todos | | | | | |
-| RNF-06 | — | Ricardo / Jordy | | | | | |
-| RNF-07 | — | Julio | | | | | |
+| RF-01 | M1 | Julio | E07a §2–3; E07b §1–2 | `frontend/src/modules/biblioteca/Biblioteca.jsx`, `backend/app/api/biblioteca.py` | CP-M1-01, CP-BASE-03 | Parcial: filtro e índice comprobados con dos normas de demostración | PR #1 |
+| RF-02 | M2 | Julio (+ autores) | E07a §2–3; E07b §1–2 | `frontend/src/modules/ficha/Ficha.jsx`, `backend/app/api/biblioteca.py` | CP-M2-01, CP-BASE-04 | Fichas de demostración y vínculo interno comprobados en Chrome | PR #1 |
+| RF-03 | M1 | Julio | E07a §2–3; E07b §1–2 | `frontend/src/modules/biblioteca/Biblioteca.jsx` | CP-M1-02 | Mapa y apertura por teclado comprobados en Chrome | [Captura](../evidencias/m1-mapa-demo.png) |
+| RF-04 | M3 | Julio | E07a §2–3; E07b §1–2 | `frontend/src/modules/ficha/Ficha.jsx`, `backend/app/api/biblioteca.py` | CP-M3-01, CP-BASE-04 | Etiquetas gratuito y de pago comprobadas. Se verificó el destino del enlace gratuito en la interfaz | PR #1 |
+| RF-05 | M4 | Andrés | E07a §2–3; E07b §1–2 | `backend/app/api/organizaciones.py`, `backend/app/services/evaluaciones.py`, `frontend/src/modules/checklist/Evaluaciones.jsx` | CP-EVAL-01, CP-EVAL-02, CP-E2E-01 | API aprobada en Pytest (2026-12-06). Pantalla comprobada a mano: CP-EVAL-01 y CP-EVAL-02 (solo con el nombre vacío). CP-E2E-01 ejecutado a mano el 2026-12-09 ([registro](resultados/2026-12-09-e2e-manual.md)) | `backend/tests/test_evaluaciones.py`, [prueba manual](resultados/2026-12-06-m4-m5-pantallas.md), [Pytest](resultados/2026-12-06-m4-m5-pytest.txt) |
+| RF-06 | M4 | Andrés | E07a §2–3; E07b §1–2 | `backend/app/api/evaluaciones.py`, `backend/app/services/evaluaciones.py`, `frontend/src/modules/checklist/` | CP-EVAL-03, CP-EVAL-10, CP-EVAL-13, CP-EVAL-14, CP-EVAL-17, CP-CONT-01, CP-E2E-01 | API aprobada en Pytest: CP-EVAL-03, 10 y 17. Pantalla comprobada a mano: CP-EVAL-03 y CP-EVAL-13 (los datos persisten tras recargar). `CP-EVAL-14` verificado el 9-dic con las 72 tareas de `29110-5-1-2` cargadas y evaluadas para SoftAndes S.A.S. Falta confirmar CP-CONT-01 a mano en E15 | `backend/tests/test_evaluaciones.py`, [prueba manual](resultados/2026-12-06-m4-m5-pantallas.md), [verificación GP](resultados/2026-12-09-verificacion-gp-sc03-e19.md), [Pytest](resultados/2026-12-06-m4-m5-pytest.txt) |
+| RF-07 | M4 | Andrés | E07a §2–3; E07b §1–2 | `backend/app/api/evaluaciones.py`, `backend/app/services/evaluaciones.py`, `frontend/src/modules/checklist/` | CP-EVAL-04, CP-EVAL-05, CP-EVAL-06, CP-EVAL-13, CP-EVAL-15, CP-E2E-01; CP-CALC-15 (validación de valores; parcial) | API aprobada en Pytest: CP-EVAL-04 a 06 y 15. Pantalla comprobada a mano: CP-EVAL-04 (con C, P y NC) y CP-EVAL-13. CP-E2E-01 ejecutado a mano el 2026-12-09 ([registro](resultados/2026-12-09-e2e-manual.md)) | `backend/tests/test_evaluaciones.py`, [prueba manual](resultados/2026-12-06-m4-m5-pantallas.md), [Pytest](resultados/2026-12-06-m4-m5-pytest.txt) |
+| RF-08 | M4 | Andrés | E07a §2–3; E07b §1–2 | `backend/app/api/evaluaciones.py`, `backend/app/services/evaluaciones.py`, `frontend/src/modules/checklist/` | CP-EVAL-07, CP-EVAL-08, CP-EVAL-09, CP-EVAL-15, CP-EVAL-16, CP-EVAL-18, CP-EVAL-19, CP-E2E-01 | API aprobada en Pytest: CP-EVAL-07 a 09, 15, 16, 18 y 19 (un enlace sin descripción se rechaza; un archivo sin descripción se guarda con su nombre; verificado por Julio en PR #65). Pantalla comprobada a mano: CP-EVAL-07, 08 y 09 (enlaces) y CP-E2E-01 (detalle del ítem y un enlace como evidencia, el 2026-12-09). **No se comprobó subir un archivo desde la pantalla**; el contrato no tiene ruta para descargar los adjuntos | `backend/tests/test_evaluaciones.py`, [prueba manual](resultados/2026-12-06-m4-m5-pantallas.md), [verificación Julio](resultados/2026-12-09-verificacion-julio-b1-rf08.md), [Pytest](resultados/2026-12-06-m4-m5-pytest.txt) |
+| RF-09 | M5 | Andrés | E07a §2–3; E07b §1–2; ADR 0002 §1 y §4 | `backend/app/services/cumplimiento.py`, `backend/app/services/resumen.py`, `backend/app/services/evaluaciones.py`, `backend/app/api/organizaciones.py`, `frontend/src/modules/tablero/` | CP-CALC-01 a CP-CALC-03, CP-CALC-12, CP-CALC-13, CP-CALC-16 a CP-CALC-20, CP-M5-01, CP-M5-02, CP-M5-06 a CP-M5-08, CP-M5-13, CP-M5-14, CP-M5-15, CP-M5-16, CP-E2E-01 | CP-CALC y API aprobados en Pytest. CP-M5-13: el CL aprobó el 2026-12-08 el aviso «Cumple sin evidencia» (opción B1, decisiones-cl-2026-12-08.md); pasa en Pytest, comprobado en pantalla con 3, 2, 1 y 0 ítems sin evidencia y el mismo porcentaje, y verificado independientemente por Julio (PR #65). CP-M5-07 y CP-M5-16 pasan: el CL aprobó el 2026-12-07 la regla de la evaluación más reciente de cada norma, aunque esté vacía (decisiones-cl-2026-12-07.md). Tablero comprobado a mano: CP-M5-06 y CP-M5-11. CP-E2E-01 ejecutado a mano el 2026-12-09 ([registro](resultados/2026-12-09-e2e-manual.md)) | `backend/tests/test_cumplimiento.py`, `backend/tests/test_evaluaciones.py`, [prueba manual](resultados/2026-12-06-m4-m5-pantallas.md), [Pytest](resultados/2026-12-06-m4-m5-pytest.txt), [aviso sin evidencia](resultados/2026-12-09-cp-m5-13-aviso-sin-evidencia.md), [verificación Julio](resultados/2026-12-09-verificacion-julio-b1-rf08.md) |
+| RF-10 | M5 | Andrés | E07a §2–3; E07b §1–2; ADR 0002 §2, §3, §5 y §6 | `backend/app/services/cumplimiento.py`, `backend/app/services/resumen.py`, `frontend/src/modules/tablero/` | CP-CALC-01 a CP-CALC-11, CP-CALC-13, CP-CALC-14, CP-CALC-18, CP-CALC-19, CP-CALC-21, CP-M5-01, CP-M5-03, CP-M5-08, CP-M5-12, CP-M5-14, CP-E2E-01 | CP-CALC y API aprobados en Pytest. Tablero comprobado a mano: CP-M5-03 («—» y «No aplica») y CP-M5-11. Falta ver en pantalla los umbrales de CP-M5-12. CP-E2E-01 ejecutado a mano el 2026-12-09 (56,2 % «En progreso», con el truncado del ADR 0002; [registro](resultados/2026-12-09-e2e-manual.md)) | `backend/tests/test_cumplimiento.py`, `backend/tests/test_evaluaciones.py`, [prueba manual](resultados/2026-12-06-m4-m5-pantallas.md), [Pytest](resultados/2026-12-06-m4-m5-pytest.txt) |
+| RF-11 | M5 | Andrés | E07a §2–3; E07b §1–2 | `backend/app/services/resumen.py`, `backend/app/api/organizaciones.py`, `frontend/src/modules/tablero/` | CP-M5-06, CP-M5-11, CP-M5-15, CP-E2E-01 | Resumen por API aprobado en Pytest: CP-M5-06 y 15. Tablero con gráficos comprobado a mano: CP-M5-06 y CP-M5-11. CP-E2E-01 ejecutado a mano el 2026-12-09 ([registro](resultados/2026-12-09-e2e-manual.md)) | `backend/tests/test_evaluaciones.py`, [prueba manual](resultados/2026-12-06-m4-m5-pantallas.md), [Pytest](resultados/2026-12-06-m4-m5-pytest.txt) |
+| RF-12 | M5 | Andrés | E07a §2–3; E07b §1–2; SC-01 | `backend/app/services/resumen.py`, `frontend/src/modules/tablero/`, `frontend/src/modules/checklist/formato.mjs` | CP-M5-04, CP-M5-05, CP-M5-17, CP-E2E-01 | Brechas por API aprobadas en Pytest: CP-M5-04 y 05. Lista de brechas comprobada a mano en el tablero (CP-M5-04). Filtro por proceso y responsable (SC-01) aprobado en `node --test` (7 pruebas de `CP-M5-17`), comprobado por su autor y verificado independientemente por Julio en el PR #54 (`SC-01` cerrada) | `backend/tests/test_evaluaciones.py`, `frontend/src/modules/checklist/formato.test.mjs`, [prueba manual](resultados/2026-12-06-m4-m5-pantallas.md), [prueba del filtro](resultados/2026-12-08-sc01-filtro-brechas.md), [Pytest](resultados/2026-12-06-m4-m5-pytest.txt) |
+| RF-13 | M6 | Jordy | E07a §2–3; E07b §1–2; ADR 0003 | `backend/app/services/reportes.py`, `backend/app/api/reportes.py`, `backend/app/services/resumen.py`, `frontend/src/modules/reportes/` | CP-M6-01 a CP-M6-07 | Aprobados en Pytest (`CP-M6-01` a `05`) y `node --test` (`CP-M6-06` y `07`); descarga comprobada en navegador (capturas E17 cap. 7) y reporte PDF definitivo **E19** de SoftAndes S.A.S. sobre `29110-5-1-2` (`90,0 %`, `Casi conforme`, 72 ítems y 11 brechas) generado y verificado para `evaluador` y `consultor` | `backend/tests/test_api_base.py`, `backend/tests/test_reportes.py`, `frontend/src/modules/reportes/descarga.test.mjs`, [reporte E19](../entrega/reporte-softandes-29110-5-1-2.pdf), [verificación GP](resultados/2026-12-09-verificacion-gp-sc03-e19.md) |
+| RF-14 | M5 | Andrés | E07a §2–3; E07b §1–2 | `backend/app/api/evaluaciones.py`, `backend/app/services/evaluaciones.py`, `frontend/src/modules/tablero/` | CP-M5-09, CP-M5-10, CP-E2E-01 | Historial por API aprobado en Pytest: CP-M5-09 y 10. Gráfico y tabla del historial comprobados a mano (CP-M5-09). CP-E2E-01 ejecutado a mano el 2026-12-09, pero con una sola evaluación por norma, así que no comparó el historial ([registro](resultados/2026-12-09-e2e-manual.md)) | `backend/tests/test_evaluaciones.py`, [prueba manual](resultados/2026-12-06-m4-m5-pantallas.md), [Pytest](resultados/2026-12-06-m4-m5-pytest.txt) |
+| RF-15 | M7 | Ricardo | E07a §2–3; E07b §1–2 | `backend/app/api/admin.py`, `backend/app/api/usuarios.py`, `backend/app/services/importacion.py`, `frontend/src/modules/admin/Admin.jsx` | CP-SEG-01 a 05, CP-FAM-01, CP-BASE-11 a 15, CP-ADM-01 a 05 | API y pantalla local comprobadas; ver resultados de 7 y 8-dic. Pendiente aceptación completa de RF-15 | `backend/tests/test_api_base.py`, `backend/tests/test_admin_usuarios.py`, `backend/tests/test_admin_contenido.py`, [resultado local](resultados/2026-12-08-instalador-ricardo.md) |
+| RF-16 | M1/M7 | Ricardo | E07a §2–3; E07b §1–2 | `backend/app/api/biblioteca.py`, `frontend/src/modules/biblioteca/Biblioteca.jsx` | CP-FAM-01, CP-BASE-02, CP-BASE-05, CP-BASE-12, CP-BASE-19 | Flujo de Biblioteca comprobado en Chrome con API real y SQLite temporal (2026-12-07): cambio de familia, limpieza de ficha y filtros, familia vacía y ficha importada visible sin reiniciar. El recorrido hasta el Tablero (CP-E2E-02) se ejecutó a mano el 2026-12-09: ficha de «ISO/IEC 25010» importada desde Administración, evaluación de 5 ítems y tablero con 62,5 % «En progreso», sin recompilar ni reiniciar ([registro](resultados/2026-12-09-e2e-manual.md)) | [Captura con datos sintéticos](../evidencias/2026-12-07-selector-familia.png) |
+| RNF-01 | —; M2/M4 | Julio | E07a §4–7; E07b §2 | `frontend/src/modules/ficha/Ficha.jsx`, `frontend/src/modules/checklist/Evaluaciones.jsx` | CP-M4-01 | Dos clics y persistencia comprobados en Chrome con API real (PR #58, `8cb3ea0`). Verificado independientemente por el GP (`40/40` pruebas frontend, contrato HTTP y bloqueo `403` de consultor); `SC-03` cerrada en E12 | [Resultado Chrome](resultados/2026-12-08-sc03-rnf01.md), [verificación GP](resultados/2026-12-09-verificacion-gp-sc03-e19.md) |
+| RNF-02 | — | Ricardo | E07a §4–7; E07b §2 | `compose.yaml`, volumen /data, carga semilla con huellas | CP-EVAL-12 | Persistencia local tras reiniciar comprobada el 7-dic; instalador el 8-dic. Validación final pendiente | [Resultados](resultados/2026-12-08-instalador-ricardo.md) |
+| RNF-03 | — | Ricardo | E07a §4–7; E07b §2 | `backend/app/auth/seguridad.py`, `backend/app/api/auth.py` | CP-BASE-08 a CP-BASE-11, CP-E2E-03 | Aprobados en Pytest (2026-12-06): contraseña con bcrypt, JWT y permisos por rol. CP-E2E-03 ejecutado a mano el 2026-12-09 como consultor: la interfaz bloquea la edición y la API responde 403 a 7 escrituras y a la administración, y 401 sin token | `backend/tests/test_api_base.py`, [registro E2E](resultados/2026-12-09-e2e-manual.md) |
+| RNF-04 | — | Andrés | E07a §4–7; E07b §2 | `frontend/src/modules/` (ficha, lista y tablero) | CP-RNF-04 | Ejecutado el 2026-12-09 con la evaluación completa de 29110-5-1-2 (72 ítems): mediana de 40 ms (ficha), 124 ms (lista) y 164,5 ms (tablero), con máximos de 63, 171 y 237 ms frente al límite de 2 s. Cumple, pero medido en el equipo personal de Andrés y no en el de laboratorio que pide el caso | [Medición de rendimiento](resultados/2026-12-09-rnf04-rendimiento.md) |
+| RNF-05 | — | Todos | E07a §4–7; E07b §2 | `README.md`, `backend/`, `frontend/`, `scripts/` | CP-RNF-05 | Ejecutado el 2026-12-09: los README del backend y del frontend explican instalación y uso; los 16 módulos del backend tienen docstring; faltaban comentarios iniciales en 3 archivos del frontend (agregados en la rama de esta revisión, a la espera de su integración); la CI de `develop` está en verde. Observación: `scripts/README.md` lista un script que no existe. La CI no tiene el linter que preveía T-A09 | [Revisión de documentación](resultados/2026-12-09-rnf05-documentacion.md) |
+| RNF-06 | — | Ricardo / Jordy | E07a §4–7; E07b §2 | `Dockerfile`, `compose.yaml`, `iniciar.bat`, `docs/manuales/manual-tecnico.md` | CP-RNF-06, CP-BASE-18 | `CP-BASE-18` aprobado en Pytest; `CP-RNF-06` ejecutado el 2026-12-09 por Jordy (persona distinta al autor) en Windows 11 con Docker Desktop siguiendo E18 (`acceso-local.txt`, 14 normas, persistencia `/data`) y desplegado en Railway Free con el mismo `Dockerfile` | `backend/tests/test_api_base.py`, [instalación independiente y Railway](resultados/2026-12-09-rnf06-jordy.md) |
+| RNF-07 | —; M1–M3 | Julio | E07a §4–7; E07b §2 | `frontend/src/styles.css` | CP-M1-03 | Contraste y foco comprobados en modo demo con Chrome, en escritorio y móvil. Mínimo medido: 4,6075:1 en los estados probados. | [Procedimiento y resultados](resultados/2026-12-08-contraste-m1-m3.md) |

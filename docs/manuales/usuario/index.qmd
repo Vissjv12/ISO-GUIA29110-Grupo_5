@@ -1,0 +1,124 @@
+```{=latex}
+\pagestyle{fancy}
+\makeatletter
+\let\ps@plain\ps@contentplain
+\makeatother
+```
+
+# Introducción {#sec-introduccion}
+
+## ¿Para qué sirve esta guía? {#sec-para-que}
+
+Este manual explica, paso a paso, cómo utilizar el sistema ISO-Guía 29110. Está dirigido a las personas que
+consultan las normas de la familia ISO/IEC 29110, a quienes evalúan su aplicación en una organización y a
+quienes administran el contenido y las cuentas del sistema.
+
+Cada capítulo corresponde a una parte del sistema y sigue el orden en que normalmente se utiliza: primero el
+acceso, luego la consulta de normas y, por último, la evaluación, el seguimiento de resultados y la
+administración. No es necesario leerlo completo; basta con ir al capítulo de la tarea que se desea realizar.
+
+## ¿Qué es ISO-Guía 29110? {#sec-que-es}
+
+ISO-Guía 29110 es una aplicación web que reúne en un solo lugar la familia de normas ISO/IEC 29110, pensada
+para las entidades muy pequeñas (VSE, por sus siglas en inglés) que desarrollan software. El sistema permite:
+
+- **Consultar la biblioteca de normas** de la familia, organizada por tipo de documento, con buscador y un mapa
+  de la familia (@sec-biblioteca).
+- **Leer la ficha de cada norma**, con una introducción redactada por el equipo, sus normas vinculadas y sus
+  fuentes, y **acceder al documento oficial** desde un enlace verificado (@sec-ficha).
+- **Evaluar a una organización** con listas de verificación por norma, marcando cada ítem y registrando sus
+  evidencias (@sec-evaluaciones).
+- **Seguir el estado de aplicación** en un tablero con porcentajes, estados, gráficos, brechas e historial
+  (@sec-tablero).
+- **Exportar el resultado** de una evaluación a un reporte en PDF (@sec-reportes).
+- **Administrar** los usuarios, las familias de normas y su contenido (@sec-administracion).
+
+::: {.callout-important}
+El sistema **no reproduce el texto de las normas**. Las normas ISO/IEC son documentos protegidos por derechos
+de autor; el sistema presenta un resumen propio de cada una y dirige a la fuente oficial para consultarla o
+adquirirla.
+:::
+
+## Roles de usuario y permisos {#sec-roles}
+
+Cada cuenta tiene uno de tres roles. El rol lo asigna el administrador al crear la cuenta y determina qué
+módulos se muestran y qué acciones se permiten.
+
+| Acción | Administrador | Evaluador | Consultor |
+| ------------------------------------------ | :-----------: | :---------: | :---------: |
+| Consultar la biblioteca, las fichas y los documentos oficiales | Sí | Sí | Sí |
+| Ver las evaluaciones, el tablero y descargar reportes | Sí | Sí | Sí |
+| Registrar organizaciones y crear evaluaciones | Sí | Sí | No |
+| Responder la lista de verificación y adjuntar evidencias | Sí | Sí | No |
+| Gestionar usuarios | Sí | No | No |
+| Registrar, editar y eliminar familias y contenido de normas | Sí | No | No |
+
+: Permisos por rol {#tbl-roles}
+
+Los permisos se comprueban en el servidor y no solo en la pantalla: si una persona intenta una acción que su
+rol no permite, el sistema la rechaza con el mensaje «Su rol no permite esta operación.».
+
+## Requisitos para utilizar el sistema {#sec-requisitos}
+
+Para utilizar el sistema se necesita:
+
+- Un **navegador web actualizado**: Google Chrome, Microsoft Edge o Mozilla Firefox.
+- La **dirección del sistema**, que entrega el administrador. En una instalación local es
+  `http://localhost:5173`.
+- Una **cuenta de usuario** (correo electrónico y contraseña) creada por el administrador. El sistema no tiene
+  registro libre de cuentas.
+- **Conexión con el servidor** del sistema, que guarda las normas, las evaluaciones y las cuentas.
+
+La instalación y la puesta en marcha del servidor se describen en el manual técnico del sistema.
+
+## Flujo general de uso {#sec-flujo}
+
+El uso habitual del sistema sigue estos pasos:
+
+1. **Iniciar sesión** con el correo y la contraseña de la cuenta (@sec-acceso).
+2. **Consultar la biblioteca** y abrir la ficha de las normas que interesan (@sec-biblioteca y @sec-ficha).
+3. **Registrar la organización** y **crear una evaluación** de una norma (@sec-evaluaciones).
+4. **Responder la lista de verificación**, ítem por ítem, con su detalle y sus evidencias.
+5. **Revisar el tablero**: porcentaje de cumplimiento, estado de aplicación y brechas (@sec-tablero).
+6. **Descargar el reporte en PDF** de la evaluación (@sec-reportes).
+7. **Cerrar la sesión** al terminar.
+
+El administrador, además, mantiene las cuentas de usuario y el contenido de la biblioteca
+(@sec-administracion).
+
+## Convenciones de este manual {#sec-convenciones}
+
+| Convención | Significado | Ejemplo |
+| --- | --- | --- |
+| **Negrita** | Botón, pestaña, campo o módulo de la pantalla | Seleccione **Entrar** |
+| «Comillas angulares» | Mensaje o texto que muestra el sistema | «Correo o contraseña incorrectos.» |
+| `Texto monoespaciado` | Dato que se escribe tal cual o código de una norma | `29110-5-1-2` |
+| Figura *n* | Captura de pantalla del sistema | @fig-login |
+| Número en un recuadro rojo | Parte de la pantalla que se explica en la lista con el mismo número (a partir del @sec-evaluaciones) | **1** |
+
+: Convenciones tipográficas {#tbl-convenciones}
+
+Además, el manual utiliza estos recuadros:
+
+::: {.callout-note}
+**Nota.** Información complementaria que ayuda a entender el paso.
+:::
+
+::: {.callout-important}
+**Importante.** Algo que se debe tener en cuenta para no perder información o no cometer un error.
+:::
+
+## Contenido del manual {#sec-contenido}
+
+| Capítulo | Contenido |
+| --- | --- |
+| @sec-acceso | Inicio y cierre de sesión, pantalla principal y módulos según el rol |
+| @sec-biblioteca | Biblioteca de normas: índice, búsqueda y mapa de la familia (M1) |
+| @sec-ficha | Ficha de la norma y acceso al documento oficial (M2 y M3) |
+| @sec-evaluaciones | Organizaciones, evaluaciones, lista de verificación y evidencias (M4) |
+| @sec-tablero | Tablero de estado de aplicación (M5) |
+| @sec-reportes | Reportes en PDF (M6) |
+| @sec-administracion | Usuarios, familias e importación de fichas (M7) |
+| @sec-problemas-glosario | Problemas frecuentes y glosario |
+
+: Capítulos del manual {#tbl-contenido}
