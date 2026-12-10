@@ -487,16 +487,16 @@ Las evidencias completas están en la carpeta de evidencias (entregable 4); esta
 
 | Actividad | Producto de trabajo | Ubicación | Estado al 2026-12-09 |
 | --- | --- | --- | --- |
-| GP.1 Planificación | Enunciado [revisado] (E01), plan (E02), acta de arranque (E00) | `docs/gestion/` | E01 v1.0 aceptado por CL; E02 v0.3; E00 v0.4 consolidada |
-| GP.2 Ejecución del plan | Reportes de avance (RA-01 a RA-03), actas, respaldos (E13) | `docs/gestion/reportes-avance/`, `docs/gestion/respaldos.md` | RA-01, RA-02 y RA-03 emitidos; **2 respaldos `git bundle` verificados** |
-| GP.3 Evaluación y control | Acciones correctivas (E11) y solicitudes de cambio (E12) | `docs/gestion/acciones-correctivas.md`, `docs/gestion/cambios/` | AC-02/03/05 cerradas; **SC-01, SC-02 y SC-03 cerradas** |
-| GP.4 Cierre | Acta de aceptación (E20) | `docs/gestion/acta-aceptacion.md` | Preparada v0.5 para firma del CL en sesión de cierre |
+| GP.1 Planificación | Enunciado [revisado] (E01), plan (E02), acta de arranque (E00) | `docs/gestion/` | **Aprobados:** E01 v1.0, E02 v1.0 y E00 v1.0 |
+| GP.2 Ejecución del plan | Reportes de avance (RA-01 a RA-03), actas, respaldos (E13) | `docs/gestion/reportes-avance/`, `docs/gestion/respaldos.md` | **Completos:** RA-01 a RA-03 emitidos; 2 respaldos `git bundle` verificados |
+| GP.3 Evaluación y control | Acciones correctivas (E11) y solicitudes de cambio (E12) | `docs/gestion/acciones-correctivas.md`, `docs/gestion/cambios/` | **Cerrados:** AC-01 a AC-05 cerradas (5/5); SC-01, SC-02 y SC-03 cerradas (3/3) |
+| GP.4 Cierre | Acta de aceptación (E20) | `docs/gestion/acta-aceptacion.md` | **Aceptada con observaciones menores (E20 v1.0)** |
 | IS.1 Inicio | Revisión del plan al iniciar la implementación (E04) | `docs/gestion/actas/2026-12-01-01-revision-plan-is.md` | Registrada (v0.1) |
-| IS.2 Requisitos | Especificación (E05), verificación y validación (E06) | `docs/requisitos/` | E05 v0.5 validada en **E06 v0.6** (firmas CL y AN); E05 v0.6 consolidada (PR #65) |
-| IS.3 Diseño | Arquitectura (E07a), modelo ER (E07b), OpenAPI, trazabilidad (E08) | `docs/diseno/`, `docs/api/`, `docs/pruebas/trazabilidad.md` | Completos; E08 v0.13 con los 23 requisitos trazados |
-| IS.4 Construcción | Código con pruebas unitarias | `backend/`, `frontend/` | M1–M7 integrados; **179 pruebas en verde** (137 backend + 42 frontend) |
-| IS.5 Integración y pruebas | Plan, casos, resultados e informe de pruebas (E09, E14, E15) | `docs/pruebas/` | E09 y E14 completos (`RNF-01` a `07`, `B1`, `RF-08`, `E19`); E15 en cierre |
-| IS.6 Entrega | Configuración (E16), manuales (E17, E18), reporte (E19) y demo (D04) | `docs/entrega/`, `docs/manuales/`, `docs/presentacion/` | E16 v0.5, E17 Quarto (59 capturas), E18 v0.2, **E19 definitivo** y D04 completos |
+| IS.2 Requisitos | Especificación (E05), verificación y validación (E06) | `docs/requisitos/` | **Completos:** E05 v0.6 consolidada y E06 v0.6 validada |
+| IS.3 Diseño | Arquitectura (E07a), modelo ER (E07b), OpenAPI, trazabilidad (E08) | `docs/diseno/`, `docs/api/`, `docs/pruebas/trazabilidad.md` | **Completos:** E07 v0.3 + figuras y E08 v0.14 (23 requisitos) |
+| IS.4 Construcción | Código con pruebas unitarias | `backend/`, `frontend/` | **Completos:** M1–M7 integrados; **179 pruebas en verde** (96 % cobertura backend) |
+| IS.5 Integración y pruebas | Plan, casos, resultados e informe de pruebas (E09, E14, E15) | `docs/pruebas/` | **Completos:** E09a/b, E2E manual (`CP-E2E-01` a `03`) y **E15 v1.0** |
+| IS.6 Entrega | Configuración (E16), manuales (E17, E18), reporte (E19) y demo (D04) | `docs/entrega/`, `docs/manuales/`, `docs/presentacion/` | **Completos:** E16, E17 PDF (109 págs.), E18 PDF, **E19 PDF** y D04 |
 
 ## 10. Conclusiones
 

@@ -16,7 +16,7 @@ Matriz – Sangolquí
 
 **Profesor:** Diego Leonardo Gamboa Safla
 
-**Fecha:** [PENDIENTE: fecha de aprobación]
+**Fecha:** 2026-12-09
 
 ---
 
@@ -27,12 +27,12 @@ Matriz – Sangolquí
 | Campo | Valor |
 | --- | --- |
 | ID | E02 |
-| Versión | 0.3 |
+| Versión | 1.0 |
 | Elabora | Jordy (GP) |
-| Revisa | Cada integrante (sus tareas y estimaciones, hasta el D3); Ricardo (sección 9) |
+| Revisa | Cada integrante (sus tareas y estimaciones); Ricardo (sección 9) |
 | Aprueba | Ricardo (CL) |
-| Estado | Borrador |
-| Fecha | 2026-12-04 |
+| Estado | Aprobado |
+| Fecha | 2026-12-09 |
 | Base en la guía | Tabla 7 (GP: tareas, estimaciones, calendario, recursos, riesgos, control de versiones) |
 
 **Historial de versiones**
@@ -42,8 +42,7 @@ Matriz – Sangolquí
 | 0.1 | 2026-11-28 | Jordy | Creación: secciones del GP (2, 6, 7, 8, 13, 14) y tareas del GP |
 | 0.2 | 2026-11-30 | Jordy | Calendario con fechas reales, tareas y estimaciones de los cuatro integrantes (acuerdo 8 del E00), dependencias y trabajo en paralelo |
 | 0.3 | 2026-12-04 | Jordy | Estimaciones de Andrés (PR #8, 2026-12-03); E01 1.0 en §1; decisión del GP sobre la carga de Andrés (AC-01); totales recalculados (§5, §5.5, §7); estado de los hitos en el RA-01 (§6.2) |
-| 0.4 | [PENDIENTE] | Equipo | Ajustes de estimaciones de Ricardo y Julio; horas de Andrés tras el recorte; sección 9 de Ricardo |
-| 1.0 | [PENDIENTE] | Jordy | Aprobado por el CL (simulado) |
+| 1.0 | 2026-12-09 | Jordy / Ricardo (CL) | Consolidación final con sección 9 integrada, horas reales del equipo registradas en `equipo/*/bitacora.md` (137,0 h totales) y aprobación de cierre |
 
 ---
 
@@ -417,5 +416,5 @@ En este proyecto, el ciclo se repite en cada período de seguimiento de 3 días:
 
 | Rol | Nombre | Firma / aprobación (PR o comentario) | Fecha |
 | --- | --- | --- | --- |
-| GP | Jordy | Plan v0.3 validado por el GP (PR #10) | 2026-12-04 |
-| CL (simulado) | Ricardo | | |
+| GP | Jordy | Plan validado y consolidado al cierre (v1.0) | 2026-12-09 |
+| CL (simulado) | Ricardo | Aprobado conforme a E01 v1.0 y cierre de hitos H1–H4 | 2026-12-09 |
