@@ -1,16 +1,13 @@
 # Carpeta de evidencias del Perfil Básico — índice
 
 Para la demostración, abre la [vista navegable de evidencias por fase PDCA](estado-pdca.html)
-desde una copia local de `docs/`. Permite filtrar por fase, buscar evidencias y abrir sus fuentes.
+desde una copia local del repositorio. Permite filtrar por fase, buscar evidencias y abrir sus fuentes.
 
 Entregable 4 de la Tabla 9 («enunciado, plan, actas, solicitudes de cambio, informe de pruebas y acta de
 aceptación»). Se entrega `docs/` exportada a PDF. Este índice relaciona cada ítem de la Tabla 7 con su archivo
 y registra qué tan lista está cada evidencia.
 
-**Actualizado:** 2026-12-09 por Jordy (GP), con la rama `develop` (commit `8cb3ea0`, PR #35 a #59 integrados: M1 a M7,
-**14 de 14 fichas**, 174 pruebas automatizadas, E06 v0.6 consolidada con ambas firmas, **SC-01, SC-02 y SC-03 cerradas**,
-reporte PDF definitivo **E19** de SoftAndes S.A.S., instalador Docker, E16 v0.4, E17 Quarto completo con 58 capturas y E18 v0.2).
-Las rutas son relativas a `docs/`.
+**Actualizado:** 2026-12-09, con `develop` en `6df56d4` (PR #60–#65 integrados). M1–M7 integrados, 14 fichas, E06 v0.6 y E19 disponible. Las rutas son relativas a `docs/`.
 
 **Estados:** *Lista* = completa y aprobada o aceptada · *Borrador* = con contenido, falta revisión o
 aprobación · *Plantilla* = solo el formato, sin contenido · *Falta* = el archivo no existe.
@@ -32,9 +29,9 @@ aprobación · *Plantilla* = solo el formato, sin contenido · *Falta* = el arch
 | Ítem de la Tabla 7 | Evidencia | Archivo | Estado | Qué falta | Responsable |
 | --- | --- | --- | --- | --- | --- |
 | Revisión del plan al iniciar la implementación | Acta de reunión | gestion/actas/2026-12-01-01-revision-plan-is.md | Borrador (v0.1, reconstruida) | Conformidad de los cuatro asistentes | Jordy; equipo |
-| Especificación verificada y validada | Especificación; verificación; validación | requisitos/especificacion.md; requisitos/verificacion-e05.md; requisitos/validacion.md | **Lista en línea base v0.5** (verificada por QA en PR #43/#51 y **validada con observaciones en E06 v0.6 con firmas de CL y AN**, PR #57 y #59) | Confirmación QA de v0.6 (`RF-08`, `RF-09`) e implementación de `B1` (`CP-M5-13`) | Julio; Andrés; Ricardo (CL) |
+| Especificación verificada y validada | Especificación; verificación; validación | requisitos/especificacion.md; requisitos/verificacion-e05.md; requisitos/validacion.md | **Lista en línea base v0.5** (verificada por QA en PR #43/#51 y **validada con observaciones en E06 v0.6 con firmas de CL y AN**, PR #57 y #59) | Dictamen de QA sobre E05 v0.6 | Julio; Andrés; Ricardo (CL) |
 | Arquitectura y diseño detallado trazables | Diseño; contrato; matriz | diseno/arquitectura.md, diseno/modelo-er.md, api/openapi.yaml, pruebas/trazabilidad.md | Avanzado (v0.2 + figuras SVG/PNG + E08 v0.9 con `SC-01`, `SC-03`, `CP-EVAL-14` y `E19`) | Actualizar filas de `B1`, `RNF-04` y `RNF-06` al cerrar E15 | Ricardo; Andrés; Julio |
-| Componentes con pruebas unitarias | Código; resultados | `backend/`, `frontend/`; pruebas/resultados/ | **Lista** (**174 pruebas automatizadas** en verde: 134 backend + 40 frontend, más `2026-12-09-verificacion-gp-sc03-e19.md`) | Caso de `B1` (`CP-M5-13`) | Cada dueño |
+| Componentes con pruebas unitarias | Código; resultados | `backend/`, `frontend/`; pruebas/resultados/ | **Lista** (174 pruebas automatizadas en el corte `8cb3ea0`. [Prueba independiente B1 y RF-08](../pruebas/resultados/2026-12-09-verificacion-julio-b1-rf08.md)) | Incorporar el resultado independiente de B1 a E15 | Cada dueño |
 | Pruebas de integración documentadas | Plan, casos, informe de pruebas | pruebas/plan-pruebas.md, pruebas/casos.md, pruebas/informe-pruebas.md | En curso (E09a y E09b al día); **E15 sigue en Plantilla** | Redactar **E15** consolidando pruebas, RNF y cambios | Andrés |
 | Configuración entregada con guías | Configuración; manuales | entrega/configuracion-software.md, despliegue.md, hosting-gratuito.md; manuales/usuario/ (E17); manuales/manual-tecnico.md (E18) | Avanzado (E16 v0.4, E17 Quarto 100 % completo con 58 capturas y ejemplo SoftAndes, E18 v0.2 y README §8) | Registrar prueba RNF-06 en otro equipo y modalidad final de entrega (URL o instalador), crear tag `v1.0` y exportar E17/E18 a **PDF** | Ricardo; Jordy |
 
@@ -51,7 +48,7 @@ aprobación · *Plantilla* = solo el formato, sin contenido · *Falta* = el arch
 
 ## 4. Faltantes prioritarios para el cierre (D9–D10)
 
-1. **Andrés (QA / M4–M5):** implementar el aviso visual `B1` (`CP-M5-13`), redactar el **Informe de pruebas (E15)** y completar `equipo/andres/bitacora.md`.
+1. **Andrés (QA / M4–M5):** consolidar `CP-M5-13`, RNF-04 y RNF-05 en el **Informe de pruebas (E15)** y completar `equipo/andres/bitacora.md`.
 2. **Portabilidad y demostración.** Ejecutar y registrar la instalación independiente en otro equipo (`RNF-06`). Si la entrega usa una instancia pública, registrar su URL y comprobar el acceso docente (`entrega/hosting-gratuito.md`).
 3. **Consolidación y exportación final a PDF:** Informe técnico **D01** (APA 7), renderizado PDF de **E17** (`quarto render --to pdf`) y **E18**, carpeta `docs/` en PDF, acta de aceptación firmada (**E20**), 2.º respaldo (**E13**) y fusión `develop` → `main` (`v1.0`).
 
