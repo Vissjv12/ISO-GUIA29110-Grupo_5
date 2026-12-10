@@ -108,10 +108,6 @@ Además, el manual utiliza estos recuadros:
 **Importante.** Algo que se debe tener en cuenta para no perder información o no cometer un error.
 :::
 
-::: {.callout-warning title="Pendiente"}
-Funcionalidad que todavía está en desarrollo. La sección se completará cuando esté disponible en el sistema.
-:::
-
 ## Contenido del manual {#sec-contenido}
 
 | Capítulo | Contenido |

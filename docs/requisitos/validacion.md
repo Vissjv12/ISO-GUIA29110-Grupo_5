@@ -70,6 +70,16 @@ Julio consolida la siguiente versión de E05 y enlaza estas acciones con sus cas
 los criterios modificados antes de tratarlos como resueltos. Los plazos se coordinan en el plan de cierre.
 
 
+## Seguimiento documental del 9 de diciembre
+
+| Acción | Avance y evidencia |
+| --- | --- |
+| RF-08 y RF-09 | E05 v0.6 incorpora el criterio de RF-08 del [PR #64](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/64) y conserva el cálculo de RF-09 sobre todos los ítems de la norma. Las dos pruebas CP-EVAL-19 pasaron. Andrés debe verificar la especificación consolidada. [E05 v0.6](especificacion.md) |
+| B1 | CP-M5-13 aprobado en la repetición independiente de Julio sobre el commit `7b06ab8` del PR #62. Pendiente incorporar el cambio a la versión integrada. [Registro de prueba](../pruebas/resultados/2026-12-09-verificacion-julio-b1-rf08.md) |
+| SC-03 y RNF-01 | Acceso desde la ficha integrado en el [PR #58](https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/58). CP-M4-01 registró dos clics con evaluación disponible. [Prueba de SC-03](../pruebas/resultados/2026-12-08-sc03-rnf01.md) |
+| RNF-07 | CP-M1-03 registra contraste y foco de Biblioteca. SC-03 aporta una medición puntual en Administración. Queda medir los demás estados afectados. [CP-M1-03](../pruebas/resultados/2026-12-08-contraste-m1-m3.md) |
+| T-J08 | Se cotejaron las 14 referencias oficiales. La apertura directa en Chrome automatizado devolvió HTTP 403. Queda la comprobación manual desde el navegador de entrega. [Registro de enlaces](../fuentes/verificacion/2026-12-09-repeticion-t-j08.md) |
+
 ## Firmas
 
 | Rol | Nombre | Firma / aprobación (PR o comentario) | Fecha |

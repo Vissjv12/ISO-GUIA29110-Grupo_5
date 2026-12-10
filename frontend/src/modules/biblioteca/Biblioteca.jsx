@@ -2,6 +2,11 @@ import React, { useEffect, useRef, useState, useCallback } from "react";
 import { biblioteca } from "../../api.mjs";
 import { Ficha } from "../ficha/Ficha.jsx";
 
+/**
+ * Biblioteca de normas (M1 a M3, RF-01 a RF-04 y RF-16): catálogo de la familia activa con índice por grupos, mapa y
+ * buscador, selector de familia y detalle de cada norma (componente `Ficha`) con el acceso a su documento oficial.
+ */
+
 function usarConsulta(cargar, clave) {
   const [consulta, cambiarConsulta] = useState({ clave: null });
   useEffect(() => {
