@@ -211,21 +211,21 @@ Nota. Elaboración propia a partir de E07a; fuente editable SVG en figuras/.
 
 ### 4.2 Componentes por módulo
 
-| Módulo | Frontend | Backend | Responsable | Requisitos | Estado al 2026-12-06 |
+| Módulo | Frontend | Backend | Responsable | Requisitos | Estado revisado al 2026-12-09 |
 | --- | --- | --- | --- | --- | --- |
 | M1 Biblioteca | `modules/biblioteca/Biblioteca.jsx` | `api/biblioteca.py`, `repositories/contenido.py` | Julio | RF-01, RF-03, RF-16 | Implementado; comprobado contra la API real el 2026-12-06 (revisión del PR #38) |
 | M2 Ficha | `modules/ficha/Ficha.jsx` | `api/biblioteca.py` | Julio | RF-02 | Implementado |
 | M3 Acceso al documento | `modules/ficha/Ficha.jsx` | Datos de la ficha (enlace y tipo de acceso) | Julio | RF-04 | Implementado |
-| M4 Lista de verificación | `modules/checklist/` (`Evaluaciones.jsx`, `ListaVerificacion.jsx`, `Evidencias.jsx`) | `api/organizaciones.py`, `api/evaluaciones.py`, `services/evaluaciones.py` | Andrés | RF-05 a RF-08 | Implementado e integrado (PR #39) |
-| M5 Tablero | `modules/tablero/` (`Tablero.jsx`, `Graficos.jsx`) | `services/cumplimiento.py`, `services/resumen.py`, `services/evaluaciones.py` | Andrés | RF-09 a RF-12, RF-14 | Implementado e integrado (PR #39) |
-| M6 Reportes | `modules/reportes/BotonReporte.jsx`, `descarga.mjs` | `services/reportes.py`, `api/reportes.py` | Jordy | RF-13 | Servicio y ruta integrados; botón en el detalle de la norma del tablero (PR de M6, en revisión) |
-| M7 Administración | `modules/admin/Admin.jsx` | `api/admin.py`, `api/usuarios.py`, `services/importacion.py`, `auth/` | Ricardo | RF-15, RF-16 | Familias, importación, control por rol, usuarios y pantalla integrados (PR #38); falta editar y eliminar familias y contenido |
+| M4 Lista de verificación | `modules/checklist/` (`Evaluaciones.jsx`, `ListaVerificacion.jsx`, `Evidencias.jsx`) | `api/organizaciones.py`, `api/evaluaciones.py`, `services/evaluaciones.py` | Andrés | RF-05 a RF-08 | Implementado e integrado (#39); criterio RF-08 contrastado con el comportamiento del código (#64 y #65) |
+| M5 Tablero | `modules/tablero/` (`Tablero.jsx`, `Graficos.jsx`) | `services/cumplimiento.py`, `services/resumen.py`, `services/evaluaciones.py` | Andrés | RF-09 a RF-12, RF-14 | Implementado e integrado; filtro SC-01 y aviso B1 incorporados (#39, #54 y #62) |
+| M6 Reportes | `modules/reportes/BotonReporte.jsx`, `descarga.mjs` | `services/reportes.py`, `api/reportes.py` | Jordy | RF-13 | Servicio, ruta y botón integrados; reporte E19 generado y verificado (#42 y #60) |
+| M7 Administración | `modules/admin/Admin.jsx` | `api/admin.py`, `api/usuarios.py`, `services/importacion.py`, `auth/` | Ricardo | RF-15, RF-16 | Gestión de usuarios y contenido integrada, incluida edición/eliminación con restricciones de historial (#38, #45 y #52) |
 
 ### 4.3 Contrato de la API
 
 Frontend y backend se comunican por una API REST descrita en OpenAPI (`docs/api/openapi.yaml`). Acordar el
 contrato antes de programar permitió que Julio construyera la interfaz con datos simulados mientras se construía
-el backend. La documentación interactiva queda disponible en `http://localhost:8000/docs` al ejecutar el backend.
+el backend. La documentación interactiva queda disponible en `/docs` del mismo servidor (puerto 8000 en desarrollo; puerto local configurado en Docker).
 
 | Ruta | Verbo | Uso | Acceso |
 | --- | --- | --- | --- |
@@ -238,6 +238,7 @@ el backend. La documentación interactiva queda disponible en `http://localhost:
 | `/evaluaciones/{id}/resumen`, `/organizaciones/{id}/resumen` | GET | Porcentaje, estado, conteos y brechas (M5) | Cualquier sesión |
 | `/evaluaciones/{id}/reporte` | GET | Reporte PDF de la evaluación (M6) | Cualquier sesión |
 | `/admin/familias`, `/admin/familias/{id}/normas/importar` | POST | Registrar familias e importar normas (M7) | Administrador |
+| `/admin/familias/{id}`, `/admin/familias/{id}/normas/{codigo}`, rutas de apartados e ítems | PUT, DELETE | Editar familia y eliminar contenido sin historial; las ediciones de ficha se publican mediante importación | Administrador |
 | `/admin/usuarios`, `/admin/usuarios/{id}` | GET, POST, PUT, DELETE | Listar, crear, editar y deshabilitar usuarios; DELETE deshabilita sin borrar (M7) | Administrador |
 
 Todos los errores tienen la misma forma, `{"detail": "texto"}`, sin datos internos ni SQL. La respuesta 422 de
@@ -280,7 +281,7 @@ La guía exige que se puedan agregar otras familias, como ISO 9001 o ISO/IEC 250
 El backend se configura con variables de entorno (`DATABASE_URL`, `JWT_SECRET`, `TOKEN_EXPIRE_MINUTES`,
 `EVIDENCE_DIR`, `CORS_ORIGINS`, `ADMIN_CORREO` y `ADMIN_PASSWORD`), documentadas en `backend/README.md`. Al
 iniciar, crea las tablas, carga las fichas de `contenido/normas/` y crea el administrador inicial si no hay
-usuarios. Preparé un contenedor de mismo origen con volumen persistente (docs/entrega/despliegue.md). Alojamiento, URL y usuario docente siguen pendientes; el paquete no acredita despliegue ejecutado.
+usuarios. La entrega dispone de un contenedor que sirve interfaz y API en el mismo origen y almacena SQLite y evidencias en `/data`. Se conserva el instalador Docker como alternativa local. La demo pública en Railway responde en `https://aware-renewal-production-d8eb75fa.up.railway.app/`: el 9-dic se comprobaron por HTTP `/salud`, `/familias` e interfaz, con 14 fichas cargadas y cero errores. El registro de instalación externa corresponde a Jordy (`docs/pruebas/resultados/2026-12-09-rnf06-jordy.md`). La cuenta docente y el commit exacto desplegado deben quedar identificados en E16; no se incluyen claves en el informe.
 
 ## 5. Modelo de datos
 
@@ -314,6 +315,7 @@ Relaciones principales:
 | NormaVersion | id, norma_id, numero, creada_en, ficha_json | Número único por norma; contenido publicado inmutable |
 | Apartado | id, norma_version_id, codigo, nombre, orden | Código único dentro de la versión |
 | Item | id, apartado_id, codigo, enunciado, producto_esperado, rol_responsable | Código único dentro de la versión, validado al importar |
+| CargaSemilla | archivo, huella SHA-256 | Archivo como clave primaria; registro técnico de carga, sin FK al contenido editable |
 | Organizacion | id, nombre, numero_personas, perfil_objetivo | Tamaño positivo |
 | Usuario | id, nombre, correo, password_hash, rol, habilitado | Correo normalizado y único; rol admin, evaluador o consultor |
 | Evaluacion | id, organizacion_id, norma_version_id, evaluador_id, fecha | Fecha y evaluador los fija el servidor |
@@ -330,6 +332,7 @@ La sección 4.6 permite ampliar el modelo mínimo si se justifica cada cambio.
 | Entidad `NormaVersion` con la ficha completa en JSON | RF-14: editar una norma publica una versión nueva y no altera las evaluaciones anteriores |
 | Tipo de acceso de la norma (gratuito, pago o institucional) en la ficha | Sección 4.7: el sistema debe indicarlo junto al botón |
 | Normas vinculadas en la ficha | Campo «normas vinculadas» de M2 |
+| `CargaSemilla` | Evita que el reinicio con los mismos JSON reponga contenido eliminado o revierta ediciones de M7 |
 | `Respuesta.accion_mejora` | RF-12: las brechas se listan con su acción de mejora |
 | `Usuario.habilitado` | Retirar el acceso de un usuario sin borrar las evaluaciones que realizó |
 | Porcentaje y estado no se guardan en `Evaluacion` | Se calculan con el motor de ADR 0002 cada vez; guardar un valor que puede quedar desactualizado es un riesgo |
@@ -340,7 +343,7 @@ La sección 4.6 permite ampliar el modelo mínimo si se justifica cada cambio.
   activa las claves foráneas en cada conexión.
 - Una evaluación queda fija a la versión de la norma con la que se creó, por lo que su resultado se puede
   reproducir aunque la norma cambie después.
-- Reiniciar el servidor no duplica el contenido: solo se publica una versión nueva si la ficha cambió (CP-BASE-07).
+- Reiniciar no duplica el contenido. Las huellas de `CargaSemilla` evitan reimportar archivos sin cambios; la importación explícita conserva las versiones anteriores (CP-BASE-07 y pruebas de contenido M7).
 
 ## 6. Justificación tecnológica
 
@@ -356,9 +359,9 @@ una restricción del proyecto:
 | Acceso a datos | SQLAlchemy 2 | Concentra las consultas en repositorios; si se cambia de motor de base de datos, la lógica de negocio no cambia |
 | Base de datos | SQLite | No requiere un servidor aparte, lo que facilita instalar el sistema en otro equipo (RNF-06) y conserva los datos entre reinicios (RNF-02) |
 | Contenido de normas | JSON validado con JSON Schema; importación YAML | El docente puede revisar y corregir el contenido sin recompilar (sección 4.8); otra familia se carga como datos (sección 4.1) |
-| Seguridad | bcrypt y JWT (PyJWT) | Contraseña cifrada y control de acceso por rol (RNF-03) |
+| Seguridad | bcrypt y JWT (PyJWT) | Hash de contraseña y control de acceso por rol (RNF-03) |
 | Gráficos del tablero | Recharts | Componentes de React para barras y avance, con tabla de datos alternativa para accesibilidad (RF-11, RNF-07) |
-| Reportes PDF | ReportLab | Python puro, sin dependencias nativas, por lo que se instala igual en Windows y Linux (RNF-06); arma tablas de ítems y brechas (ADR 0003) |
+| Reportes PDF | ReportLab | Genera tablas de ítems y brechas en memoria sin un navegador adicional (ADR 0003); la portabilidad se acredita con las pruebas de instalación, no solo por elegir la biblioteca |
 | Pruebas | Pytest con `TestClient`; `node --test` en el frontend | La guía valora las pruebas automatizadas del cálculo (sección 4.8); `TestClient` prueba la API sin levantar un servidor |
 | Integración continua | GitHub Actions | Ejecuta las pruebas del backend, la validación de las fichas y la compilación del frontend en cada PR |
 
