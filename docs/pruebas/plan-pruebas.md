@@ -3,12 +3,12 @@
 | Campo | Valor |
 | --- | --- |
 | ID | E09a |
-| Versión | 0.2 |
+| Versión | 0.3 |
 | Elabora | Andrés (QA) |
 | Revisa | Cada dueño de módulo |
 | Aprueba | Jordy (GP) |
 | Estado | Borrador |
-| Fecha | 2026-12-02 |
+| Fecha | 2026-12-09 |
 | Base en la guía | Tabla 7 (IS: casos y procedimientos de prueba); sección 4.8 (pruebas automatizadas) |
 
 **Historial de versiones**
@@ -17,6 +17,7 @@
 | --- | --- | --- | --- |
 | 0.1 | 2026-11-28 | Equipo | Plantilla inicial del repositorio |
 | 0.2 | 2026-12-02 | Andrés | Plan completo: niveles con estado actual, datos, entorno, procedimiento, criterios, defectos, cronograma y riesgos |
+| 0.3 | 2026-12-09 | Andrés | Se retira Playwright (AC-04): los E2E se ejecutan a mano en el navegador, con registro. CP-E2E-01 a CP-E2E-03 ejecutados el 2026-12-09 |
 
 ---
 
@@ -43,7 +44,7 @@ El estado es el del 2026-12-02. «Sin fusionar» significa que el trabajo existe
 | Unitaria (backend) | Cálculo, estados, valores límite y agregación | Pytest, cobertura ≥ 80 % en `services/` | Andrés | `CP-CALC` | 22 pruebas y 100 % de cobertura en `cumplimiento.py` (PR 6, sin fusionar) |
 | Unitaria de interfaz | Componentes de cada módulo | Vitest | Julio y Andrés | `CP-M1`…`CP-M3`, `CP-M5` | No iniciado: no existe el proyecto de frontend |
 | Integración | API con base de datos | Pytest con `TestClient` | Dueño de cada ruta | `CP-EVAL`, `CP-M5`, `CP-M6`, `CP-SEG`, `CP-FAM` | No iniciado: el backend de datos y la API no existen |
-| Sistema (E2E) | Flujos completos de punta a punta | Playwright | Andrés | `CP-E2E` | No iniciado |
+| Sistema (E2E) | Flujos completos de punta a punta | Manual en el navegador, con registro (AC-04: se retiró Playwright) | Andrés | `CP-E2E-01` a `03` | Ejecutado el 2026-12-09 y aprobado ([registro](resultados/2026-12-09-e2e-manual.md)) |
 | Seguridad | Hash de contraseña y 401/403 por rol | Pytest y E2E | Ricardo; Andrés en sus rutas | `CP-SEG`, `CP-EVAL-11`, `CP-E2E-03` | No iniciado |
 | No funcional | RNF-01 (clics), RNF-04 (tiempos), RNF-07 (accesibilidad) | Conteo, Lighthouse o herramientas del navegador, axe | Julio (RNF-01, RNF-07); Andrés (RNF-04) | `CP-M4-01`, `CP-M1-03`, `CP-RNF-04` | Escritos; sin ejecutar |
 | Persistencia | RNF-02: las evaluaciones sobreviven a un reinicio | Pytest | Ricardo y Andrés | `CP-EVAL-12` | No iniciado |
@@ -89,7 +90,7 @@ python -m pytest -q --cov=app/services --cov-report=term-missing   # con cobertu
 
 Contenido de normas, desde la raíz del repositorio: `python scripts/fichas/ficha_md_a_json.py --validar`.
 
-Frontend (Vitest) y E2E (Playwright): [PENDIENTE: comandos, cuando exista el proyecto de frontend].
+Frontend: `npm test` (pruebas de Node) y `npm run build`, desde `frontend/`. E2E: manual en el navegador, sin Playwright (AC-04); el procedimiento y los resultados están en `docs/pruebas/resultados/2026-12-09-e2e-manual.md`.
 Versiones de Python y Node de referencia: [PENDIENTE: ADR 0001 y manual técnico].
 
 Registro de cada ejecución en `docs/pruebas/resultados/` (E14): fecha, commit, quién ejecutó, casos ejecutados,
@@ -145,5 +146,5 @@ Basado en las fechas del E02 v0.2.
 | El backend de datos y la API no existen y H3 es el D7 (E02 R2) | Integración y E2E llegan tarde | Probar primero el cálculo y la API de M4 y M5; E2E mínimo con un solo flujo; recortar E2E antes que unitarias |
 | No hay CI | Nadie ve las pruebas en rojo al revisar un PR | Configurar GitHub Actions con Pytest y linter; hasta entonces, cada autor adjunta la salida de sus pruebas |
 | ISO bloquea las comprobaciones automáticas de enlaces (HTTP 403) | RF-04 no se puede verificar solo con un script | Verificación manual con captura y fecha, como indica la plantilla de fichas |
-| Playwright exige instalar navegadores y puede fallar en otro equipo (E02 R5, R10) | RNF-06 y los E2E dependen de eso | Documentarlo en el manual técnico y probar la instalación en limpio el D9 |
+| Playwright exige instalar navegadores y puede fallar en otro equipo (E02 R5, R10) | RNF-06 y los E2E dependen de eso | Documentarlo en el manual técnico y probar la instalación en limpio el D9. **Riesgo cerrado el 2026-12-09:** se retiró Playwright (AC-04) y los E2E se hacen a mano |
 | Los casos de rutas nuevas dependen de un contrato aún sin revisar | Si el contrato cambia, hay que reescribir casos | Los casos `CP-M5-06` a `CP-M5-10` usan rutas propuestas y están marcados; se ajustan al aprobar el contrato |
