@@ -422,6 +422,41 @@ def test_cp_eval_16_archivo_vacio_ausente_o_en_respuesta_inexistente(cliente, db
     assert not config.evidence_dir.exists() or list(config.evidence_dir.iterdir()) == []
 
 
+def test_cp_eval_19_enlace_exige_descripcion_con_texto_y_la_guarda_sin_espacios_sobrantes(cliente, db, evaluador):
+    # RF-08: un enlace sin descripción se rechaza. Vacía y con solo espacios también; con texto se guarda recortada.
+    _, evaluacion, ids = evaluacion_lista(cliente, db, evaluador, [2], [])
+    respuesta = responder(cliente, evaluador, evaluacion, ids[0], "C").json()
+    url = f"/respuestas/{respuesta['id']}/evidencias"
+    enlace = {"tipo": "enlace", "ruta": "https://ejemplo.org/acta"}
+    assert cliente.post(url, json=enlace, headers=evaluador).status_code == 422  # sin el campo
+    assert cliente.post(url, json={**enlace, "descripcion": ""}, headers=evaluador).status_code == 422
+    assert cliente.post(url, json={**enlace, "descripcion": " \t "}, headers=evaluador).status_code == 422
+    assert db.scalar(select(func.count(Evidencia.id))) == 0
+
+    guardada = cliente.post(url, json={**enlace, "descripcion": "  Acta  "}, headers=evaluador)
+    assert guardada.status_code == 201 and guardada.json()["descripcion"] == "Acta"
+    assert db.scalar(select(func.count(Evidencia.id))) == 1
+
+
+def test_cp_eval_19_archivo_sin_descripcion_se_guarda_con_su_nombre_o_con_archivo_adjunto(cliente, db, evaluador):
+    # RF-08: a diferencia del enlace, un archivo sin descripción NO se rechaza. Se usa el nombre del archivo sin carpetas
+    # y, si ese nombre queda vacío, «Archivo adjunto». Cubre el campo omitido, vacío y con solo espacios.
+    _, evaluacion, ids = evaluacion_lista(cliente, db, evaluador, [2], [])
+    respuesta = responder(cliente, evaluador, evaluacion, ids[0], "C").json()
+    url = f"/respuestas/{respuesta['id']}/archivos"
+
+    omitido = cliente.post(url, files={"archivo": ("carpeta/informe.pdf", b"a", "application/pdf")}, headers=evaluador)
+    en_blanco = cliente.post(url, files={"archivo": ("otro.txt", b"b", "text/plain")}, data={"descripcion": "   "}, headers=evaluador)
+    sin_nombre = cliente.post(url, files={"archivo": ("/", b"c", "application/octet-stream")}, headers=evaluador)
+
+    assert [r.status_code for r in (omitido, en_blanco, sin_nombre)] == [201, 201, 201]
+    assert omitido.json()["descripcion"] == "informe.pdf"  # sin la carpeta
+    assert en_blanco.json()["descripcion"] == "otro.txt"
+    assert sin_nombre.json()["descripcion"] == "Archivo adjunto"
+    assert db.scalar(select(func.count(Evidencia.id))) == 3
+    assert resumen(cliente, evaluador, evaluacion)["apartados"][0]["items"][0]["evidencias"] == 3
+
+
 # ---------------------------------------------------------------- M4: permisos y persistencia
 
 
@@ -603,6 +638,28 @@ def test_cp_m5_16_la_evaluacion_mas_reciente_cuenta_aunque_este_vacia(cliente, d
     historial = cliente.get(f"/evaluaciones?organizacion_id={organizacion}", headers=evaluador).json()
     assert [e["id"] for e in historial] == [nueva, vieja]  # la anterior se conserva en el historial (RF-14)
     assert [e["porcentaje"] for e in historial] == [0.0, 80.0]
+
+
+def test_cp_m5_13_la_evidencia_no_cambia_el_porcentaje_y_el_resumen_deja_ver_los_c_sin_ella(cliente, db, evaluador):
+    # Dos ítems en C y una sola evidencia. La fórmula de la guía (§4.5) no pide evidencia: el aviso «Cumple sin
+    # evidencia» de la pantalla se calcula con el número de evidencias de cada ítem, que el resumen ya trae.
+    _, evaluacion, _ = evaluacion_lista(cliente, db, evaluador, [2], ["C", "C"])
+    antes = resumen(cliente, evaluador, evaluacion)
+    assert antes["porcentaje"] == 100.0 and antes["estado"] == "Conforme"
+    assert [(i["valor"], i["evidencias"]) for i in antes["apartados"][0]["items"]] == [("C", 0), ("C", 0)]
+
+    primero = antes["apartados"][0]["items"][0]["respuesta_id"]
+    nueva = cliente.post(
+        f"/respuestas/{primero}/evidencias",
+        json={"tipo": "enlace", "ruta": "https://ejemplo.org/acta", "descripcion": "Acta"},
+        headers=evaluador,
+    )
+    assert nueva.status_code == 201
+
+    despues = resumen(cliente, evaluador, evaluacion)
+    assert [(i["valor"], i["evidencias"]) for i in despues["apartados"][0]["items"]] == [("C", 1), ("C", 0)]
+    for campo in ("porcentaje", "estado", "conteos"):  # la evidencia no cuenta en el cálculo
+        assert despues[campo] == antes[campo]
 
 
 def test_cp_m5_08_organizacion_sin_evaluaciones_es_cero_no_iniciado(cliente, evaluador):

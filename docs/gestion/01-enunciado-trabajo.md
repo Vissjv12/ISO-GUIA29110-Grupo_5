@@ -9,7 +9,7 @@
 | Elabora | Ricardo (CL simulado) emite la v0 |
 | Revisa | Jordy (GP) con el CL |
 | Aprueba | Ricardo (CL simulado), después de la revisión del GP |
-| Estado | Revisado y aprobado por el CL (simulado); pendiente de aprobación del PR por el GP |
+| Estado | Revisado por el GP y aprobado por el CL (simulado); PR #2 aprobado y fusionado el 2026-12-04 |
 | Fecha | 2026-12-01 |
 | Base en la guía | Tabla 7 (GP, primer ítem: Enunciado del trabajo [revisado]); Tablas 8 y 9 |
 

@@ -4,6 +4,12 @@ import { usarCarga } from "./usarCarga.mjs";
 
 const esEnlaceWeb = (ruta) => /^https?:\/\//i.test(ruta);
 
+/**
+ * Evidencias de una respuesta (RF-08, M4): muestra las que ya tiene y, si la persona puede escribir, deja agregar un
+ * enlace (http o https, con descripción obligatoria) o adjuntar un archivo (hasta 10 MiB, descripción opcional).
+ * La validación de aquí solo orienta a quien escribe: el backend vuelve a validar. Tras guardar se recarga la lista y se
+ * avisa al componente padre con `alCambiar`.
+ */
 export function Evidencias({ api, respuestaId, escribe, alCambiar }) {
   const cargar = useCallback(() => api.listarEvidencias(respuestaId), [api, respuestaId]);
   const { datos, error, recargar } = usarCarga(cargar);

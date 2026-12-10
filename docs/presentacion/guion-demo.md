@@ -1,13 +1,13 @@
 # Guion de exposición y demo
 
-Duración total de 10 minutos. Versión de trabajo del 7 de diciembre de 2026.
+Duración total de 10 minutos. Versión del 9 de diciembre de 2026.
 
 ## Antes de exponer
 
 - Abrir `presentacion.html` y la aplicación en pestañas separadas. Usar la versión de integración disponible al momento del ensayo.
 - Probar el inicio de sesión con cuentas de demostración de consultor, evaluador y administrador. El navegador debe tener acceso a la API. Evitar mostrar contraseñas en la pantalla compartida.
-- Dejar una evaluación de prueba lista para abrir y comprobar que el botón de PDF aparece en su detalle. Usar SoftAndes S.A.S. solo si el equipo preparó y comprobó su evaluación de entrega.
-- Validar el catálogo que estará disponible durante la exposición. Si una ficha planificada aún no está cargada, elegir una que sí esté, como 29110-1-1 o 29110-5-4.
+- Dejar una evaluación de prueba lista para editar. Abrir también el [PDF E19 de SoftAndes S.A.S.](../entrega/reporte-softandes-29110-5-1-2.pdf), generado sobre la norma 29110-5-1-2.
+- Confirmar que la instancia de la demo carga las 14 fichas. Seleccionar previamente en Evaluaciones la organización de prueba y comprobar que tiene una evaluación para 29110-1-1.
 - Si la aplicación no responde, continuar con las capturas del repositorio y aclarar que son el respaldo de una prueba previa.
 
 | Tiempo | Expositor | Diapositivas | Acción |
@@ -21,7 +21,7 @@ Duración total de 10 minutos. Versión de trabajo del 7 de diciembre de 2026.
 
 **0:00–0:40.** «ISO-Guía 29110 reúne las fichas de los documentos de la familia y permite aplicar listas de verificación a una organización. La demostración recorre la consulta de una ficha, una evaluación y la administración del contenido».
 
-**0:40–2:00.** Abrir la diapositiva 2 y la [vista PDCA](../evidencias/estado-pdca.html). Mostrar E02 (Planificar), el PR del filtro de brechas (Hacer), el caso CP-M5-17 (Verificar) y la decisión de SC-01 (Actuar). Si SC-01 sigue abierta, mostrar su revisión y explicar el siguiente paso de corrección y comprobación. Indicar el estado vigente de E06 según el registro.
+**0:40–2:00.** Abrir la diapositiva 2 y la [vista PDCA](../evidencias/estado-pdca.html). Mostrar E02 (Planificar), el PR #54 del filtro de brechas (Hacer), la repetición independiente de CP-M5-17 (Verificar) y el cierre de SC-01 (Actuar). Indicar que E06 v0.6 documenta la validación con observaciones de E05 v0.5.
 
 ## 2:00–4:00 · Julio
 
@@ -29,15 +29,15 @@ Duración total de 10 minutos. Versión de trabajo del 7 de diciembre de 2026.
 
 **2:35–3:20.** Buscar «visión» o «29110-1-1». Cambiar al mapa y abrir la ficha desde su grupo. Mostrar el dato de edición y el propósito de la parte.
 
-**3:20–4:00.** Mostrar la etiqueta de acceso y el enlace al catálogo ISO. Regresar a Biblioteca y dar paso a la evaluación.
+**3:20–4:00.** Mostrar la etiqueta de acceso y el enlace al catálogo ISO. Con rol evaluador y la organización de prueba ya seleccionada, pulsar **Evaluar esta norma**. Entregar el turno a Andrés con la lista abierta.
 
 ## 4:00–7:00 · Andrés
 
-**4:00–5:20.** Abrir una evaluación de prueba desde Evaluaciones. Mostrar un ítem y guardar una respuesta, su responsable y, si está preparada, la evidencia de ejemplo. Usar preferentemente «Parcial» para mostrar una brecha comprensible.
+**4:00–5:20.** Usar la lista que abrió Julio. Mostrar un ítem y guardar una respuesta, su responsable y, si está preparada, la evidencia de ejemplo. Usar preferentemente «Parcial» para mostrar una brecha comprensible.
 
 **5:20–6:25.** En Tablero, identificar el estado, el avance por norma y la brecha que se generó. Explicar la fórmula con la diapositiva 4. Una respuesta parcial aporta 0,5 y las respuestas No aplica salen del denominador.
 
-**6:25–7:00.** Abrir el detalle de la norma evaluada y pulsar **Descargar PDF**. Si ya se confirmó el reporte de SoftAndes, mostrarlo. Si se usa otra organización, identificarla como dato de prueba de la demo.
+**6:25–7:00.** Abrir el detalle de la norma evaluada y pulsar **Descargar PDF**. Mostrar el E19 de SoftAndes desde la diapositiva 4. Sus 59 respuestas C, 8 P, 3 NC y 2 NA dan 90,0 % sobre 70 ítems aplicables, con estado «Casi conforme».
 
 ## 7:00–10:00 · Ricardo
 
@@ -45,7 +45,7 @@ Duración total de 10 minutos. Versión de trabajo del 7 de diciembre de 2026.
 
 **8:20–9:20.** Abrir la diapositiva 6. Mostrar la separación entre React/Vite, la API FastAPI y la persistencia en SQLite. Explicar que las fichas se consultan por familia y código, y que el rol administrador controla las acciones de gestión.
 
-**9:20–10:00.** Cerrar con el recorrido mostrado y el estado vigente de lo pendiente. Mencionar el despliegue de entrega solo si ya se confirmó la URL y el acceso para el docente.
+**9:20–10:00.** Indicar la modalidad confirmada para el docente. Al corte de este guion hay un instalador Docker candidato, probado localmente, y queda por registrar la ejecución independiente en otro equipo (RNF-06). Si ya se publicó una instancia, mostrar la URL comprobada.
 
 ## Material que confirma cada integrante
 
