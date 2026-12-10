@@ -49,8 +49,8 @@
   <header><strong>ISO-Guía 29110</strong></header>
   <main>
     <h1>Evidencias del proyecto</h1>
-    <p>Consulta los entregables por fase del ciclo PDCA. Los documentos Markdown se abren renderizados en GitHub para evitar problemas de lectura en navegador y conservan un acceso al archivo local.</p>
-    <p class="fecha">Estado documentado al 9 de diciembre de 2026.
+    <p>Consulta los entregables de ISO-Guía 29110 por fase del ciclo PDCA. Puedes abrir las fuentes en GitHub o desde una copia local del repositorio.</p>
+    <p class="fecha">Corte del 9 de diciembre de 2026 · <code>develop</code> (<code>6df56d4</code>).
       <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/evidencias/README.md" target="_blank" rel="noreferrer">Índice completo del Perfil Básico</a>
       (<a class="local" href="./README.md">local</a>)
     </p>
@@ -99,8 +99,8 @@
               <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/requisitos/especificacion.md" target="_blank" rel="noreferrer"><span>E05</span> Especificación de requisitos</a>
               <a class="local" href="../requisitos/especificacion.md">local</a>
             </div>
-            <small class="estado estado-revision">Validada v0.5 · v0.6 propuesta (PR #56)</small>
-            <p>El CL validó la v0.5 con observaciones en E06. La v0.6 queda pendiente de confirmación QA.</p>
+            <small class="estado estado-revision">Validada v0.5 · v0.6 consolidada (PR #65)</small>
+            <p>El CL validó la v0.5 con observaciones en E06. La v0.6 incorpora RF-08, RF-09 y B1 y espera el dictamen de QA.</p>
           </li>
         </ul>
       </section>
@@ -183,7 +183,7 @@
               <a class="local" href="../requisitos/validacion.md">local</a>
             </div>
             <small class="estado estado-disponible">Disponible · Validada (v0.6)</small>
-            <p>Dictamen consolidado con firmas del CL (PR #57) y del AN (PR #59).</p>
+            <p>Ricardo validó E05 v0.5 con observaciones. El seguimiento del 9 de diciembre enlaza las pruebas y los ajustes posteriores.</p>
           </li>
           <li>
             <div class="item-enlaces">
@@ -199,7 +199,7 @@
               <a class="local" href="../pruebas/casos.md">local</a>
             </div>
             <small class="estado estado-disponible">Disponible</small>
-            <p>CP-M5-17 está integrado en <code>develop</code>.</p>
+            <p>Incluye CP-M5-17 para SC-01, CP-M5-13 para B1 y CP-EVAL-19 para RF-08.</p>
           </li>
           <li>
             <div class="item-enlaces">
@@ -207,15 +207,55 @@
               <a class="local" href="../pruebas/informe-pruebas.md">local</a>
             </div>
             <small class="estado estado-pendiente">Pendiente · Por completar</small>
-            <p>Consolidación de resultados.</p>
+            <p>Falta consolidar los resultados en E15.</p>
           </li>
           <li>
             <div class="item-enlaces">
-              <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/fuentes/verificacion/2026-12-07-enlaces-tabla-6.md" target="_blank" rel="noreferrer"><span>M3</span> Registro de enlaces ISO</a>
-              <a class="local" href="../fuentes/verificacion/2026-12-07-enlaces-tabla-6.md">local</a>
+              <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/fuentes/verificacion/2026-12-09-repeticion-t-j08.md" target="_blank" rel="noreferrer"><span>M3</span> Registro de enlaces ISO</a>
+              <a class="local" href="../fuentes/verificacion/2026-12-09-repeticion-t-j08.md">local</a>
             </div>
-            <small class="estado estado-disponible">Disponible</small>
-            <p>Revisión de las 14 referencias del catálogo.</p>
+            <small class="estado estado-revision">14 referencias cotejadas · Apertura manual pendiente</small>
+            <p>El catálogo oficial confirmó los códigos y precios. Chrome automatizado recibió HTTP 403 en 14 de 14 intentos.</p>
+          </li>
+          <li>
+            <div class="item-enlaces">
+              <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/pruebas/resultados/2026-12-09-verificacion-julio-b1-rf08.md" target="_blank" rel="noreferrer"><span>B1</span> Verificación independiente del aviso</a>
+              <a class="local" href="../pruebas/resultados/2026-12-09-verificacion-julio-b1-rf08.md">local</a>
+            </div>
+            <small class="estado estado-disponible">Integrado · CP-M5-13 aprobado</small>
+            <p>El aviso bajó de 3 ítems a 0 con el mismo porcentaje, estado y PDF (PR #62 y #65).</p>
+          </li>
+          <li>
+            <div class="item-enlaces">
+              <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/requisitos/verificacion-e05.md" target="_blank" rel="noreferrer"><span>RF-08</span> Descripción de las evidencias</a>
+              <a class="local" href="../requisitos/verificacion-e05.md">local</a>
+            </div>
+            <small class="estado estado-disponible">CP-EVAL-19 aprobado</small>
+            <p>El enlace sin descripción se rechaza. El archivo válido usa su nombre como descripción. Las dos pruebas del PR #64 pasaron.</p>
+          </li>
+          <li>
+            <div class="item-enlaces">
+              <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/pruebas/resultados/2026-12-09-rnf04-rendimiento.md" target="_blank" rel="noreferrer"><span>RNF-04</span> Rendimiento</a>
+              <a class="local" href="../pruebas/resultados/2026-12-09-rnf04-rendimiento.md">local</a>
+            </div>
+            <small class="estado estado-disponible">CP-RNF-04 aprobado</small>
+            <p>Diez cargas por pantalla en la serie de escritorio. Máximo observado de 237 ms (límite de 2 s).</p>
+          </li>
+          <li>
+            <div class="item-enlaces">
+              <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/pruebas/resultados/2026-12-09-rnf05-documentacion.md" target="_blank" rel="noreferrer"><span>RNF-05</span> Mantenibilidad</a>
+              <a class="local" href="../pruebas/resultados/2026-12-09-rnf05-documentacion.md">local</a>
+            </div>
+            <small class="estado estado-revision">Verificación documentada · Observaciones abiertas</small>
+            <p>El PR #63 incorpora los comentarios faltantes. Queda actualizar el README de scripts y resolver la observación del linter.</p>
+          </li>
+          <li>
+            <div class="item-enlaces">
+              <a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/entrega/configuracion-software.md" target="_blank" rel="noreferrer"><span>RNF-06</span> Instalación en otro equipo</a>
+              <a class="local" href="../entrega/configuracion-software.md">local</a>
+            </div>
+            <small class="estado estado-pendiente">Pendiente · Prueba independiente</small>
+            <p>Falta registrar la instalación en otro equipo, el acceso docente y la persistencia.</p>
           </li>
         </ul>
       </section>
@@ -283,7 +323,7 @@
         <li><a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/pull/54#pullrequestreview-6252717012" target="_blank" rel="noreferrer">CP-M5-17 · Repetición independiente aprobada</a></li>
         <li><a href="https://github.com/Vissjv12/ISO-GUIA29110-Grupo_5/blob/develop/docs/gestion/cambios/SC-01.md" target="_blank" rel="noreferrer">Registro SC-01 y E12 · Cerrada formalmente</a></li>
       </ol>
-      <p class="nota-demo">El ciclo completo (propuesta del CL, evaluación de impacto del GP, implementación en PR #54, verificación independiente de Julio y cierre formal en E12) está documentado tanto para <code>SC-01</code> como para <code>SC-03</code> (PR #58).</p>
+      <p class="nota-demo">Para la demo, muestra el plan (E02), la implementación (PR #54), la prueba independiente (CP-M5-17) y el cierre documentado (SC-01 en E12).</p>
     </aside>
   </main>
   <script>
