@@ -3,7 +3,7 @@
 | Campo | Valor |
 | --- | --- |
 | ID | E08 |
-| Versión | 0.12 |
+| Versión | 0.13 |
 | Elabora | Andrés (QA) |
 | Revisa | Julio (requisitos), Ricardo (diseño), cada dueño (código y pruebas) |
 | Aprueba | — |
@@ -27,6 +27,7 @@
 | 0.10 | 2026-12-09 | Andrés | RF-09 con CP-M5-13: aviso «Cumple sin evidencia» en el tablero (opción B1, aprobada por el CL el 2026-12-08), implementado y comprobado por su autor; verificado independientemente por Julio (PR #65) |
 | 0.11 | 2026-12-09 | Andrés | RNF-04 y RNF-05 ejecutados (CP-RNF-04 y CP-RNF-05), con su registro en `resultados/` (PR #63) |
 | 0.12 | 2026-12-09 | Andrés | RF-08 con CP-EVAL-19: el enlace sin descripción se rechaza y el archivo sin descripción se guarda con su nombre (H-13, PR #64) |
+| 0.13 | 2026-12-09 | Jordy | RNF-06 ejecutado de forma independiente en otro equipo (Docker `iniciar.bat`) y en contenedor administrado (Railway Free), con evidencia en `resultados/2026-12-09-rnf06-jordy.md` |
 
 ---
 
@@ -54,5 +55,5 @@
 | RNF-03 | — | Ricardo | E07a §4–7; E07b §2 | `backend/app/auth/seguridad.py`, `backend/app/api/auth.py` | CP-BASE-08 a CP-BASE-11 | Aprobados en Pytest (2026-12-06): contraseña con bcrypt, JWT y permisos por rol | `backend/tests/test_api_base.py` |
 | RNF-04 | — | Andrés | E07a §4–7; E07b §2 | `frontend/src/modules/` (ficha, lista y tablero) | CP-RNF-04 | Ejecutado el 2026-12-09 con la evaluación completa de 29110-5-1-2 (72 ítems): mediana de 40 ms (ficha), 124 ms (lista) y 164,5 ms (tablero), con máximos de 63, 171 y 237 ms frente al límite de 2 s. Cumple, pero medido en el equipo personal de Andrés y no en el de laboratorio que pide el caso | [Medición de rendimiento](resultados/2026-12-09-rnf04-rendimiento.md) |
 | RNF-05 | — | Todos | E07a §4–7; E07b §2 | `README.md`, `backend/`, `frontend/`, `scripts/` | CP-RNF-05 | Ejecutado el 2026-12-09: los README del backend y del frontend explican instalación y uso; los 16 módulos del backend tienen docstring; faltaban comentarios iniciales en 3 archivos del frontend (agregados en la rama de esta revisión, a la espera de su integración); la CI de `develop` está en verde. Observación: `scripts/README.md` lista un script que no existe. La CI no tiene el linter que preveía T-A09 | [Revisión de documentación](resultados/2026-12-09-rnf05-documentacion.md) |
-| RNF-06 | — | Ricardo / Jordy | E07a §4–7; E07b §2 |  | CP-RNF-06, CP-BASE-18 | Caso escrito el 2026-12-07; sin ejecutar (depende del manual técnico) |  |
+| RNF-06 | — | Ricardo / Jordy | E07a §4–7; E07b §2 | `Dockerfile`, `compose.yaml`, `iniciar.bat`, `docs/manuales/manual-tecnico.md` | CP-RNF-06, CP-BASE-18 | `CP-BASE-18` aprobado en Pytest; `CP-RNF-06` ejecutado el 2026-12-09 por Jordy (persona distinta al autor) en Windows 11 con Docker Desktop siguiendo E18 (`acceso-local.txt`, 14 normas, persistencia `/data`) y desplegado en Railway Free con el mismo `Dockerfile` | `backend/tests/test_api_base.py`, [instalación independiente y Railway](resultados/2026-12-09-rnf06-jordy.md) |
 | RNF-07 | —; M1–M3 | Julio | E07a §4–7; E07b §2 | `frontend/src/styles.css` | CP-M1-03 | Contraste y foco comprobados en modo demo con Chrome, en escritorio y móvil. Mínimo medido: 4,6075:1 en los estados probados. | [Procedimiento y resultados](resultados/2026-12-08-contraste-m1-m3.md) |
