@@ -9,6 +9,9 @@ Proyecto final, Parcial 2 · Aseguramiento de la Calidad del Software · ESPE ·
 > **Este README es la guía final del proyecto.** Resulta de comparar la guía de actividad del docente con
 > nuestra ruta de desarrollo. Cada integrante tiene su guía personal en [`equipo/`](equipo/).
 
+## ENLACE DEL SISTEMA EN PRODUCCION: https://aware-renewal-production-d8eb75fa.up.railway.app/
+
+
 ---
 
 ## 1. Equipo y roles (Perfil Básico ISO/IEC 29110)
